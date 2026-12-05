@@ -17,6 +17,7 @@
       <a class="brand" href="#region"><span class="brand-mark" aria-hidden="true"></span>Policy Tracker</a>
       <nav class="nav" aria-label="Main">
         <a href="#region" data-nav="region">Region</a>
+        <a href="#compare" data-nav="compare">Compare</a>
         <a href="#evidence" data-nav="evidence">Evidence</a>
         <a href="#method" data-nav="method">Methodology</a>
         <a href="#intake" data-nav="intake">Add documents</a>
@@ -55,6 +56,29 @@
 
     <section id="country" data-screen class="wrap body-section" hidden></section>
 
+    <section id="compare" data-screen class="wrap body-section" aria-labelledby="compare-heading" hidden>
+      <h1 id="compare-heading" tabindex="-1">Compare policy stages</h1>
+      <p class="lead">Compare documented commitments, plans, work underway and reported delivery by country and domain.</p>
+      <form id="compare-form" class="comparison-controls" aria-label="Compare policy stages">
+        <label class="field">Domain <select name="domain"></select></label>
+        <label class="field">Source set
+          <select name="scope"><option value="latest">Latest NDC</option><option value="all">All supplied PDFs</option></select>
+        </label>
+        <label class="field">Order
+          <select name="sort"><option value="country">Country name</option><option value="regional">Regional score</option><option value="stage">Average action stage</option></select>
+        </label>
+      </form>
+      <p class="comparison-summary" id="comparison-summary" role="status"></p>
+      <div id="comparison-results"></div>
+      <details class="taxonomy-guide comparison-method">
+        <summary>How the scores work</summary>
+        <p>Commitment earns 25 points, planned action 50, underway 75 and reported delivery 100. A domain’s average uses each distinct documented action once. The all-domain score gives equal weight to domains with documented actions. The stage counts link to the cited evidence.</p>
+        <p>The regional score compares the average action stage with the mean and spread of the eligible countries in the same domain and source set. The mean maps to 50. Joint submissions appear with their own documentary scores. They sit outside the national reference.</p>
+        <p>These scores describe stages recorded in the supplied documents. An edition can still have editorial questions after all pages have been examined. The rows show those questions and the source set used.</p>
+        <p><a href="#method">Read the methodology</a></p>
+      </details>
+    </section>
+
     <section id="evidence" data-screen class="wrap body-section" aria-labelledby="evidence-heading" hidden>
       <h1 id="evidence-heading" tabindex="-1">Evidence explorer</h1>
       <p class="lead">Find evidence by country, topic, or text.</p>
@@ -65,6 +89,7 @@
         <label class="field">Country <select name="country"></select></label>
         <label class="field">Domain <select name="domain"></select></label>
         <label class="field">Claim type <select name="type"></select></label>
+        <label class="field">Action stage <select name="stage"></select></label>
         <label class="field" id="source-filter">Record type <select name="source"></select></label>
         <p id="search-help" class="search-help">Search matches every word across statements, quoted text and source titles. Accents and case are ignored.</p>
         <button type="submit" class="button solid search-button">Search</button>
@@ -111,6 +136,7 @@
       <h2>How to interpret coverage</h2>
       <p>Counts describe the supplied documents and current extraction. A missing document or an empty result may reflect the collection, available page text, or the search filters. Domains can overlap when several tags apply to one record.</p>
       <p>Reported stages reflect the policy document’s own language. Implementation and impact require independent verification. Source quotations use physical PDF pages, which may differ from printed page numbers.</p>
+      <p><a href="#compare">Compare documented action stages by country and domain.</a></p>
       <p><a href="./catalog.json">View the catalogue as JSON</a></p>
     </section>
 

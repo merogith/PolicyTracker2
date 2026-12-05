@@ -41,6 +41,7 @@ READER_ASSETS = {
     "/reader/reader.css": ("reader.css", "text/css; charset=utf-8"),
     "/reader/reader.mjs": ("reader.mjs", "text/javascript; charset=utf-8"),
     "/reader/catalog-reader.mjs": ("catalog-reader.mjs", "text/javascript; charset=utf-8"),
+    "/reader/action-scores.mjs": ("action-scores.mjs", "text/javascript; charset=utf-8"),
 }
 COUNTRY_ALIASES = {"KGZ": ("Kyrgyz Republic",), "MDA": ("Moldova", "Republic of Moldova"), "TUR": ("Turkey",)}
 POLICY_TITLES = {

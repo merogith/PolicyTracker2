@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "domains": [
     "Climate",
     "Economy and livelihoods",
@@ -142591,6 +142591,59 @@
                   "end": 951
                 }
               ]
+            },
+            {
+              "id": "e5ec5804cd8a0dcecb69",
+              "statement": "If Belarus participates in the mechanism to promote greenhouse gas emissions reductions and support sustainable development, it will support allocating a share of proceeds to climate change adaptation in developing countries, especially the least developed and vulnerable, to promote equitable and sustainable development globally.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods",
+                "Society and inclusion"
+              ],
+              "stage": "Commitment",
+              "page": 25,
+              "quote": "в случае участия в механизме содействия сокращению выбросов парниковых газов и поддержки устойчивого развития, упомянутого в статье 4 пункте 4 Парижского согла- шения, Республика Беларусь поддержит выделение части поступлений на поддержку адаптации к изменению климата в развивающихся странах, особенно наименее разви- тых и уязвимых, ради содействия справедливому и устойчивому развитию на глобаль- ном уровне",
+              "english": "If the Republic of Belarus participates in the mechanism to promote greenhouse gas emissions reductions and support sustainable development referred to in Article 4, paragraph 4 of the Paris Agreement, it will support allocating a share of proceeds to support adaptation to climate change in developing countries, especially the least developed and vulnerable, in order to promote equitable and sustainable development globally",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-0c3ac57eba1f25c4",
+                  "page": 25,
+                  "originalExcerpt": "в случае участия в механизме содействия сокращению выбросов парниковых газов и \nподдержки устойчивого развития, упомянутого в статье 4 пункте 4 Парижского согла-\nшения, Республика Беларусь поддержит выделение части поступлений на поддержку \nадаптации к изменению климата в развивающихся странах, особенно наименее разви-\nтых и уязвимых, ради содействия справедливому и устойчивому развитию на глобаль-\nном уровне",
+                  "englishExcerpt": "If the Republic of Belarus participates in the mechanism to promote greenhouse gas emissions reductions and support sustainable development referred to in Article 4, paragraph 4 of the Paris Agreement, it will support allocating a share of proceeds to support adaptation to climate change in developing countries, especially the least developed and vulnerable, in order to promote equitable and sustainable development globally",
+                  "start": 78,
+                  "end": 490
+                }
+              ]
+            },
+            {
+              "id": "a0dec9d1cb463cf1b0e8",
+              "statement": "Belarus’s NDC describes implementation of its long-term 2035 goal as ensuring equal rights to a favorable environment for everyone in society, taking into account the particular vulnerability of children and adolescents to climate change.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 25,
+              "quote": "Посредством реализации поставленной долгосрочной цели ОНУВ на 2035 год Респуб- лика Беларусь выходит на траекторию снижения выбросов парниковых газов, обеспе- чивая баланс между антропогенными выбросами из источников и абсорбцией поглоти- телями парниковых газов в свете национальных обстоятельств, а также равные права на благоприятную окружающую среду для всего общества, в том числе с учетом особой уязвимости к климатическим изменениям детей и подростков.",
+              "english": "By implementing its long-term NDC goal for 2035, the Republic of Belarus is moving onto a trajectory of declining greenhouse gas emissions, ensuring a balance between anthropogenic greenhouse gas emissions by sources and removals by sinks in light of national circumstances, as well as equal rights to a favorable environment for all of society, including by taking into account the particular vulnerability of children and adolescents to climate change.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-0c3ac57eba1f25c4",
+                  "page": 25,
+                  "originalExcerpt": "Посредством реализации поставленной долгосрочной цели ОНУВ на 2035 год Респуб-\nлика Беларусь выходит на траекторию снижения выбросов парниковых газов, обеспе-\nчивая баланс между антропогенными выбросами из источников и абсорбцией поглоти-\nтелями парниковых газов в свете национальных обстоятельств, а также равные права на \nблагоприятную окружающую среду для всего общества, в том числе с учетом особой \nуязвимости к климатическим изменениям детей и подростков.",
+                  "englishExcerpt": "By implementing its long-term NDC goal for 2035, the Republic of Belarus is moving onto a trajectory of declining greenhouse gas emissions, ensuring a balance between anthropogenic greenhouse gas emissions by sources and removals by sinks in light of national circumstances, as well as equal rights to a favorable environment for all of society, including by taking into account the particular vulnerability of children and adolescents to climate change.",
+                  "start": 1636,
+                  "end": 2097
+                }
+              ]
             }
           ],
           "analysis": {
@@ -142614,19 +142667,26 @@
               20,
               22,
               23,
-              24,
-              25
+              24
             ],
             "remainingPages": [],
-            "accepted": 141,
+            "accepted": 143,
             "highlights": 7,
             "batchReceipts": [
               "c6a65410332e546433718ee9faabec376c569f1903ff744636ec57b8ba142106"
             ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
+              25
+            ],
+            "reviewRecheckedPages": [
+              25
+            ],
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
           "status": "Page-by-page review with open questions",
-          "earlierHighlights": []
+          "earlierHighlights": [],
+          "reviewRedirects": {}
         }
       ]
     },
@@ -221725,6 +221785,58 @@
                   "end": 2174
                 }
               ]
+            },
+            {
+              "id": "395434a293b1c794251e",
+              "statement": "Kazakhstan reports progress since adopting the Sendai Framework for Disaster Risk Reduction (2015–2030) in implementing activities aligned with the framework’s four priorities.",
+              "type": "Reported implementation",
+              "domain": "Disaster management",
+              "domains": [
+                "Disaster management"
+              ],
+              "stage": "Underway",
+              "page": 18,
+              "quote": "Since the adoption of the Sendai Framework for Disaster Risk Reduction (2015 -2030) by Kazakhstan progress has been made in implementing activities aligned with the four priorities of the Sendai Framework.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-308f43b46e75702f",
+                  "page": 18,
+                  "originalExcerpt": "Since the adoption of the Sendai Framework for Disaster \nRisk Reduction (2015 -2030) by Kazakhstan progress has been made in \nimplementing activities aligned with the four priorities of the Sendai \nFramework.",
+                  "englishExcerpt": "",
+                  "start": 1155,
+                  "end": 1363
+                }
+              ]
+            },
+            {
+              "id": "2ce4280d6ef53be581fd",
+              "statement": "Kazakhstan’s NDC expects the country’s disaster risk reduction legislative and institutional framework to enable climate change adaptation and risk management to be integrated into policy and practice at both national and subnational levels, with participation by stakeholders including vulnerable communities and youth and with attention to gender considerations. The framework is also expected to enable stronger regional cooperation through the Center for Emergency Situations and Disaster Risk Reduction, established in Almaty in 2016 and serving Kazakhstan, Kyrgyzstan and Afghanistan.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Disaster management",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 18,
+              "quote": "The D RR-related legislative and institutional framework will enable integrated mainstreaming of adaptation to climate change and risk management at both, national and sub-national levels, with the involvement of stakeholders such as vulnerable communities and youth, taking into account gender considerations and enhanced cooperation regionally, enabled through the Center for Emergency Situations and Disaster Risk Reduction, set up in Almaty in 2016 and serving Kazakhstan and its neighbors, Kyrgyzstan, and Afghanistan.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-308f43b46e75702f",
+                  "page": 18,
+                  "originalExcerpt": "The D RR-related legislative and institutional framework will \nenable integrated mainstreaming of adaptation to climate change and risk \nmanagement at both, national and sub-national levels, with the involvement of \nstakeholders such as vulnerable communities and youth, taking into account \ngender considerations and enhanced cooperation regionally, enabled through \nthe Center for Emergency Situations and Disaster Risk Reduction, set up in \nAlmaty in 2016 and serving Kazakhstan and its neighbors, Kyrgyzstan, and \nAfghanistan.",
+                  "englishExcerpt": "",
+                  "start": 1364,
+                  "end": 1894
+                }
+              ]
             }
           ],
           "analysis": {
@@ -221745,16 +221857,22 @@
               14,
               15,
               16,
-              17,
-              18
+              17
             ],
             "remainingPages": [],
-            "accepted": 194,
+            "accepted": 196,
             "highlights": 6,
             "batchReceipts": [
               "50b4102c70a311a01d5bd9c04b11b510fa972258de4e6dd2e1290026642cc13a"
             ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
+              18
+            ],
+            "reviewRecheckedPages": [
+              18
+            ],
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
           "status": "Page-by-page review with open questions",
           "earlierHighlights": [
@@ -221787,7 +221905,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "reviewRedirects": {}
         },
         {
           "id": "doc-f2def2eb3254f3ed",
@@ -489437,6 +489556,522 @@
                   "end": 1036
                 }
               ]
+            },
+            {
+              "id": "972bc588c7e325334e93",
+              "statement": "The plan defines climate change as a change in the state of the climate identifiable in the mean and/or variability of its properties that persists for an extended period, typically decades or longer. It may result from natural internal processes, external forces, or persistent anthropogenic changes in atmospheric composition or land use.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 5,
+              "quote": "Climate change A change in the state of the climate that can be identified by changes in the mean and/or the variability of its properties and that persists for an extended period, typically decades or longer. Climate change may be due to natural internal processes or external forces, or to persistent anthropogenic changes in the composition of the atmosphere or in land use.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 5,
+                  "originalExcerpt": "Climate change A change in the state of the climate that can be identified by changes in the \nmean and/or the variability of its properties and that persists for an extended \nperiod, typically decades or longer. Climate change may be due to natural \ninternal processes or external forces, or to persistent anthropogenic changes \nin the composition of the atmosphere or in land use.",
+                  "englishExcerpt": "",
+                  "start": 233,
+                  "end": 614
+                }
+              ]
+            },
+            {
+              "id": "aa9332954d64d852bbab",
+              "statement": "The plan defines resilience as the ability of a system or community exposed to hazards or related exogenous shocks and stressors to resist, absorb, accommodate, adapt to, transform, and recover from their effects in a timely and efficient manner through structural and non-structural measures.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Disaster management"
+              ],
+              "stage": null,
+              "page": 5,
+              "quote": "Resilience Ability of a system or community exposed to hazards or related exogenous shocks and stressors to resist, absorb, accommodate, adapt to, transform, and recover from their effects in a timely and efficient manner through structural and non-structural measures.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 5,
+                  "originalExcerpt": "Resilience Ability of a system or community exposed to hazards or related exogenous \nshocks and stressors to resist, absorb, accommodate, adapt to, transform, \nand recover from their effects in a timely and efficient manner through \nstructural and non-structural measures.",
+                  "englishExcerpt": "",
+                  "start": 2170,
+                  "end": 2442
+                }
+              ]
+            },
+            {
+              "id": "f71352143f756219e5b4",
+              "statement": "The executive summary reports that Montenegro’s Climate Change Adaptation Plan preparation included a vulnerability assessment, an institutional capacity analysis and a gender analysis for each of the four priority sectors of agriculture, water, health and tourism.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Agriculture",
+                "Water",
+                "Health",
+                "Tourism, Culture and heritage",
+                "Society and inclusion"
+              ],
+              "stage": "Delivered",
+              "page": 6,
+              "quote": "The CCAP process in Montenegro started with identifying priority sectors requiring adaptation to climate change in Montenegro, and they are Agriculture, Water, Health and Tourism, in addition to a cross - cutting thematic area which included aspects around gender and inclusion. For each of these sectors a vulnerability assessment, analysis of institution al capacities, and analysis of gender aspects was conducted.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 6,
+                  "originalExcerpt": "The CCAP process in Montenegro started with identifying priority sectors requiring adaptation to climate \nchange in Montenegro, and they are Agriculture, Water, Health and Tourism, in addition to a cross -\ncutting thematic area which included aspects around gender and inclusion. For each of these sectors a \nvulnerability assessment, analysis of institution al capacities, and analysis of gender aspects was \nconducted.",
+                  "englishExcerpt": "",
+                  "start": 2785,
+                  "end": 3205
+                }
+              ]
+            },
+            {
+              "id": "174cf0262b70c74c0aa6",
+              "statement": "The executive summary describes the detailed Action Plan as covering the first two years of implementation. The contents list Appendix A as the Action Plan for 2025–2027.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "The annexes include a detailed Action Plan for the first two years of the implementation, a list of priority measures by sector, a set of indicators to monitor the progress, and sectoral climate vulnerability analyses.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 7,
+                  "originalExcerpt": "The annexes include a detailed Action Plan for the first two years of the implementation, a list of priority \nmeasures by sector, a set of indicators to monitor the progress, and sectoral climate vulnerability \nanalyses.",
+                  "englishExcerpt": "",
+                  "start": 631,
+                  "end": 851
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 4,
+                  "originalExcerpt": "Appendix A: Action Plan 2025 – 2027",
+                  "englishExcerpt": "",
+                  "start": 1366,
+                  "end": 1401
+                }
+              ]
+            },
+            {
+              "id": "bfd085eac2b764bfcc33",
+              "statement": "The plan’s monitoring and evaluation framework identifies institutional roles and responsibilities and provides for indicators to track progress in implementing measures.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "- Monitoring and Evaluation Tools (M&E): o Roles and responsibilities of institutions; o Indicators to monitor progress in implementing measures.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 7,
+                  "originalExcerpt": "- Monitoring and Evaluation Tools (M&E): \no Roles and responsibilities of institutions;  \no Indicators to monitor progress in implementing measures.",
+                  "englishExcerpt": "",
+                  "start": 1690,
+                  "end": 1838
+                }
+              ]
+            },
+            {
+              "id": "55c22350371b99f6957f",
+              "statement": "The CCAP gives conflicting accounts of Montenegro’s UNFCCC status. The introduction refers to Montenegro as an Annex II country, while the strategic and legislative framework section reports that Montenegro joined the UNFCCC as a non-Annex-I Party in October 2006.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "In line with its internationally and nationally accepted commitments under the United Nations (UN) Framework Convention on Climate Change (UNFCCC), as an Annex II country, followed by the Kyoto Protocol, and the Paris Agreement (ratified in 2017), as well as in accordance with Montenegro's Program of Accession to the European Union and Article 9 of the Law on Protection Against the Adverse Effects of Climate Change (Official Gazette of Montenegro 73/19), Montenegro embarked on the development of the national Climate Change Adaptation Plan (CCAP), or National Adaptation Plan (which is the globally accepted title for the document).",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 11,
+                  "originalExcerpt": "In line with its internationally and nationally accepted commitments under the United Nations (UN) \nFramework Convention on Climate Change (UNFCCC), as an Annex II country, followed by the Kyoto \nProtocol, and the Paris Agreement (ratified in 2017), as well as in accordance with Montenegro's \nProgram of Accession to the European Union and Article 9 of the Law on Protection Against the Adverse \nEffects of Climate Change (Official Gazette of Montenegro  73/19), Montenegro embarked on  the \ndevelopment of the national Climate Change Adaptation Plan (CCAP), or National Adaptation Plan  \n(which is the globally accepted title for the document).",
+                  "englishExcerpt": "",
+                  "start": 27,
+                  "end": 673
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 16,
+                  "originalExcerpt": "● Montenegro joined the UN Framework Convention on Climate Change (UNFCCC) as a non-\nAnnex-I Party (October 2006);",
+                  "englishExcerpt": "",
+                  "start": 490,
+                  "end": 604
+                }
+              ]
+            },
+            {
+              "id": "71a630eeefc6428b6a5c",
+              "statement": "The CCAP reports that Montenegro’s adaptation planning process established coordination mechanisms and produced separate guidelines for revising and enhancing the plan during its ten-year period of validity.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Delivered",
+              "page": 12,
+              "quote": "The outcome of this entire process is the Climate Change Adaptation Plan, along with the establishment of coordination mechanisms and clear guidelines for its revision and enhancement during its ten-year period of validity.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 12,
+                  "originalExcerpt": "The outcome of this entire process is the Climate Change Adaptation Plan, along with the establishment \nof coordination mechanisms and clear guidelines for its revision and enhancement during its ten-year \nperiod of validity.",
+                  "englishExcerpt": "",
+                  "start": 939,
+                  "end": 1164
+                }
+              ]
+            },
+            {
+              "id": "2decfc67101b7adbc075",
+              "statement": "The CCAP says the guidelines for future revisions, covering capacity-building programmes, adaptation targets, vulnerability assessment, monitoring and evaluation, and financial planning, will be elaborated through appropriate secondary legislation subject to a condition concerning the proposed Climate Change Law.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": "Planned action",
+              "page": 12,
+              "quote": "Guidelines for future CCAP revisions: The process identified a set of guidelines for: improving and creating capacity building programs, setting adaptation targets, vulnerability assessment, monitoring and evaluation, and financial planning. Once the proposal of the Climate Change Law, these guidelines will be elaborate through appropriate secondary legislation.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 12,
+                  "originalExcerpt": "Guidelines for future CCAP revisions:  The process identified a set of guidelines for: improving and \ncreating capacity building programs, setting adaptation targets, vulnerability assessment, monitoring \nand evaluation, and financial planning. Once the proposal of the Climate Change Law, these guidelines \nwill be elaborate through appropriate secondary legislation.",
+                  "englishExcerpt": "",
+                  "start": 567,
+                  "end": 935
+                }
+              ]
+            },
+            {
+              "id": "230425d036c69b5ac372",
+              "statement": "According to the CCAP’s account of the Paris Agreement, parties, including European countries, are to respect, promote and consider their respective obligations when taking climate action. The passage names human rights, the right to health, the rights of Indigenous peoples, local communities, migrants, children, persons with disabilities and people in vulnerable situations, and the right to development. It also names gender equality, women’s empowerment and intergenerational equity.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion",
+                "Health"
+              ],
+              "stage": "Commitment",
+              "page": 15,
+              "quote": "At the international level under the Paris Agreement, parties, including the European countries, are to \"respect, promote and consider their respective obligations on human rights the right to health, the rights of indigenous peoples, local communities, migrants, children, persons with disabilities and people in vulnerable situations and the right to development, as well as gender equality, empowerment of women and intergenerational equity\" when taking climate action.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 15,
+                  "originalExcerpt": "At the \ninternational level under the Paris Agreement, parties, including the European countries, are to \"respect, \npromote and consider their respective obligations on human rights the right to health, the rights of \nindigenous peoples, local communities, migrants, children, persons with disabilities and people in \nvulnerable situations and the right to development, as well as gender equality, empowerment of women \nand intergenerational equity\"  when taking climate action.",
+                  "englishExcerpt": "",
+                  "start": 426,
+                  "end": 904
+                }
+              ]
+            },
+            {
+              "id": "07474758a8a8dabcd223",
+              "statement": "The CCAP describes retrospective assessment as a planning method that allows policymakers and stakeholders to assess past adaptation efforts and identify strengths, weaknesses and lessons learned to refine future adaptation strategies.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 15,
+              "quote": "Through a proper planning process, policymakers and stakeholders can assess past adaptation efforts, identify strengths, weaknesses, and lessons learned. This retrospective analysis helps to refine future adaptation strategies, enabling the CCAP to evolve and stay relevant amidst a changing climate landscape.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 15,
+                  "originalExcerpt": "Through a  proper planning  process, policymakers and stakeholders can assess past adaptation \nefforts, identify strengths, weaknesses, and lessons learned. This retrospective analysis helps to refine \nfuture adaptation strategies, enabling the CCAP to evolve and stay relevant amidst a changing climate \nlandscape.",
+                  "englishExcerpt": "",
+                  "start": 1047,
+                  "end": 1362
+                }
+              ]
+            },
+            {
+              "id": "251adf62e4c854d2cfee",
+              "statement": "After restoring its independence, Montenegro focused on consolidating international treaties inherited from former Yugoslavia and the State Union of Serbia and Montenegro, following international law principles on treaty succession.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 16,
+              "quote": "After restoring its independence, Montenegro focused on consolidating international treaties inherited from former Yugoslavia and the State Union of Serbia and Montenegro. The country followed international law principles regarding treaty succession.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 16,
+                  "originalExcerpt": "After restoring its independence, Montenegro focused on consolidating international treaties inherited \nfrom former Yugoslavia and the State Union of Serbia and Montenegro. The country followed \ninternational law principles regarding treaty succession.",
+                  "englishExcerpt": "",
+                  "start": 130,
+                  "end": 382
+                }
+              ]
+            },
+            {
+              "id": "b18b8d5785617dec9c87",
+              "statement": "Montenegro’s National Climate Change Strategy until 2030 recommends developing a National Adaptation Plan in line with recommendations from the United Nations Framework Convention on Climate Change and the provisions of the Decision on the EU Monitoring Mechanism and Regulation (EU) 2018/1999.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 17,
+              "quote": "National Climate Change Strategy until 2030",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 17,
+                  "originalExcerpt": "National Climate Change Strategy until 2030",
+                  "englishExcerpt": "",
+                  "start": 2402,
+                  "end": 2445
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 17,
+                  "originalExcerpt": "In line with the recommendations from the United \nNations Framework Convention on Climate Change and the provisions of the Decision on the EU \nMonitoring Mechanism and Regulation (EU) 2018/1999, the strategy recommends the development of \na National Adaptation Plan.",
+                  "englishExcerpt": "",
+                  "start": 2906,
+                  "end": 3172
+                }
+              ]
+            },
+            {
+              "id": "abc288f031f0df934d48",
+              "statement": "In its account of Montenegro’s Fiscal Strategy for 2021–2024, the CCAP identifies smart, sustainable and inclusive economic growth that contributes to improving the quality of life of all citizens as the main objective of Montenegro’s economic policy. The passage links that objective to Montenegro’s challenges in reducing adverse climate impacts and identifies health and a healthy environment as a foundational principle of the Government’s work.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods",
+                "Society and inclusion",
+                "Health"
+              ],
+              "stage": null,
+              "page": 18,
+              "quote": "Starting from the identified challenges in reducing the negative impact of climate change that Montenegro faces on its path to social and economic development, and in line with one of the foundational principles of the Government's work – health and a healthy environment – the main goal of Montenegro's economic policy is \"to achieve smart, sustainable, and inclusive economic growth that will contribute to the improvement of the quality of life for all its citizens.\"",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "Starting from the identified challenges in reducing the negative impact of climate change that \nMontenegro faces on its path to social and economic development, and in line with one of the \nfoundational principles of the Government's work – health and a healthy environment – the main goal \nof Montenegro's economic policy is \"to achieve smart, sustainable, and inclusive economic growth that \nwill contribute to the improvement of the quality of life for all its citizens.\"",
+                  "englishExcerpt": "",
+                  "start": 8,
+                  "end": 482
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 17,
+                  "originalExcerpt": "Fiscal Strategy for the period 2021–2024",
+                  "englishExcerpt": "",
+                  "start": 4328,
+                  "end": 4368
+                }
+              ]
+            },
+            {
+              "id": "e964a35e6bb3dcfb01e1",
+              "statement": "In its account of Montenegro’s Fiscal Strategy for 2021–2024, the CCAP says activities to reduce adverse climate impacts will be financed through Montenegro’s national budget, local self-government budgets, the Protection and Rescue Fund, loans, programmes and projects funded by the EU and other international organisations, and other sources.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": "Planned action",
+              "page": 18,
+              "quote": "The implementation of activities aimed at reduci the adverse effects of climate change will be financed from the budget of Montenegro, the budgets of local self -government units, funds from the Protection and Rescue Fund, loans, the through programs and projects f unded by EU and other internation al organizations, as well as from other sources.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "The implementation of activities \naimed at reduci the adverse effects of climate change will be financed from the budget of Montenegro, \nthe budgets of local self -government units, funds from the Protection and Rescue Fund, loans, the \nthrough programs and projects f unded by EU and other internation al organizations, as well as from \nother sources.",
+                  "englishExcerpt": "",
+                  "start": 483,
+                  "end": 835
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 17,
+                  "originalExcerpt": "Fiscal Strategy for the period 2021–2024",
+                  "englishExcerpt": "",
+                  "start": 4328,
+                  "end": 4368
+                }
+              ]
+            },
+            {
+              "id": "20cc3ba735e740decff4",
+              "statement": "In the CCAP’s account of the Fiscal Strategy for 2021–2024, the Government of Montenegro will allocate a budget for each year of the plan’s implementation from its own sources, appropriate international community funds, or both. The total national budget allocation in the coming years depends on the amounts planned for those purposes in the annual budget laws of the key implementers of the activities identified in the plan.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": "Commitment",
+              "page": 18,
+              "quote": "The Government of Montenegro will allocate a budget for each year of the plan's implementation from its own sources and/or from appropriate international community funds. The total amount of funds to be allocated from the national budget in the coming years to finance the plan will depend on the funds planned for these purposes in the annual budget laws of the key implementers of the activities identified by the plan.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "The Government of Montenegro will allocate a budget for each year of the plan's \nimplementation from its own sources and/or from appropriate international community funds. The total \namount of funds to be allocated from the national budget in the coming years to finance the plan will \ndepend on the funds planned for these purposes in the annual budget laws of the key implementers of \nthe activities identified by the plan.",
+                  "englishExcerpt": "",
+                  "start": 836,
+                  "end": 1261
+                },
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 17,
+                  "originalExcerpt": "Fiscal Strategy for the period 2021–2024",
+                  "englishExcerpt": "",
+                  "start": 4328,
+                  "end": 4368
+                }
+              ]
+            },
+            {
+              "id": "797c72c1f7b8990b49e4",
+              "statement": "The CCAP’s account of chapter 5 of Montenegro’s National Security Strategy attributes intense and frequent occurrences of large and catastrophic fires, garbage, floods, extreme meteorological phenomena, earthquakes and other natural disasters to climate change. The account says these threaten lives and health, harm the environment, endanger the survival of many plant and animal species, and threaten cultural heritage.",
+              "type": "Concern",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Disaster management",
+                "Health",
+                "Biodiversity, Land Use, Forestry, and Ecosystems",
+                "Tourism, Culture and heritage"
+              ],
+              "stage": null,
+              "page": 18,
+              "quote": "The National Security Strategy in chapter 5 - Security challenges, risks and threats - defines that the lack of natural resources and the degradation of the environment are the result of climate change, large emissions of harmful gases, uncontrolled and improper use of natural resources. Clim ate change, as one of the biggest problems of today, results in intense and frequent occurrences of large and catastrophic fires, garbage, floods, extreme meteorological phenomena, earthquakes and other natural disasters, which threaten the lives and healt h of people, adversely affect the environment and pose a danger to survival of many plant and animal species, as well as cultural heritage.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "The National Security Strategy in chapter 5 - Security challenges, risks and threats - defines that the \nlack of natural resources and the degradation of the environment are the result of climate change, large \nemissions of harmful gases, uncontrolled and improper use of natural resources. Clim ate change, as \none of the biggest problems of today, results in intense and frequent occurrences of large and \ncatastrophic fires, garbage, floods, extreme meteorological phenomena, earthquakes and other natural \ndisasters, which threaten the lives and healt h of people, adversely affect the environment and pose a \ndanger to survival of many plant and animal species, as well as cultural heritage.",
+                  "englishExcerpt": "",
+                  "start": 2717,
+                  "end": 3413
+                }
+              ]
+            },
+            {
+              "id": "74781016bbdc007fce0b",
+              "statement": "In its account of Montenegro’s Healthcare Development Strategy 2023–2027, the CCAP links the strategy’s emphasis on primary healthcare to strengthening prevention measures as a basis for citizens’ readiness for emerging changes.",
+              "type": "Policy intent",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 18,
+              "quote": "In addition, the Healthcare Development Strategy 2023 -2027 emphasizes primary healthcare, which means strengthening the prevention and prevention measures as the basis for citizens' readiness for emerging changes.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "In addition, \nthe Healthcare Development Strategy 2023 -2027 emphasizes primary healthcare, which means \nstrengthening the prevention and prevention measures as the basis for citizens' readiness for emerging \nchanges.",
+                  "englishExcerpt": "",
+                  "start": 4056,
+                  "end": 4273
+                }
+              ]
+            },
+            {
+              "id": "7374fa6fe24c547fc818",
+              "statement": "Strategic Goal 1 of Montenegro’s Healthcare Development Strategy 2023–2027 calls for establishing a new model of healthcare provision that promotes quality healthcare with the citizen at the centre and focuses on primary healthcare.",
+              "type": "Policy intent",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 18,
+              "quote": "the Healthcare Development Strategy 2023 -2027 emphasizes primary healthcare, which means strengthening the prevention and prevention measures as the basis for citizens' readiness for emerging changes. The Strategy foresees the following through its objectives: Strategic Goal 1: Establish a new model of healthcare provision that promotes quality healthcare with the citizen at the centre, focusing on primary healthcare.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-48cdca3c56bf0c7d",
+                  "page": 18,
+                  "originalExcerpt": "the Healthcare Development Strategy 2023 -2027 emphasizes primary healthcare, which means \nstrengthening the prevention and prevention measures as the basis for citizens' readiness for emerging \nchanges.  \nThe Strategy foresees the following through its objectives:  \nStrategic Goal 1: Establish a new model of healthcare provision that promotes quality healthcare with \nthe citizen at the centre, focusing on primary healthcare.",
+                  "englishExcerpt": "",
+                  "start": 4070,
+                  "end": 4499
+                }
+              ]
             }
           ],
           "analysis": {
@@ -489445,19 +490080,11 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 229,
             "reviewIssuesPages": [
-              5,
-              6,
               7,
               8,
               9,
-              11,
-              12,
               13,
               14,
-              15,
-              16,
-              17,
-              18,
               19,
               20,
               22,
@@ -489608,7 +490235,7 @@
               228
             ],
             "remainingPages": [],
-            "accepted": 2462,
+            "accepted": 2480,
             "highlights": 4,
             "batchReceipts": [
               "170cfb37f48b3dea998772f6c5252f522962395446b14369cbaec3a60f34c39e",
@@ -489623,7 +490250,33 @@
               "05bcac6b087b664b0f1cf4ee04046766bcb804d96aed3ab90198abc1c45167e0",
               "29726835dc47b84b63c1"
             ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
+              5,
+              6,
+              11,
+              12,
+              15,
+              16,
+              17,
+              18
+            ],
+            "reviewRecheckedPages": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
           "status": "Page-by-page review with open questions",
           "earlierHighlights": [
@@ -489729,7 +490382,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "reviewRedirects": {}
         },
         {
           "id": "doc-7529c87781de8972",
@@ -513049,39 +513703,6 @@
                   "englishExcerpt": "",
                   "start": 2454,
                   "end": 2670
-                }
-              ]
-            },
-            {
-              "id": "719dfccb0e0303bad84a",
-              "statement": "For 2016-2021, the Programme also reports a large increase in road freight and air transport volumes and a decline in passenger transport.",
-              "type": "Context",
-              "domain": "Transport",
-              "domains": [
-                "Transport"
-              ],
-              "stage": null,
-              "page": 10,
-              "quote": "The physical volume indices for land transport services in the 2016-2021 period",
-              "english": "",
-              "sourceKind": "anchored-claim",
-              "method": "regional-corpus-v1",
-              "evidence": [
-                {
-                  "documentId": "doc-2ebb4fe8294a0ae1",
-                  "page": 10,
-                  "originalExcerpt": "The physical volume indices for land transport services \nin the 2016-2021 period",
-                  "englishExcerpt": "",
-                  "start": 2671,
-                  "end": 2751
-                },
-                {
-                  "documentId": "doc-2ebb4fe8294a0ae1",
-                  "page": 10,
-                  "originalExcerpt": "In the same period, a large increase in the volume of road freight and \nair transport was recorded, with a decrease in passenger transport.",
-                  "englishExcerpt": "",
-                  "start": 2924,
-                  "end": 3063
                 }
               ]
             },
@@ -559660,6 +560281,440 @@
                   "end": 1260
                 }
               ]
+            },
+            {
+              "id": "1ca5a6b20df8deac3752",
+              "statement": "The Programme defines climate change adaptation as implementing measures intended to reduce the vulnerability of people, infrastructure, the economy and the environment, including natural resources, to climate change.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Buildings, Urbanization, and Infrastructure",
+                "Economy and livelihoods",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "The climate change adaptation process represents implementation of measures to ensure reduced vulnerability to climate change of people, infrastructure, economy and environment, including natural resources.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 7,
+                  "originalExcerpt": "The climate change adaptation process represents implementation of measures to \nensure reduced vulnerability to climate change of people, infrastructure, economy and \nenvironment, including natural resources.",
+                  "englishExcerpt": "",
+                  "start": 3353,
+                  "end": 3561
+                }
+              ]
+            },
+            {
+              "id": "f73f36a27652b41165c5",
+              "statement": "The Programme reports that climate change impacts in Serbia amplify problems caused by air, water and soil pollution.",
+              "type": "Concern",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Water",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "Vulnerability to climate change is exacerbated by air, water and soil pollution. The way that climate change impacts the territory of Republic of Serbia further amplify the problems caused by the pollution.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 7,
+                  "originalExcerpt": "Vulnerability to climate change is exacerbated by air, water and soil pollution. \nThe way that climate change impacts the territory of Republic of Serbia further amplify the \nproblems caused by the pollution.",
+                  "englishExcerpt": "",
+                  "start": 2724,
+                  "end": 2932
+                }
+              ]
+            },
+            {
+              "id": "9ead144b338d26d82b61",
+              "statement": "Appendix 1 is an integral part of the Programme and contributes to the climate change assessment for the Republic of Serbia.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Delivered",
+              "page": 8,
+              "quote": "Appendix 1, which is printed along with this Programme and is an integral part of the Programme (hereinafter: Appendix 1), provides a contribution to the climate change assessment for the Republic of Serbia.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 8,
+                  "originalExcerpt": "Appendix 1, \nwhich is printed along with this Programme and is an integral part of the Programme \n(hereinafter: Appendix 1), provides a contribution to the climate change assessment for \nthe Republic of Serbia.",
+                  "englishExcerpt": "",
+                  "start": 2436,
+                  "end": 2646
+                }
+              ]
+            },
+            {
+              "id": "c54d8e308cb45616926b",
+              "statement": "Appendix 2 is an integral part of the Programme and contributes to the assessment of climate change impacts on Serbia’s agricultural sector.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Agriculture"
+              ],
+              "stage": "Delivered",
+              "page": 8,
+              "quote": "Appendix 2, which is printed along with this Programme and is an integral part of the Programme (hereinafter: Appendix 2), provides a contribution to the climate change impact assessment for the agricultural sector.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 8,
+                  "originalExcerpt": "Appendix 2, which is printed along with this Programme and is an \nintegral part of the Programme (hereinafter: Appendix 2), provides a contribution to the \nclimate change impact assessment for the agricultural sector.",
+                  "englishExcerpt": "",
+                  "start": 2647,
+                  "end": 2864
+                }
+              ]
+            },
+            {
+              "id": "781557702a55a5cccf8c",
+              "statement": "Appendix 3 is an integral part of the Programme and contributes to the assessment of climate change impacts on Serbia’s forests and forestry.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Delivered",
+              "page": 8,
+              "quote": "Appendix 3, which is printed along with this Programme and is an integral part of the Programme (hereinafter referred to as Appendix 3), provides a contribution to the climate change impact assessment for forests and forestry.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 8,
+                  "originalExcerpt": "Appendix 3, which is printed \nalong with this Programme and is an integral part of the Programme (hereinafter referred \nto as Appendix 3), provides a contribution to the climate change impact assessment for \nforests and forestry.",
+                  "englishExcerpt": "",
+                  "start": 2865,
+                  "end": 3094
+                }
+              ]
+            },
+            {
+              "id": "de70b3fe711513de3031",
+              "statement": "The Programme identifies Appendix 4 as an integral part that assesses the impacts of its measures and says this technical appendix is omitted from the English version.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Delivered",
+              "page": 8,
+              "quote": "Appendix 4, which is printed along with this Programme and is an integral part of the Programme (hereinafter: Appendix 4), provides measures impact assessment (this technical addition is not included in the version in English).",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 8,
+                  "originalExcerpt": "Appendix 4, which is printed along with this Programme and is an \nintegral part of the Programme (hereinafter: Appendix 4), provides measures impact \nassessment (this technical addition is not included in the version in English).",
+                  "englishExcerpt": "",
+                  "start": 3095,
+                  "end": 3324
+                }
+              ]
+            },
+            {
+              "id": "8b2996df106177bc74c9",
+              "statement": "Serbia’s Programme provides for implementing measures that enable the rapid incorporation of new scientific findings into the climate change adaptation process.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Commitment",
+              "page": 8,
+              "quote": "The Programme also ensures the implementation of interventions related to direct defence against climate hazards where the impacts cannot be mitigated, the implementation of measures enabling the initiation and maintenance of the adaptation process in the future in a sustainable manner, as well as the implementation of measures enabling rapid incorporation of new scientific findings into the adaptation process.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 8,
+                  "originalExcerpt": "The Programme also ensures the implementation of \ninterventions related to direct defence against climate hazards where the impacts cannot \nbe mitigated, the implementation of measures enabling the initiation and maintenance of \nthe adaptation process in the future in a sustainable manner, as well as the implementation \nof measures enabling rapid incorporation of new scientific findings into the adaptation \nprocess.",
+                  "englishExcerpt": "",
+                  "start": 828,
+                  "end": 1247
+                }
+              ]
+            },
+            {
+              "id": "9ab3ccbb91923669847f",
+              "statement": "In its description of Serbia’s local self-government system, the Programme gives the parenthetical count “29 in total, including Belgrade as a special status city”. The exact category covered by 29 is unclear.",
+              "type": "Context",
+              "domain": "Buildings, Urbanization, and Infrastructure",
+              "domains": [
+                "Buildings, Urbanization, and Infrastructure"
+              ],
+              "stage": null,
+              "page": 9,
+              "quote": "The local self-government system is a unitary and monotypic system, and consists of municipalities, cities and the City of Belgrade, as the local self-government units (29 in total, including Belgrade as a special status city). The total number of local self-government units is 197 (municipalities/city municipalities and cities).",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 9,
+                  "originalExcerpt": "The local self-government system is a unitary and \nmonotypic system, and consists of municipalities, cities and the City of Belgrade, as the \nlocal self-government units (29 in total, including Belgrade as a special status city). The \ntotal number of local self-government units is 197 (municipalities/city municipalities and \ncities).",
+                  "englishExcerpt": "",
+                  "start": 3306,
+                  "end": 3641
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 10,
+                  "originalExcerpt": "According to the Sustainable Urban Development Strategy of the Republic of Serbia \nuntil 2030, there are 222 urban centres with more than 2,000 inhabitants identified in \nSerbia, of which 30 have the status of cities.",
+                  "englishExcerpt": "",
+                  "start": 638,
+                  "end": 855
+                }
+              ]
+            },
+            {
+              "id": "22f07cec546e099bdfc2",
+              "statement": "For 2016-2021, the Programme reports that Serbia’s physical volume indices for land transport services rose by 43.8%, mainly owing to increases in road (72.9%) and river (103.3%) transport volumes. For the same period, it reports that rail and air transport service volumes decreased, and separately reports a large increase in road freight and air transport volumes alongside a decrease in passenger transport.",
+              "type": "Context",
+              "domain": "Transport",
+              "domains": [
+                "Transport"
+              ],
+              "stage": null,
+              "page": 10,
+              "quote": "The physical volume indices for land transport services in the 2016-2021 period increased by 43.8%, mainly due to the increase in the volume of road (72.9%) and river (103.3%) transport, while the volume of rail and air transport services decreased. In the same period, a large increase in the volume of road freight and air transport was recorded, with a decrease in passenger transport.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 10,
+                  "originalExcerpt": "The physical volume indices for land transport services \nin the 2016-2021 period increased by 43.8%, mainly due to the increase in the volume \nof road (72.9%) and river (103.3%) transport, while the volume of rail and air transport \nservices decreased. In the same period, a large increase in the volume of road freight and \nair transport was recorded, with a decrease in passenger transport.",
+                  "englishExcerpt": "",
+                  "start": 2671,
+                  "end": 3063
+                }
+              ]
+            },
+            {
+              "id": "34c6189c093b27248f72",
+              "statement": "Serbia generated 2.95 million tonnes of municipal waste in 2020. The Programme reports 1.17 kg per person per day, equivalent to 0.43 tonnes per person per year.",
+              "type": "Context",
+              "domain": "Waste",
+              "domains": [
+                "Waste"
+              ],
+              "stage": null,
+              "page": 10,
+              "quote": "In 2020, 2.95 million tons of municipal waste were generated in the Republic of Serbia, i.e. 1.17 kg per capita per day, or 0.43 t/year.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 10,
+                  "originalExcerpt": "In 2020, 2.95 million tons of municipal waste were generated in the Republic of \nSerbia, i.e. 1.17 kg per capita per day, or 0.43 t/year.",
+                  "englishExcerpt": "",
+                  "start": 4317,
+                  "end": 4454
+                }
+              ]
+            },
+            {
+              "id": "3cd3cdd770659f4aaebd",
+              "statement": "The Programme states that the 2030 Agenda for Sustainable Development, which came into force on January 1, 2016 and covers the period after 2015 through 2030, expects signatory countries to mobilize all resources to eradicate poverty, combat inequality and address climate change.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "The 2030 Agenda for Sustainable Development came into force on January 1, 2016. This global development agenda for the period after 2015 to 2030 expects the signatory countries to mobilize all resources to eradicate poverty, combat inequality and address climate change.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 11,
+                  "originalExcerpt": "The 2030 Agenda for Sustainable Development came into force on January 1, 2016. \nThis global development agenda for the period after 2015 to 2030 expects the signatory \ncountries to mobilize all resources to eradicate poverty, combat inequality and address \nclimate change.",
+                  "englishExcerpt": "",
+                  "start": 2094,
+                  "end": 2367
+                }
+              ]
+            },
+            {
+              "id": "9c9f8f5ad15192ffdff0",
+              "statement": "The Programme’s EU framework discussion records that Regulation (EU) 2018/1999 of 11 December 2018 repealed Regulation (EU) No 525/2013, which the Programme cites in its account of the legal basis for preparing the Climate Change Adaptation Programme.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 12,
+              "quote": "8REGULATION (EU) 2018/1999 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 11 December 2018 on the Governance of the Ener- gy Union and Climate Action, amending Regulations (EC) No 663/2009 and (EC) No 715/2009 of the European Parliament and of the Council, Directives 94/22/EC, 98/70/EC, 2009/31/EC, 2009/73/EC, 2010/31/EU, 2012/27/EU and 2013/30/EU of the European Parliament and of the Council, Council Directives 2009/119/EC and (EU) 2015/652 and repealing Regulation (EU) No 525/2013 of the European Parliament and of the Council,",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 12,
+                  "originalExcerpt": "8REGULATION (EU) 2018/1999 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 11 December 2018 on the Governance of the Ener-\ngy Union and Climate Action, amending Regulations (EC) No 663/2009 and (EC) No 715/2009 of the European Parliament and of the Council, \nDirectives 94/22/EC, 98/70/EC, 2009/31/EC, 2009/73/EC, 2010/31/EU, 2012/27/EU and 2013/30/EU of the European Parliament and of the \nCouncil, Council Directives 2009/119/EC and (EU) 2015/652 and repealing Regulation (EU) No 525/2013 of the European Parliament and of the \nCouncil,",
+                  "englishExcerpt": "",
+                  "start": 3676,
+                  "end": 4215
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 14,
+                  "originalExcerpt": "The Law prescribes the obligation to develop \nthe Climate Change Adaptation Programme, which is also an obligation under the Paris \nAgreement and Regulation (EU) No 525/2013 of the European Parliament and of the \nCouncil of the European Union of 21 May 2013 on a greenhouse gas monitoring and",
+                  "englishExcerpt": "",
+                  "start": 3630,
+                  "end": 3922
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 15,
+                  "originalExcerpt": "reporting mechanism and reporting other information at national and EU level relevant to \nclimate change.27",
+                  "englishExcerpt": "",
+                  "start": 3,
+                  "end": 110
+                }
+              ]
+            },
+            {
+              "id": "1c499135864d7ad4d8c8",
+              "statement": "Serbia’s Nature Protection Programme for 2021 to 2023 identifies a shortage of models for projecting climate change impacts on biodiversity.",
+              "type": "Barrier",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 13,
+              "quote": "The Nature Protection Programme of the Republic of Serbia for the period from 2021 until 2023 (“Official Gazette of the RS”, Number 53/21) 14 recognizes the direct impact of climate change on nature at the national level; weak interaction between climate change and biodiversity research networks, policy makers and stakeholders; lack of systematic monitoring of climate change impacts on biodiversity, as well as insufficient number of climate change impact projection models.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 13,
+                  "originalExcerpt": "The Nature Protection Programme of the Republic of Serbia for the period from 2021 \nuntil 2023 (“Official Gazette of the RS”, Number 53/21) 14 recognizes the direct impact of \nclimate change on nature at the national level; weak interaction between climate change \nand biodiversity research networks, policy makers and stakeholders; lack of systematic \nmonitoring of climate change impacts on biodiversity, as well as insufficient number of \nclimate change impact projection models.",
+                  "englishExcerpt": "",
+                  "start": 887,
+                  "end": 1369
+                }
+              ]
+            },
+            {
+              "id": "a7b78c6f996cd9926842",
+              "statement": "Serbia’s Law on Climate Change (Official Gazette of the RS, Number 26/21) requires preparation of the Climate Change Adaptation Programme. The Programme’s legislative review also describes preparation as an obligation under the Paris Agreement and Regulation (EU) No 525/2013. Its EU framework discussion records that Regulation (EU) 2018/1999 repealed Regulation (EU) No 525/2013.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 14,
+              "quote": "The Law on Climate Change (“Official Gazette of the RS”, Number 26/21)26- establishes the basis for planning, updating and implementing policies, measures and activities in the field of climate change adaptation. The Law prescribes the obligation to develop the Climate Change Adaptation Programme, which is also an obligation under the Paris Agreement and Regulation (EU) No 525/2013 of the European Parliament and of the Council of the European Union of 21 May 2013 on a greenhouse gas monitoring and",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 14,
+                  "originalExcerpt": "The Law on Climate Change (“Official Gazette of the RS”, Number 26/21)26- establishes \nthe basis for planning, updating and implementing policies, measures and activities in \nthe field of climate change adaptation. The Law prescribes the obligation to develop \nthe Climate Change Adaptation Programme, which is also an obligation under the Paris \nAgreement and Regulation (EU) No 525/2013 of the European Parliament and of the \nCouncil of the European Union of 21 May 2013 on a greenhouse gas monitoring and",
+                  "englishExcerpt": "",
+                  "start": 3415,
+                  "end": 3922
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 15,
+                  "originalExcerpt": "reporting mechanism and reporting other information at national and EU level relevant to \nclimate change.27",
+                  "englishExcerpt": "",
+                  "start": 3,
+                  "end": 110
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 12,
+                  "originalExcerpt": "8REGULATION (EU) 2018/1999 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 11 December 2018 on the Governance of the Ener-\ngy Union and Climate Action, amending Regulations (EC) No 663/2009 and (EC) No 715/2009 of the European Parliament and of the Council, \nDirectives 94/22/EC, 98/70/EC, 2009/31/EC, 2009/73/EC, 2010/31/EU, 2012/27/EU and 2013/30/EU of the European Parliament and of the \nCouncil, Council Directives 2009/119/EC and (EU) 2015/652 and repealing Regulation (EU) No 525/2013 of the European Parliament and of the \nCouncil,",
+                  "englishExcerpt": "",
+                  "start": 3676,
+                  "end": 4215
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 15,
+                  "originalExcerpt": "27  Agreement and Regulation (EU) No 525/2013 of the European Parliament and of the Council of 21 March 2013",
+                  "englishExcerpt": "",
+                  "start": 4420,
+                  "end": 4528
+                }
+              ]
+            },
+            {
+              "id": "b79f652e27b960777ba6",
+              "statement": "The Programme reports that Serbia’s 2016-2025 Tourism Development Strategy mentions climate change only once in its review of key tourism trends, where it says climate change could influence tourists’ behaviour and motivation.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Tourism, Culture and heritage"
+              ],
+              "stage": null,
+              "page": 14,
+              "quote": "The Tourism Development Strategy of the Republic of Serbia for the period 2016- 2025 (“Official Gazette of the RS”, Number 98/16)21 - in the key tourism trends review, the Strategy refers to climate change only once, specifying that it could influence the tourists’ behaviour and motivation.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 14,
+                  "originalExcerpt": "The Tourism Development Strategy of the Republic of Serbia for the period 2016-\n2025 (“Official Gazette of the RS”, Number 98/16)21 - in the key tourism trends review, the \nStrategy refers to climate change only once, specifying that it could influence the tourists’ \nbehaviour and motivation.",
+                  "englishExcerpt": "",
+                  "start": 1718,
+                  "end": 2011
+                }
+              ]
             }
           ],
           "analysis": {
@@ -559669,14 +560724,8 @@
             "reviewedPages": 180,
             "reviewIssuesPages": [
               4,
-              7,
-              8,
-              9,
               10,
-              11,
               12,
-              13,
-              14,
               16,
               18,
               19,
@@ -559789,7 +560838,7 @@
               178
             ],
             "remainingPages": [],
-            "accepted": 1656,
+            "accepted": 1670,
             "highlights": 6,
             "batchReceipts": [
               "6c467117ee2377f8e63fdd9e81edc903e5ff68d38f43da21d2b52b34c32e5a3a",
@@ -559802,7 +560851,27 @@
               "f55c4bcaf1f5d016ee2e",
               "0cf887c0b95b5c9c3a9972e337cf028616e9d840e4bda944427c3b2b8e389456"
             ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
+              7,
+              8,
+              9,
+              11,
+              13,
+              14
+            ],
+            "reviewRecheckedPages": [
+              4,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
           "status": "Page-by-page review with open questions",
           "earlierHighlights": [
@@ -559858,7 +560927,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "reviewRedirects": {
+            "719dfccb0e0303bad84a": "22f07cec546e099bdfc2"
+          }
         },
         {
           "id": "doc-3c65a5fcb6e952b1",
@@ -585075,6 +586147,268 @@
                   "end": 681
                 }
               ]
+            },
+            {
+              "id": "167d23ba40f3519148bc",
+              "statement": "Türkiye’s Climate Change Mitigation Strategy and Action Plan (2024–2030) prioritizes improving energy and resource efficiency across sectors.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Energy"
+              ],
+              "stage": null,
+              "page": 2,
+              "quote": "To implement its Updated First NDC, Türkiye has developed two key policy instruments: the Climate Change Mitigation Strateg y and Action Plan (2024 –2030)1 and the Climate Change Adaptation Strateg y and Action Plan (2024 –2030) 2. The Climate Mitigation Strategy and Action Plan outlines 49 strategies and 260 actions across seven main mitigation sectors. Sectoral strategies and actions focus on scaling up renewable energy generation, promoting electrification, and enhancing energy and resource efficiency across sectors, while achieving a modal shift in transport, sustainable soil and forest management in agriculture and forestry .",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 2,
+                  "originalExcerpt": "To implement its Updated First NDC, Türkiye has developed two key policy instruments: the \nClimate Change Mitigation Strateg y and Action Plan (2024 –2030)1 and the Climate Change \nAdaptation Strateg y and Action Plan (2024 –2030) 2. The Climate Mitigation Strategy and \nAction Plan outlines 49 strategies and 260 actions across seven main mitigation sectors. \nSectoral strategies and actions focus on scaling up renewable energy generation, promoting \nelectrification, and enhancing energy and resource efficiency across sectors, while achieving a \nmodal shift in transport, sustainable soil and forest management in agriculture and forestry .",
+                  "englishExcerpt": "",
+                  "start": 1748,
+                  "end": 2392
+                }
+              ]
+            },
+            {
+              "id": "72179821f6313cba1736",
+              "statement": "Under Türkiye’s Climate Law, every province must prepare a Local Climate Change Action Plan. The NDC says the plans are developed in line with just transition principles to ensure social and economic inclusiveness.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 4,
+              "quote": "Furthermore, the Climate Law institutionalizes local climate action by requiring all provinces to prepare Local Climate Change Action Plans. These plans are developed in line with just transition principles to ensure social and economic inclusiveness.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 4,
+                  "originalExcerpt": "Furthermore, the Climate Law institutionalizes local climate action by requiring all provinces \nto prepare Local Climate Change Action Plans. These plans are developed in line with just \ntransition principles to ensure social and economic inclusiveness.",
+                  "englishExcerpt": "",
+                  "start": 881,
+                  "end": 1134
+                }
+              ]
+            },
+            {
+              "id": "4c1ae0a50e54b27a1087",
+              "statement": "Türkiye submits its Second NDC information to facilitate clarity, transparency and understanding in line with Article 4, paragraph 8, of the Paris Agreement and Decision 4/CMA.1.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "INFORMATION TO FACI LITATE CLAR ITY, TRANSPARENCY AND UNDERSTAND ING In line with Article 4, paragraph 8 of the Paris Agreement and Decision 4/CMA.1 the Türkiye submits the following ICTU.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 7,
+                  "originalExcerpt": "INFORMATION TO FACI LITATE CLAR ITY, TRANSPARENCY AND UNDERSTAND ING \nIn line with Article 4, paragraph 8 of the Paris Agreement and Decision 4/CMA.1 the Türkiye submits the following ICTU.",
+                  "englishExcerpt": "",
+                  "start": 5,
+                  "end": 194
+                }
+              ]
+            },
+            {
+              "id": "fbf87e92043f6f9eb4fd",
+              "statement": "Türkiye’s Youth Climate Envoys developed a Youth Recommendation Report to inform the updated climate commitments in the Second NDC. The report was shared with ministries, stakeholders and NGOs during the Interministerial Meeting on child- and youth-sensitive NDC.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": "Delivered",
+              "page": 10,
+              "quote": "The Envoys have also contributed to national policy processes, including Türkiye’s Updated First NDC and LTS, organized the Local Conference of Youth (LCOY Türkiye) in 2024 and 2025, and represented Türkiye at COP27, COP28, and COP29. In preparation for the Second NDC , they conducted a nationwide survey with over 1,000 participants and developed a Youth Recommendation Report to inform the updated climate commitments, which was shared with ministries, stakeholders, and NGOs during the Interministerial Meeting on child- and youth-sensitive NDC.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 10,
+                  "originalExcerpt": "The Envoys have \nalso contributed to national policy processes, including Türkiye’s Updated First \nNDC and LTS, organized the Local Conference of Youth (LCOY Türkiye) in 2024 \nand 2025, and represented Türkiye at COP27, COP28, and COP29. In preparation \nfor the Second NDC , they conducted a nationwide survey with over 1,000 \nparticipants and developed a Youth Recommendation Report to inform the updated \nclimate commitments, which was shared with ministries, stakeholders, and NGOs \nduring the Interministerial Meeting on child- and youth-sensitive NDC.",
+                  "englishExcerpt": "",
+                  "start": 1077,
+                  "end": 1633
+                }
+              ]
+            },
+            {
+              "id": "20c3317dfa9c1eea82df",
+              "statement": "Türkiye’s Second NDC identifies equality between women and men as a cross-cutting principle of the country’s climate policies.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "These measures ensure that equality between women and men is a cross -cutting principle in Türkiye’s climate policies.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 11,
+                  "originalExcerpt": "These measures ensure that equality \nbetween women and men is a cross -cutting principle in Türkiye’s climate policies.",
+                  "englishExcerpt": "",
+                  "start": 455,
+                  "end": 574
+                }
+              ]
+            },
+            {
+              "id": "c2369c401b3bd63cd4cd",
+              "statement": "Türkiye had already submitted its First Biennial Transparency Report to the UNFCCC when it cited the report in its Second NDC for further details on national circumstances.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Delivered",
+              "page": 13,
+              "quote": "For further details on Türkiye’s national circumstances, please see its First BTR submitted to the UNFCCC, available at: https://unfccc.int/documents/642617.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 13,
+                  "originalExcerpt": "For further details on Türkiye’s national circumstances, please see its First BTR \nsubmitted to the UNFCCC, available at: https://unfccc.int/documents/642617.",
+                  "englishExcerpt": "",
+                  "start": 2003,
+                  "end": 2161
+                }
+              ]
+            },
+            {
+              "id": "f57dd99d62f1c8f687ea",
+              "statement": "Türkiye marks as N/A the Second NDC’s ICTU item for Parties that have agreed to act jointly under Article 4, paragraph 2, of the Paris Agreement. The item asks which Parties agreed to act jointly and what the terms of their agreement are.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 15,
+              "quote": "b Specific information applicable to Parties, including regional economic integration organizations and their member States, that have reached an agreement to act jointly under Article 4, paragraph 2, of the Paris Agreement, including the Parties that agreed to act jointly and the terms of the agreement, in accordance with Article 4, n/a 16 paragraphs 16 18, of the Paris Agreement; N/A",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 15,
+                  "originalExcerpt": "b Specific information applicable to Parties, \nincluding regional economic integration \norganizations and their member States, that have \nreached an agreement to act jointly under Article \n4, paragraph 2, of the Paris Agreement, \nincluding the Parties that agreed  to act jointly \nand the terms of the agreement, in accordance \nwith Article 4, n/a 16 paragraphs 16 18, of the \nParis Agreement; \nN/A",
+                  "englishExcerpt": "",
+                  "start": 1246,
+                  "end": 1644
+                }
+              ]
+            },
+            {
+              "id": "95a0b7781e4918afc765",
+              "statement": "Türkiye marks both ICTU reporting items on mitigation co-benefits under Article 4, paragraph 7, of the Paris Agreement as N/A for its Second NDC. The items ask how the economic and social consequences of response measures were considered in developing the NDC and which specific projects, measures and activities would contribute to mitigation co-benefits.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 16,
+              "quote": "d Each Party with a nationally determined contribution under Article 4 of the Paris Agreement that consists of adaptation action and/or economic diversification plans resulting in mitigation co - benefits consistent with Article 4, paragraph 7, of the Paris Agreement to submit information on: N/A d(i) How the economic and social consequences of response measures have been considered in developing the nationally determined contribution; N/A d(ii) Specific projects, measures and activities to be implemented to contribute to mitigation co - benefits, including information n/a 17 on adaptation plans that also yield mitigation co - benefits, which may cover, but are not limited to, key sectors, such as energy, resources, water resources, coastal resources, human settlements and urban planning, agriculture and forestry; and economic diversification actions, which N/A",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 16,
+                  "originalExcerpt": "d Each Party with a nationally determined \ncontribution under Article 4 of the Paris \nAgreement that consists of adaptation action \nand/or economic diversification plans resulting \nin mitigation co - benefits consistent with \nArticle 4, paragraph 7, of the Paris Agreement to \nsubmit information on: \nN/A \nd(i) How the economic and social consequences of \nresponse measures have been considered in \ndeveloping the nationally determined \ncontribution; \nN/A \nd(ii) Specific projects, measures and activities to be \nimplemented to contribute to mitigation co - \nbenefits, including information n/a 17 on \nadaptation plans that also yield mitigation co -\nbenefits, which may cover, but are not limited \nto, key sectors, such as energy, resources, water \nresources, coastal resources, human settlements \nand urban planning, agriculture and forestry; \nand economic diversification actions, which \nN/A",
+                  "englishExcerpt": "",
+                  "start": 823,
+                  "end": 1717
+                },
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 17,
+                  "originalExcerpt": "may cover, but are not limited to, sectors such as \nmanufacturing and industry, energy and mining, \ntransport and communication, construction, \ntourism, real estate, agriculture and fisheries.",
+                  "englishExcerpt": "",
+                  "start": 6,
+                  "end": 198
+                }
+              ]
+            },
+            {
+              "id": "69430ce913864fc6cdbf",
+              "statement": "Türkiye marks as N/A the separate ICTU item on assumptions and methodological approaches for accounting for the implementation of policies, measures or strategies in its Second NDC.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 17,
+              "quote": "b Assumptions and methodological approaches used for accounting for the implementation of policies and measures or strategies in the nationally determined contribution; N/A",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 17,
+                  "originalExcerpt": "b Assumptions and methodological approaches \nused for accounting for the implementation of \npolicies and measures or strategies in the \nnationally determined contribution; \nN/A",
+                  "englishExcerpt": "",
+                  "start": 1086,
+                  "end": 1262
+                }
+              ]
+            },
+            {
+              "id": "258f7e626378ed6537db",
+              "statement": "To pursue its commitment to long-term, low-emission development in line with Article 4.1 of the Paris Agreement, Türkiye reports that it prepared and communicated its Long-Term Climate Strategy, which outlines the pathway to net-zero emissions by 2053.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Delivered",
+              "page": 21,
+              "quote": "In line with Article 4.1 of the Paris Agreement, Türkiye is committed to pursuing long-term, low -emission development. To this end, Türkiye has prepared and communicated its LTS , which outlines the pathway toward achieving net -zero emissions by 2053.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6ac6f9eac76104a2",
+                  "page": 21,
+                  "originalExcerpt": "In line with Article 4.1 of the Paris Agreement, Türkiye is committed to pursuing \nlong-term, low -emission development. To this end, Türkiye has prepared  and \ncommunicated its LTS , which outlines the pathway toward achieving net -zero \nemissions by 2053.",
+                  "englishExcerpt": "",
+                  "start": 6,
+                  "end": 263
+                }
+              ]
             }
           ],
           "analysis": {
@@ -585082,7 +586416,15 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 21,
-            "reviewIssuesPages": [
+            "reviewIssuesPages": [],
+            "remainingPages": [],
+            "accepted": 220,
+            "highlights": 4,
+            "batchReceipts": [
+              "cf1352344ce2bc7cb33117eab0299386485263daafcc9fa44b8b590852f3618e"
+            ],
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
               2,
               4,
               5,
@@ -585095,15 +586437,22 @@
               17,
               21
             ],
-            "remainingPages": [],
-            "accepted": 210,
-            "highlights": 4,
-            "batchReceipts": [
-              "cf1352344ce2bc7cb33117eab0299386485263daafcc9fa44b8b590852f3618e"
+            "reviewRecheckedPages": [
+              2,
+              4,
+              5,
+              7,
+              10,
+              11,
+              13,
+              15,
+              16,
+              17,
+              21
             ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Page-by-page review complete",
           "earlierHighlights": [
             {
               "id": "927a1ef4842da6437129",
@@ -585209,7 +586558,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "reviewRedirects": {}
         },
         {
           "id": "doc-14f27ffd8da0edee",
@@ -616549,6 +617899,344 @@
                   "end": 2390
                 }
               ]
+            },
+            {
+              "id": "fc20af95a45a9c26fccb",
+              "statement": "Ukraine’s Intended Nationally Determined Contribution set a target of keeping GHG emissions in 2030 at or below 60% of the 1990 level. The Cabinet of Ministers of Ukraine approved it by Resolution No. 980 on September 16, 2015, and Ukraine submitted it to the UNFCCC Secretariat on September 19, 2016.",
+              "type": "Target",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Commitment",
+              "page": 1,
+              "quote": "As a Party to the UNFCCC and the Kyoto Protocol, Ukraine prepared its Intended Nationally Determined Contribution, which was approved by Resolution No. 980 of the Cabinet of Ministers of Ukraine on September 16, 2015, and submitted it to the UNFCCC Secretariat on September 19, 2016. Ukraine has set its target not to exceed 60% of GHG emissions in 2030 from 1990 level.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 1,
+                  "originalExcerpt": "As a Party to the UNFCCC and the Kyoto Protocol, Ukraine prepared its Intended \nNationally Determined Contribution, which was approved by Resolution No. 980 of \nthe Cabinet of Ministers of Ukraine on September 16, 2015, and submitted it to the \nUNFCCC Secretariat on September 19, 2016. Ukraine has set its target not to exceed \n60% of GHG emissions in 2030 from 1990 level.",
+                  "englishExcerpt": "",
+                  "start": 709,
+                  "end": 1083
+                }
+              ]
+            },
+            {
+              "id": "b5d648d4b8e7f36a89f0",
+              "statement": "Ukraine’s NDC2 identifies the devastating economic effects of the Russian Federation’s military aggression and its severe threats to people and the environment as barriers to planning and achieving sustainable low-carbon development in Ukraine over the medium and long term.",
+              "type": "Barrier",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods",
+                "Disaster management"
+              ],
+              "stage": null,
+              "page": 2,
+              "quote": "Meanwhile, military aggression of the Russian Federation has devastating consequences for the Ukrainian economy and brings vital threats to people and environment, which poses significant challenges for planning and achieving sustainable low-carbon development of Ukraine in medium and long terms.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 2,
+                  "originalExcerpt": "Meanwhile, military aggression of the Russian Federation has devastating \nconsequences for the Ukrainian economy and brings vital threats to people and \nenvironment, which poses significant challenges for planning and achieving \nsustainable low-carbon development of Ukraine in medium and long terms.",
+                  "englishExcerpt": "",
+                  "start": 5,
+                  "end": 305
+                }
+              ]
+            },
+            {
+              "id": "771bc28be9919ea02895",
+              "statement": "Ukraine’s NDC2 attributes the most damage from the Russian Federation’s actions in Ukraine to impacts on the housing, energy, transport, industrial and agricultural sectors.",
+              "type": "Concern",
+              "domain": "Disaster management",
+              "domains": [
+                "Disaster management",
+                "Buildings, Urbanization, and Infrastructure",
+                "Energy",
+                "Transport",
+                "Industry and mining",
+                "Agriculture"
+              ],
+              "stage": null,
+              "page": 2,
+              "quote": "The actions of the Russian Federation have caused the most damage to the housing, energy, transport, industrial, and agricultural sectors.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 2,
+                  "originalExcerpt": "The \nactions of the Russian Federation have caused the most damage to the housing, \nenergy, transport, industrial, and agricultural sectors.",
+                  "englishExcerpt": "",
+                  "start": 306,
+                  "end": 446
+                }
+              ]
+            },
+            {
+              "id": "e54f93afa02d71ee48b2",
+              "statement": "Ukraine’s NDC2 reports that other facilities of the listed types suffered critical damage as a result of the Russian Federation’s full-scale invasion of Ukraine, alongside the destruction of the Kakhovka hydropower plant. These types are thermal power plants, combined heat and power plants, hydropower plants and pumped-storage power plants.",
+              "type": "Concern",
+              "domain": "Energy",
+              "domains": [
+                "Energy",
+                "Disaster management"
+              ],
+              "stage": null,
+              "page": 2,
+              "quote": "In addition, as a result of the Russian Federation's full-scale invasion of Ukraine, the Kakhovka HPP has been destroyed, and other TPPs, CHPs, HPP and pumped storage PPs have suffered critical damage.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 2,
+                  "originalExcerpt": "In \naddition, as a result of the Russian Federation's full-scale invasion of Ukraine, the \nKakhovka HPP has been destroyed, and other TPPs, CHPs, HPP and pumped storage \nPPs have suffered critical damage.",
+                  "englishExcerpt": "",
+                  "start": 794,
+                  "end": 998
+                }
+              ]
+            },
+            {
+              "id": "94d43ac7a086ab2b31b9",
+              "statement": "Ukraine’s NDC2 warns that rebuilding the substantial part of its energy, industrial and transport infrastructure destroyed in the war will require large amounts of material and may temporarily increase GHG emissions during reconstruction.",
+              "type": "Concern",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Disaster management",
+                "Buildings, Urbanization, and Infrastructure",
+                "Energy",
+                "Industry and mining",
+                "Transport"
+              ],
+              "stage": null,
+              "page": 2,
+              "quote": "The war has destroyed a significant part of the energy, industrial, and transport infrastructure, while reconstruction requires the involvement of large amounts of material resources, which may temporarily lead to an increase in GHG emissions during the reconstruction period.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 2,
+                  "originalExcerpt": "The war has destroyed a significant part of \nthe energy, industrial, and transport infrastructure, while reconstruction requires the \ninvolvement of large amounts of material resources, which may temporarily lead to \nan increase in GHG emissions during the reconstruction period.",
+                  "englishExcerpt": "",
+                  "start": 2178,
+                  "end": 2457
+                }
+              ]
+            },
+            {
+              "id": "843f32b0fa23220272b7",
+              "statement": "Ukraine’s Law “On the Main Principles of the State Climate Policy” designates the Climate Change Adaptation Strategy as the main state planning document for adaptation. The strategy aims to increase climate resilience, reduce the vulnerability of ecosystems, economic sectors and the population, and strengthen resistance to current and expected climate impacts while reducing the associated risks to public health.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems",
+                "Economy and livelihoods",
+                "Health"
+              ],
+              "stage": null,
+              "page": 3,
+              "quote": "Ukraine recognizes the critical importance of climate change adaptation as one of the key areas of the state climate policy, in particular through the submission of the Communication on Adaptation to the UNFCCC, as well as in accordance with the requirements of the Law of Ukraine \"On the Main Principles of the State Climate Policy\" which defines the Climate Change Adaptation Strategy as the main document for state planning in this area, with the aim of increasing climate resilience, reducing the vulnerability of ecosystems, economic sectors, and the population, including increasing resistance and reducing risks to public health from the current and expected effects of climate change.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 3,
+                  "originalExcerpt": "Ukraine recognizes the critical importance of climate change adaptation as one of the \nkey areas of the state climate policy, in particular through the submission of the \nCommunication on Adaptation to the UNFCCC, as well as in accordance with the \nrequirements of the Law of Ukraine \"On the Main Principles of the State Climate \nPolicy\" which defines the Climate Change Adaptation Strategy as the main document \nfor state planning in this area, with the aim of increasing climate resilience, reducing \nthe vulnerability of ecosystems, economic sectors, and the population, including \nincreasing resistance and reducing risks to public health from the current and \nexpected effects of climate change.",
+                  "englishExcerpt": "",
+                  "start": 916,
+                  "end": 1616
+                }
+              ]
+            },
+            {
+              "id": "c4804f6357cb91bf95fc",
+              "statement": "As national geographic context, Ukraine’s NDC2 places the country in Eastern Europe and gives its area as 603,628 km². Ukraine carried out the scenario modelling for NDC2 across its territory within its internationally recognized borders.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 10,
+              "quote": "a.National circumstances, such as geography, climate, economy, sustainable development and poverty eradication Ukraine is located in Eastern Europe and is one of the largest countries in terms of territory (603,628 km 2) and estimated population of 35 million people.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 10,
+                  "originalExcerpt": "a.National \ncircumstances, such \nas geography, \nclimate, economy, \nsustainable \ndevelopment and \npoverty eradication\nUkraine is located in Eastern Europe and is one of the \nlargest countries in terms of territory (603,628 km 2) \nand estimated population of 35 million people.",
+                  "englishExcerpt": "",
+                  "start": 1067,
+                  "end": 1342
+                },
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 3,
+                  "originalExcerpt": "Scenario modelling within the framework of NDC2 preparation was carried out for \nthe territory of Ukraine within its internationally recognized borders.",
+                  "englishExcerpt": "",
+                  "start": 1939,
+                  "end": 2091
+                }
+              ]
+            },
+            {
+              "id": "d4dbec61ce2fb2ac050f",
+              "statement": "As demographic context, Ukraine’s NDC2 gives an estimated national population of 35 million people.",
+              "type": "Context",
+              "domain": "Other - specify",
+              "domains": [
+                "Other - specify"
+              ],
+              "stage": null,
+              "page": 10,
+              "quote": "Ukraine is located in Eastern Europe and is one of the largest countries in terms of territory (603,628 km 2) and estimated population of 35 million people.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 10,
+                  "originalExcerpt": "Ukraine is located in Eastern Europe and is one of the \nlargest countries in terms of territory (603,628 km 2) \nand estimated population of 35 million people.",
+                  "englishExcerpt": "",
+                  "start": 1184,
+                  "end": 1342
+                }
+              ]
+            },
+            {
+              "id": "45f62487481290736da9",
+              "statement": "Ukraine’s NDC2 characterizes the change in annual precipitation as insignificant (3-5%). It reports that recent fluctuations in annual precipitation stayed within normal climatic variability while the amplitude of year-to-year fluctuations decreased.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "Unlike air temperature, the change in annual precipitation in Ukraine has been insignificant (3-5%). Fluctuations in annual precipitation over the last period have been within the normal climatic variability, but the amplitude of interannual fluctuations has decreased.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 11,
+                  "originalExcerpt": "Unlike air \ntemperature, the change in annual precipitation in \nUkraine has been insignificant (3-5%). Fluctuations \nin annual precipitation over the last period have been \nwithin the normal climatic variability, but the \namplitude of interannual fluctuations has decreased.",
+                  "englishExcerpt": "",
+                  "start": 1306,
+                  "end": 1580
+                }
+              ]
+            },
+            {
+              "id": "b722226db0874f1c89f2",
+              "statement": "Ukraine’s NDC2 warns that more frequent and intense droughts, combined with other anthropogenic factors, could expand the area of risky farming and lead to desertification in parts of southern Ukraine.",
+              "type": "Concern",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Agriculture",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "The increase in air temperature and the uneven distribution of precipitation, which is characterised as torrential and localised during the warm season and does not ensure effective moisture accumulation in the soil, have led to an increase in the frequency and intensity of droughts. In combination with other anthropogenic factors, this could lead to an increase in the area of risky farming and even to the desertification of certain areas in the southern regions of Ukraine.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 11,
+                  "originalExcerpt": "The increase in air temperature and the uneven \ndistribution of precipitation, which is characterised as \ntorrential and localised during the warm season and \ndoes not ensure effective moisture accumulation in \nthe soil, have led to an increase in the frequency and \nintensity of droughts. In combination with other \nanthropogenic factors, this could lead to an increase \nin the area of risky farming and even to the \ndesertification of certain areas in the southern regions \nof Ukraine.",
+                  "englishExcerpt": "",
+                  "start": 1582,
+                  "end": 2069
+                }
+              ]
+            },
+            {
+              "id": "d2a125f8e9e94098cfe7",
+              "statement": "Ukraine reaffirms its commitment to contribute to the global efforts under paragraphs 28 and 33 of the Paris Agreement Global Stocktake by phasing out coal-fired power generation. Ukraine’s Energy Strategy calls for a gradual reduction and complete phaseout by 2035.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Energy"
+              ],
+              "stage": "Commitment",
+              "page": 14,
+              "quote": "Ukraine fully supports the provisions set out in paragraphs 28 and 33 of the Global Stocktake of the Paris Agreement and reaffirms its responsible and conscious commitment to implementing its own contribution to achieving global goals, commitments and efforts in terms of increasing renewable energy capacity, accelerating the implementation of energy efficiency measures, phasing out coal-fired power generation and generally reducing the use of fossil fuels, introducing zero- and low-emission technologies, significantly reducing non-CO 2 GHG emissions, in particular methane emissions, reducing emissions from road transport and phasing out inefficient fossil fuel subsidies. The relevant measures implemented by Ukraine are defined in national, sectoral and regional strategies and plans and systematised in the National Energy and Climate Plan. The progress in implementing abovementioned policies is presented in the Biennial Transparency Report.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 14,
+                  "originalExcerpt": "Ukraine fully supports the provisions set out in \nparagraphs 28 and 33 of the Global Stocktake of the \nParis Agreement and reaffirms its responsible and \nconscious commitment to implementing its own \ncontribution to achieving global goals, commitments \nand efforts in terms of increasing renewable energy \ncapacity, accelerating the implementation of energy \nefficiency measures, phasing out coal-fired power \ngeneration and generally reducing the use of fossil \nfuels, introducing zero- and low-emission \ntechnologies, significantly reducing non-CO 2 GHG \nemissions, in particular methane emissions, reducing \nemissions from road transport and phasing out \ninefficient fossil fuel subsidies. The relevant \nmeasures implemented by Ukraine are defined in \nnational, sectoral and regional strategies and plans \nand systematised in the National Energy and Climate \nPlan. The progress in implementing abovementioned \npolicies is presented in the Biennial Transparency \nReport.",
+                  "englishExcerpt": "",
+                  "start": 632,
+                  "end": 1604
+                },
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 3,
+                  "originalExcerpt": "In \naddition, the Energy Strategy states that coal-fired power generation will be gradually \nreduced until it is completely phased out by 2035.",
+                  "englishExcerpt": "",
+                  "start": 82,
+                  "end": 225
+                }
+              ]
+            },
+            {
+              "id": "e1a36b8d4e63b1cd9d43",
+              "statement": "Ukraine’s stated rationale for its commitment to reduce GHG emissions, including LULUCF, by more than 65% from 1990 levels by 2035 is that the resulting low emissions would be compatible with domestic food production and would allow the Ukrainian economy to develop sustainably, including through further green reconstruction and economic recovery.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Agriculture",
+                "Economy and livelihoods",
+                "Disaster management"
+              ],
+              "stage": null,
+              "page": 21,
+              "quote": "Ukraine commits to reducing GHG emissions (including LULUCF) by more than 65% from 1990 levels by 2035, thereby contributing to keeping the increase in global average temperature well below 2°C above pre-industrial levels and pursuing efforts to limit the temperature increase to 1.5°C. This commitment demonstrates progress in reducing GHG emissions compared to Ukraine's previous Updated Nationally Determined Contribution by 2030. In addition, it ensures low GHG emissions that do not threaten food production in Ukraine and allow the Ukrainian economy to develop in a sustainable manner, including further green reconstruction and economic recovery.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-079c7d831dd631e2",
+                  "page": 21,
+                  "originalExcerpt": "Ukraine commits to reducing GHG emissions \n(including LULUCF) by more than 65% from 1990 \nlevels by 2035, thereby contributing to keeping the \nincrease in global average temperature well below \n2°C above pre-industrial levels and pursuing efforts \nto limit the temperature increase to 1.5°C. This \ncommitment demonstrates progress in reducing GHG \nemissions compared to Ukraine's previous Updated \nNationally Determined Contribution by 2030. In \naddition, it ensures low GHG emissions that do not \nthreaten food production in Ukraine and allow the \nUkrainian economy to develop in a sustainable \nmanner, including further green reconstruction and \neconomic recovery.",
+                  "englishExcerpt": "",
+                  "start": 309,
+                  "end": 975
+                }
+              ]
             }
           ],
           "analysis": {
@@ -616557,6 +618245,25 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 21,
             "reviewIssuesPages": [
+              3
+            ],
+            "remainingPages": [],
+            "accepted": 135,
+            "highlights": 4,
+            "batchReceipts": [
+              "632f745af3a20b1ca3b8982ed8415540802a2c8b66e02021e673ed3fe10a785a"
+            ],
+            "offsets": "Unicode code points in extracted physical-page text, end exclusive",
+            "resolvedReviewPages": [
+              1,
+              2,
+              5,
+              10,
+              11,
+              14,
+              21
+            ],
+            "reviewRecheckedPages": [
               1,
               2,
               3,
@@ -616566,13 +618273,7 @@
               14,
               21
             ],
-            "remainingPages": [],
-            "accepted": 123,
-            "highlights": 4,
-            "batchReceipts": [
-              "632f745af3a20b1ca3b8982ed8415540802a2c8b66e02021e673ed3fe10a785a"
-            ],
-            "offsets": "Unicode code points in extracted physical-page text, end exclusive"
+            "reviewResolutionMethod": "regional-review-resolution-v1"
           },
           "status": "Page-by-page review with open questions",
           "earlierHighlights": [
@@ -616678,7 +618379,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "reviewRedirects": {}
         },
         {
           "id": "doc-fd07b699728ab55a",
@@ -765490,8 +767192,10 @@
     "physicalPages": 2778,
     "reviewedPages": 2778,
     "editionsFullyExamined": 43,
-    "editionsReviewComplete": 1,
-    "flaggedPages": 1866,
-    "reviewedFindings": 25513
+    "editionsReviewComplete": 2,
+    "flaggedPages": 1832,
+    "reviewedFindings": 25571,
+    "adjudicatedPages": 43,
+    "resolvedReviewPages": 34
   }
 }

@@ -4,6 +4,8 @@ The [regional reader](https://merogith.github.io/PolicyTracker2/) covers all 18 
 
 The public catalog contains 43 fingerprinted PDFs. GPT-6.2 Sol with extra-high reasoning proposes findings and independently reviews them against quotations and surrounding text. The release builder rechecks each accepted quotation against the fingerprinted PDF. Each document shows whether it has received page-by-page review and identifies open review questions.
 
+The **Compare** view uses PolicyTracker2’s four reported action stages. Choose a domain and source set to see stage counts, the average action stage and its standardized regional score. Counts link back to the evidence.
+
 [Release plan and design decisions](regional/PLAN.md) · [Regional source registry](regional/sources.json) · [Taxonomy](regional/reader-taxonomy.json) · [Extraction rules](regional/regional-method.mjs) · [Edition selection prompt](regional/edition-highlights.md)
 
 ## Local document intake
