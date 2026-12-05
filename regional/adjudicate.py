@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import re
+import shutil
+import subprocess
+import tempfile
 from collections import defaultdict, deque
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -14,7 +19,7 @@ from pypdf.errors import PdfReadError
 
 from regional.catalog import HERE, compact, read, write
 from regional.corpus import (
-    EFFORT, INTEGER, METHOD, MODEL, STRING, ModelError, ProviderLimit, array, audited_reports,
+    EFFORT, INTEGER, METHOD, MODEL, PDF_LAYOUT, STRING, VISUAL_TRANSCRIPTION, ModelError, ProviderLimit, array, audited_reports,
     call_model, checkpoint, choices, claim_schema, load_prepared, merge_findings, obj, receipt, verified_claim,
 )
 from regional.prepare import local_sources
@@ -44,7 +49,7 @@ def make_questions(flagged, reports):
     return [{**value, "id": f"Q{i:04}"} for i, (_, value) in enumerate(sorted(identified.items()), 1)]
 
 
-def batch_sections(questions, document, limit):
+def batch_sections(questions, document, limit, one_page=False):
     by_page = defaultdict(list)
     for question in questions:
         by_page[question["page"]].append(question)
@@ -52,7 +57,7 @@ def batch_sections(questions, document, limit):
     budget = 0
     for page, section in by_page.items():
         length = len(document["pages"][page - 1]["text"]) + sum(len(q["reason"]) for q in section)
-        if group and budget + length > limit:
+        if group and (one_page or budget + length > limit):
             yield group
             group, budget = [], 0
         group.extend(section)
@@ -78,7 +83,9 @@ def batch_input(document, edition, questions, taxonomy):
     return {"document": document, "questions": questions, "existing": existing, "allowed": allowed, "payload": {
         "document": {k: document[k] for k in ("title", "country", "language", "kind")},
         "pages": [{**document["pages"][p - 1], "owned": p in owned,
-                   **({"tableLayout": document["pdfLayout"][p]} if p in document.get("pdfLayout", {}) else {})} for p in sorted(allowed)],
+                   **({"tableLayout": document["pdfLayout"][p]} if p in document.get("pdfLayout", {}) else {}),
+                   **({"numericFootnotes": document["numericFootnotes"][p]} if p in document.get("numericFootnotes", {}) else {})}
+                  for p in sorted(allowed)],
         "questions": questions, "existing": review_rows, "taxonomy": taxonomy["definitions"],
     }}
 
@@ -125,7 +132,7 @@ def check_decisions(batch, candidates, audit):
             raise ValueError("A question references an unavailable current finding")
         for proof in decision["source"]:
             allowed = batch.get("allowed", {query["page"]})
-            if proof["page"] not in allowed or not compact(proof["quote"]) or compact(proof["quote"]) not in compact(batch["document"]["pages"][proof["page"]-1]["text"]):
+            if proof["page"] not in allowed or not source_matches(batch["document"], proof):
                 raise ValueError("A question outcome cites wording absent from its original page")
         if decision["status"] == "resolved" and not (decision["claims"] or decision["existing"] or decision["source"]):
             raise ValueError("A resolved question needs verified support")
@@ -153,11 +160,61 @@ def follow_up_decisions(batch, candidates, raw):
     return audit
 
 
-def resolve_batch(document, edition, questions, taxonomy, folder):
+def rendered_pages(pdf, pages, directory):
+    renderer = shutil.which("pdftoppm")
+    if not renderer:
+        raise ValueError("Poppler is needed to render original chart pages")
+    images = []
+    for page in pages:
+        target = directory / f"original-page-{page}"
+        result = subprocess.run([renderer, "-f", str(page), "-l", str(page), "-scale-to", "1800", "-png",
+                                 "-singlefile", str(pdf), str(target)], capture_output=True, timeout=60)
+        image = target.with_suffix(".png")
+        if result.returncode or not image.is_file():
+            raise ValueError(f"Could not render original PDF page {page}")
+        images.append(image)
+    return images
+
+
+def image_digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@lru_cache(maxsize=256)
+def original_render_digest(pdf, page):
+    with tempfile.TemporaryDirectory(prefix="policy-visual-verify-") as temp:
+        return image_digest(rendered_pages(pdf, [page], Path(temp))[0])
+
+
+def resolve_batch(document, edition, questions, taxonomy, folder, visual_pdf=None):
+    if not visual_pdf:
+        return resolve_with_evidence(document, edition, questions, taxonomy, folder, ())
+    visual_pages = sorted({q["page"] for q in questions})
+    with tempfile.TemporaryDirectory(prefix="policy-visual-review-") as temp:
+        images = rendered_pages(visual_pdf, visual_pages, Path(temp))
+        document = {**document, "renderedPageDigests": dict(zip(visual_pages, map(image_digest, images)))}
+        return resolve_with_evidence(document, edition, questions, taxonomy, folder, tuple(zip(visual_pages, images)))
+
+
+def resolve_with_evidence(document, edition, questions, taxonomy, folder, images):
     batch = batch_input(document, edition, questions, taxonomy)
     payload = batch["payload"]
     folder.mkdir(parents=True, exist_ok=True)
-    key = receipt([VERSION, MODEL, EFFORT, PROPOSE, VERIFY, document["sha256"], payload])
+    proposal_prompt, review_prompt = PROPOSE, VERIFY
+    if any("numericFootnotes" in page for page in payload["pages"]):
+        instruction = " The numericFootnotes list maps a flattened token to its underlying number, confirmed by a raised marker and matching footnote in the original PDF. Copy the literal token in the original quote. Use the underlying number in the translation and finding."
+        proposal_prompt += instruction
+        review_prompt += instruction
+    if any("tableLayout" in page for page in payload["pages"]):
+        instruction = " A page's tableLayout is an alternate exact rendering of the original text that retains relative column placement. Use it to disambiguate cells. You may quote exact contiguous spans from this layout, or quote the row and its labels as separate exact spans. Preserve the decimal separator used in the original number."
+        proposal_prompt += instruction
+        review_prompt += instruction
+    if images:
+        payload["attachedPdfPages"] = [page for page, _ in images]
+        instruction = " Inspect the attached original PDF images in physical-page order for chart labels, series, units, footnotes and table alignment. Exact values require a visible printed label or separate source text. Do not infer exact values from pixel positions."
+        proposal_prompt += instruction + " Mark a citation visual only when transcribing verbatim a visible label, legend, value or caption absent from extracted text. Quote distinct graphic labels separately. Use the actual layout to associate their series, year, scope and units."
+        review_prompt += instruction + " Independently compare every visual transcription to the image. Accept only if the visible text reproduces each marked quote verbatim, and its location associates the entire finding with the stated series, year, scope and units. Reference accepted or existing findings for visual evidence in a question outcome. Keep source proof quotes limited to the exact supplied page text or table layout. If a graphic does not print the requested exact values, the reviewed image and a reproducible caption or accepted finding can settle that part of the question."
+    key = receipt([VERSION, MODEL, EFFORT, proposal_prompt, review_prompt, document["sha256"], payload])
     prefix = folder / key[:24]
     target = prefix.with_suffix(".resolved.json")
     if target.exists():
@@ -167,10 +224,14 @@ def resolve_batch(document, edition, questions, taxonomy, folder):
     schema = claim_schema(taxonomy)
     schema["properties"]["replacement"] = STRING
     schema["required"].append("replacement")
+    if images:
+        citation = schema["properties"]["citations"]["items"]
+        citation["properties"]["visual"] = {"type": "boolean"}
+        citation["required"].append("visual")
     proposal_schema = obj(questions=array(obj(id=STRING, claims=array(schema), note=STRING)))
     questions_by_id = {q["id"]: q for q in questions}
     def propose():
-        result = call_model(PROPOSE, payload, proposal_schema)
+        result = call_model(proposal_prompt, payload, proposal_schema, [image for _, image in images])
         exactly(result["questions"], questions_by_id)
         return result
     proposal = checkpoint(prefix.with_suffix(".proposal.json"), key, propose)
@@ -191,7 +252,7 @@ def resolve_batch(document, edition, questions, taxonomy, folder):
                        "finding": {k: v["claim"][k] for k in ("statement", "type", "domains", "stage", "evidence")}}
                       for k, v in candidates.items()], "notes": notes, "failedAnchors": failures}
     def audit():
-        result = call_model(VERIFY, review_payload, AUDIT_SCHEMA)
+        result = call_model(review_prompt, review_payload, AUDIT_SCHEMA, [image for _, image in images])
         if any(q.get("previousReview") for q in questions):
             result = follow_up_decisions(batch, candidates, result)
         check_decisions(batch, candidates, result)
@@ -203,7 +264,7 @@ def resolve_batch(document, edition, questions, taxonomy, folder):
     return result
 
 
-def apply_resolution(edition, runs):
+def apply_resolution(edition, runs, expected_questions=None):
     analysis = edition["analysis"]
     new = []
     outcome_by_page = defaultdict(list)
@@ -229,10 +290,15 @@ def apply_resolution(edition, runs):
         if target in seen or target not in existing | new_ids:
             raise ValueError("A corrected record must link directly to an available replacement")
         redirects[old] = target
-    examined = {page for page, rows in outcome_by_page.items() if all(q["status"] == "resolved" for q in rows)}
-    edition["analysis"]["resolvedReviewPages"] = sorted(set(analysis.get("resolvedReviewPages", [])) | examined)
-    edition["analysis"]["reviewIssuesPages"] = sorted(set(analysis["reviewIssuesPages"]) - examined)
-    edition["analysis"]["reviewRecheckedPages"] = sorted(set(analysis.get("reviewRecheckedPages", [])) | set(outcome_by_page))
+    expected_by_page = defaultdict(set)
+    for question in expected_questions or ():
+        expected_by_page[question["page"]].add(question["id"])
+    examined = {page for page, rows in outcome_by_page.items()
+                if expected_questions is None or {q["id"] for q in rows} == expected_by_page[page]}
+    resolved = {page for page in examined if all(q["status"] == "resolved" for q in outcome_by_page[page])}
+    edition["analysis"]["resolvedReviewPages"] = sorted(set(analysis.get("resolvedReviewPages", [])) | resolved)
+    edition["analysis"]["reviewIssuesPages"] = sorted(set(analysis["reviewIssuesPages"]) - resolved)
+    edition["analysis"]["reviewRecheckedPages"] = sorted(set(analysis.get("reviewRecheckedPages", [])) | examined)
     claims = merge_findings(c for c in edition["claims"] + new if c["id"] not in redirects)
     edition.update(claims=claims, reviewRedirects=redirects)
     analysis.update(accepted=sum(c.get("method") == METHOD for c in claims), reviewResolutionMethod=VERSION)
@@ -240,7 +306,20 @@ def apply_resolution(edition, runs):
         edition["status"] = "Page-by-page review complete"
 
 
-def load_runs(folder, edition, expected, document, taxonomy):
+def source_matches(document, proof, pdf=None):
+    page = proof["page"]
+    quote = compact(proof["quote"])
+    if not quote or not 1 <= page <= len(document["pages"]):
+        return False
+    if quote in compact(document["pages"][page - 1]["text"]):
+        return True
+    layout = document.get("pdfLayout", {}).get(page)
+    if not layout and pdf:
+        layout = physical_layout(pdf, page)
+    return bool(layout and quote in compact(layout))
+
+
+def load_runs(folder, edition, expected, document, taxonomy, pdf=None):
     found = {}
     all_runs = []
     for file in sorted(folder.glob("*.resolved.json")):
@@ -255,21 +334,25 @@ def load_runs(folder, edition, expected, document, taxonomy):
         for row in run["questions"]:
             if row["id"] in found or expected.get(row["id"]) != (row["page"], row["reason"]):
                 raise ValueError("Overlapping or mismatched review question receipts")
+            if any(not source_matches(document, proof, pdf) for proof in row["source"]):
+                raise ValueError("The release could not reproduce a question's original source proof")
             found[row["id"]] = row
         for claim in run["claims"]:
             if claim["type"] not in taxonomy["types"] or not set(claim["domains"]) <= set(taxonomy["domains"]):
                 raise ValueError("Unsupported taxonomy in reviewed findings")
             for citation in claim["evidence"]:
-                original = document["pages"][citation["page"] - 1]["text"]
+                page = citation["page"]
+                original = document["pages"][page - 1]["text"]
+                if citation.get("visualDigest"):
+                    if (citation.get("textOrigin") != VISUAL_TRANSCRIPTION or not pdf
+                            or citation["visualDigest"] != original_render_digest(pdf, page)):
+                        raise ValueError("The release could not reproduce a newly reviewed original page image")
+                    original = citation["originalExcerpt"]
+                elif citation.get("textOrigin") == PDF_LAYOUT:
+                    original = document.get("pdfLayout", {}).get(page) or (physical_layout(pdf, page) if pdf else "")
                 if citation["documentId"] != edition["id"] or not 0 <= citation["start"] < citation["end"] <= len(original) or original[citation["start"]:citation["end"]] != citation["originalExcerpt"]:
                     raise ValueError("The release could not reproduce a newly reviewed original quotation")
         all_runs.append(run)
-    # A page may contain several issue rows. It can close only after every original question has a receipt.
-    absent = {page for identifier, (page, _) in expected.items() if identifier not in found}
-    for run in all_runs:
-        for row in run["questions"]:
-            if row["page"] in absent:
-                row["status"] = "open"
     return all_runs
 
 
@@ -279,22 +362,50 @@ def remaining_questions(questions, prior):
             for q in questions if outcomes.get(q["id"], {}).get("status") != "resolved"]
 
 
-def with_original_layout(document, pdf, questions):
-    table = re.compile(r"\b(table|row|column|cost|budget|finance|figures?|graphic|legend|units?)\b", re.I)
-    numbers = {q["page"] for q in questions if table.search(q["reason"] + " " + q["previousReview"])}
-    if not numbers:
-        return document
+@lru_cache(maxsize=8)
+def open_original(pdf):
+    return PdfReader(pdf)
+
+
+@lru_cache(maxsize=256)
+def physical_layout(pdf, page):
     try:
-        reader = PdfReader(pdf)
+        return open_original(pdf).pages[page - 1].extract_text(extraction_mode="layout") or ""
     except (OSError, PdfReadError, ValueError):
-        return document
-    layout = {}
-    for number in numbers:
-        try:
-            layout[number] = reader.pages[number-1].extract_text(extraction_mode="layout")
-        except (PdfReadError, ValueError):
-            continue
+        return ""
+
+
+def with_original_layout(document, pdf, questions):
+    table = re.compile(r"\b(table|row|column|cost|budget|finance|figures?|graphics?|legend|units?|anchor\w*|chart)\b", re.I)
+    numbers = {q["page"] for q in questions if table.search(q["reason"] + " " + q["previousReview"])}
+    layout = {n: text for n in numbers if (text := physical_layout(pdf, n))}
     return {**document, "pdfLayout": layout}
+
+
+def with_numeric_footnotes(document, witnesses):
+    original = witnesses.get(document["id"])
+    if not original:
+        return document
+    if original["sha256"] != document["sha256"]:
+        raise ValueError(f"Footnote evidence belongs to a different source edition: {document['id']}")
+    return {**document, "numericFootnotes": {int(p): tokens for p, tokens in original["pages"].items()}}
+
+
+def question_index(questions):
+    return {q["id"]: (q["page"], q["reason"]) for q in questions}
+
+
+def read_review_passes(folders, questions, edition, document, taxonomy, pdf):
+    runs = []
+    outstanding = questions
+    for folder in folders:
+        additions = load_runs(folder / edition["id"], edition, question_index(outstanding), document, taxonomy, pdf)
+        attempted = {q["id"] for run in additions for q in run["questions"]}
+        for run in runs:
+            run["questions"] = [q for q in run["questions"] if q["id"] not in attempted]
+        runs.extend(additions)
+        outstanding = remaining_questions(questions, runs)
+    return runs, outstanding
 
 
 def main():
@@ -304,7 +415,11 @@ def main():
     parser.add_argument("--prepared", required=True, type=Path)
     parser.add_argument("--pdf", required=True, action="append")
     parser.add_argument("--scratch", required=True, type=Path)
-    parser.add_argument("--follow-up", type=Path, help="Use this directory for a second source review of remaining questions")
+    parser.add_argument("--follow-up", type=Path, help="Use this directory for an additional source review of outstanding questions")
+    parser.add_argument("--previous-pass", action="append", type=Path, default=[], help="Read this earlier follow-up before the current one")
+    parser.add_argument("--select-question", help="Limit a follow-up to questions that match this expression")
+    parser.add_argument("--visual", action="store_true", help="Attach the rendered PDF page to each follow-up review")
+    parser.add_argument("--number-witnesses", type=Path, help="Verified raised footnote markers from the original PDFs")
     parser.add_argument("--workers", type=int, default=20)
     parser.add_argument("--batch-chars", type=int, default=36000)
     parser.add_argument("--release", type=Path)
@@ -312,10 +427,16 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.workers <= 24 or args.batch_chars < 2000:
         parser.error("Require 1–24 workers and at least 2,000 source characters per batch")
+    if (args.select_question or args.visual) and (not args.follow_up or args.release):
+        parser.error("Question selection and visual source review require a new follow-up pass")
+    match_question = re.compile(args.select_question, re.I) if args.select_question else None
     catalog = read(args.baseline)
     taxonomy = read(HERE / "reader-taxonomy.json")
     documents = load_prepared(args.pdf, args.prepared)
-    originals = local_sources([Path(path) for path in args.pdf]) if args.follow_up and not args.release else {}
+    originals = local_sources([Path(path) for path in args.pdf]) if args.follow_up or args.previous_pass else {}
+    defaults = [args.scratch.parent / name for name in ("flagged-number-witnesses-v3.json", "flagged-number-witnesses-v2.json", "flagged-number-witnesses.json")]
+    witness_path = args.number_witnesses or next((path for path in defaults if path.is_file()), defaults[-1])
+    witnesses = read(witness_path) if args.number_witnesses or (originals and not args.release and witness_path.is_file()) else {}
     tasks = []
     per_country = defaultdict(deque)
     editions = [edition for country in catalog["countries"] for edition in country["documents"]]
@@ -326,30 +447,30 @@ def main():
                 continue
             folder = args.scratch / edition["id"]
             doc = documents[edition["id"]]
+            pdf = originals.get(doc["sha256"])
             questions = make_questions(flags, audited_reports(args.receipts / edition["id"]))
+            prior_folders = [args.scratch, *args.previous_pass]
             if args.release:
-                runs = load_runs(folder, edition, {q["id"]: (q["page"], q["reason"]) for q in questions}, doc, taxonomy)
-                if args.follow_up:
-                    outstanding = remaining_questions(questions, runs)
-                    additions = load_runs(args.follow_up / edition["id"], edition,
-                                          {q["id"]: (q["page"], q["reason"]) for q in outstanding}, doc, taxonomy)
-                    superseded = {q["id"] for r in additions for q in r["questions"]}
-                    for run in runs:
-                        run["questions"] = [q for q in run["questions"] if q["id"] not in superseded]
-                    runs += additions
+                release_folders = prior_folders + ([args.follow_up] if args.follow_up else [])
+                runs, _ = read_review_passes(release_folders, questions, edition, doc, taxonomy, pdf)
                 if runs:
-                    apply_resolution(edition, runs)
+                    apply_resolution(edition, runs, questions)
             else:
                 if args.follow_up:
-                    runs = load_runs(folder, edition, {q["id"]: (q["page"], q["reason"]) for q in questions}, doc, taxonomy)
-                    questions = remaining_questions(questions, runs)
-                    if not questions:
+                    runs, outstanding = read_review_passes(prior_folders, questions, edition, doc, taxonomy, pdf)
+                    folder = args.follow_up / edition["id"]
+                    prior_follow_up = load_runs(folder, edition, question_index(outstanding), doc, taxonomy, pdf)
+                    attempted = {q["id"] for run in prior_follow_up for q in run["questions"]}
+                    pending = [q for q in outstanding if q["id"] not in attempted
+                               and (not match_question or match_question.search(q["reason"] + " " + q["previousReview"]))]
+                    if not pending:
                         continue
                     edition = {**edition, "analysis": {**edition["analysis"]}}
-                    apply_resolution(edition, runs)
-                    doc = with_original_layout(doc, originals[doc["sha256"]], questions)
-                    folder = args.follow_up / edition["id"]
-                per_country[country["id"]].extend((doc, edition, group, folder) for group in batch_sections(questions, doc, args.batch_chars))
+                    apply_resolution(edition, runs, questions)
+                    doc = with_numeric_footnotes(with_original_layout(doc, pdf, pending), witnesses)
+                    questions = pending
+                per_country[country["id"]].extend((doc, edition, group, folder, pdf if args.visual else None)
+                                                  for group in batch_sections(questions, doc, args.batch_chars, args.visual))
     if args.release:
         coverage = catalog["coverage"]
         coverage.update(flaggedPages=sum(len(e["analysis"]["reviewIssuesPages"]) for e in editions),
@@ -365,9 +486,9 @@ def main():
         tasks.extend(items.popleft() for items in per_country.values() if items)
     print(f"Scheduled {len(tasks)} source batches across {len(per_country)} countries", flush=True)
     def execute(task):
-        doc, edition, questions, folder = task
+        doc, edition, questions, folder, visual_pdf = task
         try:
-            return [resolve_batch(doc, edition, questions, taxonomy, folder)]
+            return [resolve_batch(doc, edition, questions, taxonomy, folder, visual_pdf)]
         except ProviderLimit:
             raise
         except (ValueError, ModelError) as error:
@@ -378,12 +499,12 @@ def main():
             split = pages[len(pages)//2]
             left = [q for q in questions if q["page"] < split]
             right = [q for q in questions if q["page"] >= split]
-            return execute((doc, edition, left, folder)) + execute((doc, edition, right, folder))
+            return execute((doc, edition, left, folder, visual_pdf)) + execute((doc, edition, right, folder, visual_pdf))
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         jobs = {pool.submit(execute, task): task for task in tasks}
         try:
             for future in concurrent.futures.as_completed(jobs):
-                doc, _, questions, _ = jobs[future]
+                doc, _, questions, _, _ = jobs[future]
                 results = future.result()
                 pages = {q["page"] for q in questions}
                 reviewed = sum(len(r["questions"]) for r in results)

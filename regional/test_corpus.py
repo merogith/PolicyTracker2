@@ -1,6 +1,7 @@
 import unittest
 
 from regional.corpus import METHOD, batches, check_pages, numbers, release_edition, verified_claim
+from regional.pdf_footnotes import numeric_footnotes
 
 
 class CorpusTest(unittest.TestCase):
@@ -34,6 +35,60 @@ class CorpusTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "number"):
             verified_claim(doc, {1}, labels, claim)
 
+    def test_numeric_footnote_requires_a_verified_physical_marker(self):
+        text = "The scheme takes effect in 2028.36 and ends in 20307."
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Climate"], "types": ["Context"], "stages": []}
+        claim = {"type": "Context", "domains": ["Climate"], "stage": "", "page": 1,
+                 "statement": "The scheme takes effect in 2028.",
+                 "citations": [{"page": 1, "quote": text, "english": ""}]}
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+        doc["numericFootnotes"] = {1: {"2028.36": "2028"}}
+        self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
+        claim["statement"] = "The scheme ends in 2030."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
+    def test_numeric_footnote_geometry_separates_adjacent_columns(self):
+        def glyphs(text, x, y=20, size=12):
+            return [{"text": ch, "x0": x + i * size / 2, "x1": x + (i + 1) * size / 2,
+                     "y0": y, "size": size} for i, ch in enumerate(text)]
+
+        marks = glyphs("444,990", 10) + glyphs("17", 52, 25, 7) + glyphs("423,181", 120) + glyphs("18", 162, 25, 7)
+        self.assertEqual(numeric_footnotes(marks, {"17", "18"}), {"444,99017": "444,990", "423,18118": "423,181"})
+        self.assertEqual(numeric_footnotes(marks, {"18"}), {"423,18118": "423,181"})
+
+    def test_scaled_translation_preserves_the_original_quantity(self):
+        text = "Восстановление 10 тыс. га к 2030 году."
+        doc = {"id": "edition", "language": "Russian", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Climate"], "types": ["Target"], "stages": []}
+        claim = {"type": "Target", "domains": ["Climate"], "stage": "", "page": 1,
+                 "statement": "Restore 10,000 hectares by 2030.",
+                 "citations": [{"page": 1, "quote": text, "english": "Restoration of 10,000 ha by 2030."}]}
+        self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
+        claim["citations"][0]["english"] = "Restoration of 10,500 ha by 2030."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+        claim["citations"][0]["english"] = "Restoration of 10 ha by 2030."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
+    def test_exact_quote_can_be_anchored_in_original_table_layout(self):
+        plain = "2030  2035\nEnergy savings\nWater savings\n20 41"
+        layout = "Energy savings          20           41"
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": plain}], "pdfLayout": {1: layout}}
+        labels = {"domains": ["Energy"], "types": ["Context"], "stages": []}
+        claim = {"type": "Context", "domains": ["Energy"], "stage": "", "page": 1,
+                 "statement": "Energy savings were reported as 20 and 41.",
+                 "citations": [{"page": 1, "quote": "Energy savings 20 41", "english": ""}]}
+        span = verified_claim(doc, {1}, labels, claim)["evidence"][0]
+        self.assertEqual(span["textOrigin"], "PDF table layout")
+        self.assertEqual(layout[span["start"]:span["end"]], span["originalExcerpt"])
+        claim["citations"][0]["quote"] = "Energy savings 20 42"
+        with self.assertRaisesRegex(ValueError, "Quote differs"):
+            verified_claim(doc, {1}, labels, claim)
+
     def test_source_can_span_pages_and_detects_changed_numbers(self):
         doc = {"id": "edition", "language": "English", "pages": [
             {"page": 1, "text": "Reduce emissions by 35 per cent."},
@@ -46,6 +101,25 @@ class CorpusTest(unittest.TestCase):
         checked = verified_claim(doc, {1}, labels, claim)
         self.assertEqual([s["page"] for s in checked["evidence"]], [1, 2])
         claim["statement"] = claim["statement"].replace("35", "36")
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
+    def test_visual_transcription_requires_a_rendered_original(self):
+        plain = "Enhanced policy scenario"
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": plain}]}
+        labels = {"domains": ["Climate"], "types": ["Projection"], "stages": []}
+        claim = {"type": "Projection", "domains": ["Climate"], "stage": "", "page": 1,
+                 "statement": "The scenario shows net emissions of 2,203.", "citations": [
+                     {"page": 1, "quote": plain, "english": "", "visual": False},
+                     {"page": 1, "quote": "2,203", "english": "", "visual": True},
+                 ]}
+        with self.assertRaisesRegex(ValueError, "original PDF"):
+            verified_claim(doc, {1}, labels, claim)
+        doc["renderedPageDigests"] = {1: "verified_png_sha256"}
+        span = verified_claim(doc, {1}, labels, claim)["evidence"][1]
+        self.assertEqual(span["textOrigin"], "visual transcription")
+        self.assertEqual(span["visualDigest"], "verified_png_sha256")
+        claim["statement"] = "The scenario shows net emissions of 2,302."
         with self.assertRaisesRegex(ValueError, "number"):
             verified_claim(doc, {1}, labels, claim)
 

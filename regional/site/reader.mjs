@@ -337,11 +337,12 @@ function sourceQuote(evidence) {
   const pdf = pdfLink(source.url, evidence.page, location.href);
   const original = evidence.originalExcerpt;
   const quote = node("div", "source-quote", node("h3", null, "Original quotation"));
-  if (evidence.textOrigin && /ocr|transcri/i.test(evidence.textOrigin)) {
+  const tableLayout = evidence.textOrigin === "PDF table layout";
+  if (tableLayout || /ocr|transcri/i.test(evidence.textOrigin ?? "")) {
     quote.append(node("p", "document-meta", evidence.textOrigin));
   }
   if (original) {
-    const block = node("blockquote", null, original);
+    const block = node("blockquote", tableLayout ? "source-table" : null, original);
     const language = String(source.language ?? "").toLowerCase();
     if (languageCodes[language]) block.lang = languageCodes[language];
     if (pdf) block.cite = pdf;

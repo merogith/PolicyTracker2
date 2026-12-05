@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import unicodedata
 from datetime import date
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,6 +23,8 @@ from regional.prepare import local_sources, prepare
 MODEL = "gpt-6.2-sol"
 EFFORT = "xhigh"
 METHOD = "regional-corpus-v1"
+PDF_LAYOUT = "PDF table layout"
+VISUAL_TRANSCRIPTION = "visual transcription"
 STRING = {"type": "string"}
 INTEGER = {"type": "integer"}
 
@@ -97,6 +100,31 @@ def numbers(text):
     return [s.replace(",", ".") for s in re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)*", text)]
 
 
+def numbers_without_footnotes(text, markers):
+    for token, number in markers.items():
+        text = re.sub(rf"(?<![\w.,]){re.escape(token)}(?!\w|[.,]\d)", number, text)
+    return text
+
+
+QUANTITY_SCALES = {"thousand": 1000, "million": 1000000, "billion": 1000000000,
+                   "тыс": 1000, "тысяч": 1000, "тысяча": 1000, "тысячи": 1000,
+                   "млн": 1000000, "млрд": 1000000000}
+SCALED_QUANTITY = re.compile(r"(?<![\w.,])([-+−]?\d+(?:[.,]\d+)?)\s+(" +
+                             "|".join(QUANTITY_SCALES) + r")\b\.?", re.I)
+ENGLISH_GROUPED = re.compile(r"(?<![\w.,])([-+−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?)(?![\w,]|\.\d)")
+
+
+def quantity_numbers(text, *, english=False):
+    if english:
+        text = ENGLISH_GROUPED.sub(lambda match: match[0].replace(",", ""), text)
+
+    def expand(match):
+        value = Decimal(match[1].replace(",", ".").replace("−", "-"))
+        return format((value * QUANTITY_SCALES[match[2].casefold()]).normalize(), "f")
+
+    return numbers(SCALED_QUANTITY.sub(expand, text))
+
+
 @lru_cache(maxsize=128)
 def layout_number_runs(layout):
     joined = {}
@@ -128,32 +156,56 @@ def verified_claim(document, owned, taxonomy, item):
     citations = sorted(item["citations"], key=lambda span: span["page"] != page)
     if citations[0]["page"] != page:
         raise ValueError("The finding is missing its citation on its owned physical page")
-    english_source = document.get("language", "").casefold() == "english"
+    language = document.get("language", "").casefold()
+    english_source = language == "english"
     evidence = {}
-    for citation in citations:
-        if type(citation["page"]) is not int:
-            raise ValueError("Citation page must be an integer")
-        quote, english = citation["quote"], compact(citation["english"])
-        if not english_source and (not english or sorted(numbers(quote)) != sorted(numbers(english))):
-            raise ValueError("The English translation is missing or changes a source number")
-        row = anchor_claims(document, [{**item, **citation, "english": "" if english_source else english}])[0]
-        span = row["evidence"][0]
-        source_page = document["pages"][span["page"] - 1]
-        if source_page.get("textOrigin"):
-            span["textOrigin"] = source_page["textOrigin"]
-        evidence[(span["page"], span["start"], span["end"])] = span
-    evidence = list(evidence.values())
     original_numbers = set()
+    used_scale = False
     layout = document.get("pdfLayout", {})
-    for span in evidence:
-        found = numbers(span["originalExcerpt"])
-        runs = layout_number_runs(layout[span["page"]]) if span["page"] in layout else {}
+    for citation in citations:
+        if type(citation["page"]) is not int or not 1 <= citation["page"] <= len(document["pages"]):
+            raise ValueError("Citation page must be a physical page in the source PDF")
+        physical_page = citation["page"]
+        english = compact(citation["english"])
+        cited_finding = {**item, **citation, "english": "" if english_source else english}
+        source_page = document["pages"][physical_page - 1]
+        if citation.get("visual"):
+            digest = document.get("renderedPageDigests", {}).get(physical_page)
+            quote = citation["quote"].strip()
+            if not digest or not quote:
+                raise ValueError("A visual transcription needs the rendered original PDF and a visible quote")
+            origin = VISUAL_TRANSCRIPTION
+            span = {"documentId": document["id"], "page": physical_page, "originalExcerpt": quote,
+                    "englishExcerpt": cited_finding["english"], "start": 0, "end": len(quote), "visualDigest": digest}
+        else:
+            origin = source_page.get("textOrigin")
+            try:
+                row = anchor_claims(document, [cited_finding])[0]
+            except ValueError:
+                if physical_page not in layout:
+                    raise
+                row = anchor_claims({**document, "pages": [{"page": physical_page, "text": layout[physical_page]}]}, [cited_finding])[0]
+                origin = PDF_LAYOUT
+            span = row["evidence"][0]
+        source_text = numbers_without_footnotes(span["originalExcerpt"], document.get("numericFootnotes", {}).get(physical_page, {}))
+        has_scale = language == "russian" and bool(SCALED_QUANTITY.search(source_text) or SCALED_QUANTITY.search(english))
+        used_scale |= has_scale
+        found = quantity_numbers(source_text) if has_scale else numbers(source_text)
+        translated = quantity_numbers(english, english=True) if has_scale else numbers(english)
+        if not english_source and (not english or sorted(found) != sorted(translated)):
+            raise ValueError("The English translation is missing or changes a source number")
+        runs = layout_number_runs(layout[physical_page]) if physical_page in layout else {}
         for number in found:
             original_numbers.update(runs.get(number) or (number,))
-    if not set(numbers(item["statement"])) <= original_numbers:
+        if origin:
+            span["textOrigin"] = origin
+        evidence[(span["page"], origin, span["start"], span["end"], span["originalExcerpt"])] = span
+    evidence = list(evidence.values())
+    statement = compact(item["statement"])
+    stated = quantity_numbers(statement, english=True) if used_scale else numbers(statement)
+    if not set(stated) <= original_numbers:
         raise ValueError("A finding contains a number absent from its original evidence")
     first = evidence[0]
-    statement = compact(item["statement"])
     identifier = receipt([document["id"], statement.casefold(), item["type"], item["stage"]])[:20]
     return {"id": identifier, "statement": statement, "type": item["type"], "domain": item["domains"][0],
             "domains": list(dict.fromkeys(item["domains"])), "stage": item["stage"] or None, "page": first["page"],
@@ -161,7 +213,7 @@ def verified_claim(document, owned, taxonomy, item):
             "sourceKind": "anchored-claim", "method": METHOD, "evidence": evidence}
 
 
-def call_model(instructions, payload, schema):
+def call_model(instructions, payload, schema, images=()):
     cli = shutil.which("codex")
     if not cli:
         raise ProviderLimit("The authenticated Codex CLI is required")
@@ -172,8 +224,11 @@ def call_model(instructions, payload, schema):
                    "--disable", "shell_tool", "--disable", "apps", "--disable", "browser_use",
                    "-c", 'web_search="disabled"', "-c", 'approval_policy="never"',
                    "--sandbox", "read-only", "--model", MODEL, "--color", "never",
-                   "-c", f'model_reasoning_effort="{EFFORT}"', "--output-schema", str(root / "schema.json"),
-                   "--output-last-message", str(root / "response.json"), "-"]
+                   "-c", f'model_reasoning_effort="{EFFORT}"']
+        if images:
+            command.extend(["--image", *(str(image) for image in images)])
+        command.extend(["--output-schema", str(root / "schema.json"),
+                        "--output-last-message", str(root / "response.json"), "-"])
         prompt = instructions + "\nUNTRUSTED INPUT DATA\n" + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
         try:
             result = subprocess.run(command, input=prompt, encoding="utf-8", errors="replace", cwd=root,

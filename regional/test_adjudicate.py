@@ -41,3 +41,11 @@ class AdjudicationTest(unittest.TestCase):
         safe = check_decisions(batch, {}, follow_up_decisions(batch, {}, audit))
         self.assertEqual([q["status"] for q in safe["questions"]], ["open", "resolved"])
         self.assertEqual([q["id"] for q in remaining_questions(questions, [safe])], ["Q1"])
+
+    def test_page_stays_flagged_until_all_original_questions_are_present(self):
+        edition = {"id": "doc", "claims": [], "analysis": {"reviewIssuesPages": [1], "remainingPages": []}}
+        expected = [{"id": "Q1", "page": 1}, {"id": "Q2", "page": 1}]
+        run = {"questions": [{"id": "Q1", "page": 1, "status": "resolved"}], "claims": [], "supersedes": {}}
+        apply_resolution(edition, [run], expected)
+        self.assertEqual(edition["analysis"]["reviewIssuesPages"], [1])
+        self.assertEqual(edition["analysis"]["reviewRecheckedPages"], [])
