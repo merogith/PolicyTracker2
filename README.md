@@ -1,4 +1,10 @@
-# Regional Policy Tracker — Evidence Snapshot
+# Regional Policy Tracker
+
+The [regional reader](https://merogith.github.io/PolicyTracker2/) covers 18 countries in Europe and Central Asia. It includes 43 document editions and their source-linked findings. Use the evidence explorer to filter by country, domain and information type, then open a finding to compare it with the original PDF page.
+
+The [source and local workspace](https://github.com/merogith/PolicyTracker2/tree/main) include PDF drag and drop, translation, AI extraction, duplicate handling, and evidence checks. The [release plan](https://github.com/merogith/PolicyTracker2/blob/main/regional/PLAN.md) explains the regional scope and method.
+
+## Earlier dashboard
 
 [Open the regional dashboard](https://merogith.github.io/PolicyTracker2/countries/) or [follow a finding to its source](https://merogith.github.io/PolicyTracker2/evidence-overview.html) in Kazakhstan’s updated 2023 climate commitment. The exported reports cover six documents from Belarus, Kazakhstan and Türkiye. The [source project](https://github.com/merogith/PolicyTracker) maintains a separate inventory of 42 PDFs and 18 country entries.
 
