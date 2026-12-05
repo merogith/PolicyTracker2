@@ -34,6 +34,8 @@ The December 5, 2026 edition contains 321 selected findings from 43 PDFs in all 
 
 The highlights pass reads complete extracted text for editions within a 70,000-character budget. For longer editions it chooses contiguous windows distributed through the PDF. The separate local extraction mode assigns every supplied source segment a disposition and can recover scanned text with OCR. During release verification, all 43 publisher links opened a PDF in a browser and all 18 country routes opened in the reader.
 
+A local drag-and-drop test used the eight-page English edition of Belarus’s updated first NDC. Intake recognized the PDF by fingerprint. After a retry, 35 findings passed review and all 57 citation spans matched the original PDF text at their recorded offsets. Pages 5–8 still carried review questions about timing, scope or classification. The local workspace retained those findings and flagged the four pages. The public edition kept its separately reviewed selection. [Original Belarus submission](https://unfccc.int/sites/default/files/NDC/2022-06/Belarus_NDC_English.pdf)
+
 ## Next editorial cycle
 
 Track new NDC and NAP editions against the registry, review source replacements explicitly, and publish versioned updates. Before using claims in a comparative study, define the country and document scope, the time window, and a bilingual human-reviewed sample stratified by language and information type. Assess recall with a page-by-page reference sample and evaluate false merges separately from missing merges. The release checks verify reproducibility and grounding. A region-wide measurement of semantic accuracy or recall requires that external reference set.

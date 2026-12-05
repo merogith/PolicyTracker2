@@ -161,8 +161,14 @@ function sourceQuote(segment, quotation) {
 }
 
 function numbers(value) {
-  const normalized = value.normalize("NFKC").replace(/[٠-٩۰-۹]/gu, (digit) => String(digit.charCodeAt(0) % 16))
-    .replace(/[−﹣]/gu, "-").replace(/٫/gu, ".").replace(/٬/gu, ",");
+  const yearRange = /(?<![\p{L}\p{N}.,+−-])([12]\d{3})\s*-\s*([12]\d{3})(?![\p{L}\p{N}]|[.,]\d)/gu;
+  const quantityUnit = /^[ \t]*(?:[%‰°\p{Sc}]|(?:kg|g|ha|km|[kmg]?t(?:co2e)?|[kmg]?wh|ton(?:ne)?s?|toneladas?)\b)/iu;
+  const normalized = value.replace(/﹣/gu, "−").normalize("NFKC")
+    .replace(/[٠-٩۰-۹]/gu, (digit) => String(digit.charCodeAt(0) % 16))
+    .replace(/٫/gu, ".").replace(/٬/gu, ",")
+    .replace(yearRange, (range, first, last, offset, source) =>
+      first <= last && !quantityUnit.test(source.slice(offset + range.length)) ? `${first}-${last}` : range)
+    .replace(/−/gu, "-");
   return [...normalized.matchAll(/(?<![\p{L}\p{N}])[-+]?\d+(?:(?:[.,]\d+)|(?:[ \u00a0\u202f]\d{3}(?!\d)))*/gu)]
     .map(([quantity]) => quantity.replace(/[\s]/gu, "").replace(/(?<=\d)[,.](?=\d{3}(?:[,. ]|$))/gu, "")
       .replace(/,/gu, "."));

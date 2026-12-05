@@ -224,6 +224,51 @@ test("rejects changed numbers in English translations when the original language
   }
 });
 
+test("validates the spaced Belarus programme years in the claim and the anchored event period", async () => {
+  const original = "State Programme “Energy Saving” for 2021 -2025 adopted by the Resolution of \n"
+    + "the Council of Ministers of the Republic of Belarus of February 19, 2021,  \nNo. 103;";
+  const statement = "Belarus adopted the Energy Saving State Programme for 2021-2025.";
+  const report = await extractRegionalEvidence({
+    documents: [{ ...doc, pages: [{ page: 15, text: original }] }],
+    provider: provider(() => ({
+      items: [{
+        ...action(s15, statement, ["Energy"], original),
+        facets: [{
+          kind: "event_period", value: "2021-2025 programme period", sourceValue: "2021 -2025", evidenceIndex: 0,
+        }],
+      }],
+      coverage: [{ segmentId: s15, disposition: "covered", reason: "" }],
+    })),
+  });
+  assert.equal(report.claims[0].statement, statement);
+  assert.equal(report.claims[0].sourceExcerpt, original);
+  assert.equal(report.claims[0].facets[0].sourceValue, "2021 -2025");
+});
+
+test("validates translated calendar years without losing adjacent negative quantities or decimal precision", async () => {
+  const original = "Programa 2021 -2025. Balance 2021 −2025 toneladas, 2021 -2025٫753 toneladas y 2021 -2025 kg.";
+  const translated = "Programme 2021–2025. Balance 2021 −2025 tonnes, 2021 -2025.753 tonnes and 2021 -2025 kg.";
+  const extract = (english) => extractRegionalEvidence({
+    documents: [{ ...doc, language: "es", pages: [{ page: 15, text: original }] }],
+    provider: provider(() => ({
+      items: [{
+        ...action(s15, "The programme covers 2021-2025.", ["Energy"], original),
+        evidence: [{ segmentId: s15, original, english }],
+      }],
+      coverage: [{ segmentId: s15, disposition: "covered", reason: "" }],
+    })),
+  });
+  assert.equal((await extract(translated)).claims[0].englishExcerpt, translated);
+  for (const changed of [
+    translated.replace("−2025 tonnes", "2025 tonnes"),
+    translated.replace("-2025.753 tonnes", "-2025.75 tonnes"),
+    translated.replace("-2025 kg", "2025 kg"),
+  ]) {
+    await assert.rejects(() => extract(changed),
+      { code: "COVERAGE_FAILED", message: /English excerpt changed or omitted source numbers/ });
+  }
+});
+
 test("preserves exact original line breaks and stores a separate verified-number English translation", async () => {
   const original = "Se establecerán cinturones forestales urbanos\npara 2030 si se reciben subvenciones.";
   const translated = "Urban forest belts will be established by 2030 if grants are received.";
