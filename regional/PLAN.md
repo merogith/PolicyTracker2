@@ -24,7 +24,7 @@ One primary information type answers what a statement asserts. Multiple domains 
 
 Keep the English translation alongside the original. A translated phrase cannot establish an original quotation. Use an edition fingerprint, physical page number, contiguous quotation and location within that page to recover the evidence. Human inspection remains important for schedules, footnotes, complicated tables, reported results and changes across editions. [W3C Web Annotation selectors](https://www.w3.org/TR/annotation-model/#selectors)
 
-Use a native file input with drag and drop as a convenience, and expose errors next to the upload. A published reader can be used without installing software. Documents added on a user’s computer are processed in the local workspace. [GOV.UK file upload guidance](https://design-system.service.gov.uk/components/file-upload/)
+Use a native file input with drag and drop as a convenience, and expose errors next to the upload. A published reader can be used without installing software. Completed uploads appear automatically in the local country and evidence views. Each citation opens the original PDF on that computer. The public reader uses its own versioned catalog. [GOV.UK file upload guidance](https://design-system.service.gov.uk/components/file-upload/)
 
 ## Verified regional edition
 

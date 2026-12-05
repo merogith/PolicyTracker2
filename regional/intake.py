@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import unicodedata
 import webbrowser
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -18,6 +19,8 @@ from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import urlopen
 
 from pypdf import PdfReader
+
+from regional.publish_report import import_report
 
 
 REGIONAL = Path(__file__).resolve().parent
@@ -30,6 +33,20 @@ ASSETS = {
     "/intake.css": ("intake.css", "text/css; charset=utf-8"),
     "/intake.js": ("intake.js", "text/javascript; charset=utf-8"),
 }
+READER_ASSETS = {
+    "/reader/": ("index.html", "text/html; charset=utf-8"),
+    "/reader/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/reader/reader.css": ("reader.css", "text/css; charset=utf-8"),
+    "/reader/reader.mjs": ("reader.mjs", "text/javascript; charset=utf-8"),
+    "/reader/catalog-reader.mjs": ("catalog-reader.mjs", "text/javascript; charset=utf-8"),
+}
+COUNTRY_ALIASES = {"KGZ": ("Kyrgyz Republic",), "MDA": ("Moldova", "Republic of Moldova"), "TUR": ("Turkey",)}
+POLICY_TITLES = {
+    "NDC": r"\b(?:ndc|nationally determined contribution)s?\b",
+    "NAP": r"\b(?:nap|national adaptation plan)s?\b",
+    "Other": r"\b(?:climate(?: change)? (?:policy|strategy|action plan)|adaptation (?:policy|strategy|programme|program))\b",
+}
+JOINT_TITLE = re.compile(r"\b(?:joint|regional|multi country|multicountry|european union)\b")
 
 
 class IntakeError(ValueError):
@@ -55,6 +72,11 @@ def write_json(path, value):
 
 def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def normalized_title(value):
+    decomposed = unicodedata.normalize("NFKD", value.casefold())
+    return re.sub(r"[\W_]+", " ", "".join(char for char in decomposed if not unicodedata.combining(char))).strip()
 
 
 def workspace_id(path):
@@ -185,6 +207,15 @@ class IntakeServer(ThreadingHTTPServer):
         inventory = read_json(catalog)
         entries = inventory.get("countries", [])
         self.countries = {item["id"]: item["name"] for item in entries}
+        self.reader_catalog = {**inventory, "localWorkspace": True}
+        self.reader_countries = {item["id"]: item for item in entries}
+        self.reader_jobs = set()
+        self.reader_payload = None
+        self.country_titles = {
+            country: re.compile(r"\b(?:" + "|".join(re.escape(normalized_title(alias))
+                                                    for alias in (name, *COUNTRY_ALIASES.get(country, ()))) + r")\b")
+            for country, name in self.countries.items()
+        }
         self.documents = {
             doc["sha256"].lower(): {**doc, "countryId": entry["id"]}
             for entry in entries for doc in entry.get("documents", []) if doc.get("sha256")
@@ -200,6 +231,8 @@ class IntakeServer(ThreadingHTTPServer):
                     "code": "INTERRUPTED",
                     "message": "Intake stopped before this run finished. Retry will use the saved PDF.",
                 })
+            elif job["status"] == "complete":
+                self.restore_reader_document(job)
 
     def server_close(self):
         if hasattr(self, "queue"):
@@ -227,14 +260,47 @@ class IntakeServer(ThreadingHTTPServer):
         with self.lock:
             write_json(self.workspace / job["id"] / "job.json", job)
 
-    def document_metadata(self, digest, fields):
+    def detect_document(self, source, fields):
+        labels = [Path(fields["filename"]).stem, fields.get("title", "")]
+        try:
+            with source.open("rb") as stream:
+                metadata = PdfReader(stream).metadata
+                if metadata and isinstance(metadata.title, str):
+                    labels.append(metadata.title)
+        except Exception:
+            pass
+
+        mentioned = set()
+        candidates = set()
+        kinds = set()
+        joint = False
+        for value in labels:
+            title = normalized_title(value)
+            joint = joint or bool(JOINT_TITLE.search(title))
+            countries = [(country, match) for country, pattern in self.country_titles.items()
+                         if (match := pattern.search(title))]
+            mentioned.update(country for country, _ in countries)
+            for kind, pattern in POLICY_TITLES.items():
+                policy = re.search(pattern, title)
+                if policy:
+                    kinds.add(kind)
+                    for country, match in countries:
+                        gap = title[min(match.end(), policy.end()):max(match.start(), policy.start())]
+                        if len(gap.split()) <= 5:
+                            candidates.add(country)
+        country = next(iter(candidates)) if not joint and len(mentioned) == len(candidates) == 1 else None
+        specific_kinds = kinds & {"NDC", "NAP"}
+        kind = next(iter(specific_kinds)) if len(specific_kinds) == 1 else None
+        return country, kind or ("Other" if kinds == {"Other"} else None)
+
+    def document_metadata(self, digest, fields, detected_country=None, detected_kind=None):
         known = self.documents.get(digest, {})
-        country = fields.get("country") or known.get("countryId")
+        country = known.get("countryId") or fields.get("country") or detected_country
         if country not in self.countries:
-            raise IntakeError("COUNTRY_REQUIRED", "Choose a country for this PDF and add it again.")
-        if known.get("countryId") and known["countryId"] != country:
-            raise IntakeError("COUNTRY_MISMATCH", f"The catalog records this PDF under {self.countries[known['countryId']]}.")
-        kind = known.get("kind") or fields.get("kind") or "Other"
+            raise IntakeError("COUNTRY_REQUIRED", "Choose a country for this PDF and add it again. The title does not identify a single country.")
+        if known.get("countryId") and fields.get("country") not in {None, "", country}:
+            raise IntakeError("COUNTRY_MISMATCH", f"The catalog records this PDF under {self.countries[country]}.")
+        kind = known.get("kind") or fields.get("kind") or detected_kind or "Other"
         if kind not in self.kinds:
             raise IntakeError("KIND_INVALID", "Choose a document type from the list.")
         source_url = fields.get("sourceUrl") or known.get("sourceUrl") or known.get("url")
@@ -260,7 +326,9 @@ class IntakeServer(ThreadingHTTPServer):
         }
 
     def add(self, upload, digest, fields):
-        job = self.document_metadata(digest, fields)
+        needs_detection = digest not in self.documents and (not fields.get("country") or not fields.get("kind"))
+        detected = self.detect_document(upload, fields) if needs_detection else (None, None)
+        job = self.document_metadata(digest, fields, *detected)
         folder = self.workspace / digest
         with self.lock:
             if (folder / "job.json").is_file():
@@ -289,6 +357,64 @@ class IntakeServer(ThreadingHTTPServer):
                 raise IntakeError("RETRY_UNAVAILABLE", "Only failed runs can be retried.", 409)
             self.enqueue(job)
             return job
+
+    def reader_document(self, job, report, source):
+        digest = job["id"]
+        if (source.get("sha256"), source.get("id")) != (digest, job["documentId"]):
+            raise IntakeError("REPORT_INVALID", "The page receipt differs from this PDF edition.")
+        pages = source["pages"]
+        known = self.documents.get(digest, {})
+        prefix = f"/api/jobs/{digest}"
+        document = {
+            **known, "id": job["documentId"], "countryId": job["country"], "title": job["title"], "kind": job["kind"],
+            "sha256": digest, "pages": known.get("pages", len(pages)), "url": f"{prefix}/original.pdf",
+            "sourceUrl": job.get("sourceUrl"), "language": job.get("language"), "submitted": job.get("issuedDate"),
+        }
+        projection = {key: self.reader_catalog[key] for key in ("domains", "types", "stages")}
+        projection["countries"] = [{"documents": [document]}]
+        try:
+            import_report(projection, report, pages, digest)
+        except (KeyError, TypeError, ValueError, IndexError) as error:
+            raise IntakeError("REPORT_INVALID", f"Could not verify the saved source evidence. {error}") from error
+        document.update(status="Local extraction complete", localUpload=True)
+        document["analysis"].update(reportUrl=f"{prefix}/report.json", sourcePagesUrl=f"{prefix}/source-pages.json")
+        return document
+
+    def set_reader_document(self, document):
+        with self.lock:
+            documents = self.reader_countries[document["countryId"]]["documents"]
+            for index, existing in enumerate(documents):
+                if existing["sha256"] == document["sha256"]:
+                    documents[index] = document
+                    break
+            else:
+                documents.append(document)
+            self.reader_jobs.add(document["sha256"])
+            self.reader_payload = None
+
+    def restore_reader_document(self, job):
+        folder = self.workspace / job["id"]
+        try:
+            original = folder / "original.pdf"
+            if not original.is_file() or sha256_file(original) != job["id"]:
+                raise IntakeError("PDF_CHANGED", "The saved PDF differs from the original upload. Add the correct edition again.")
+            if job.get("sourcePagesSha256") and sha256_file(folder / "source-pages.json") != job["sourcePagesSha256"]:
+                raise IntakeError("REPORT_INVALID", "Saved page text has changed. Retry to re-extract from the original PDF.")
+            source, = read_json(folder / "source-pages.json")["documents"]
+            document = self.reader_document(job, read_json(folder / "report.json"), source)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            self.update(job, status="failed", phase="failed", error={
+                "code": getattr(error, "code", "REPORT_INVALID"),
+                "message": clean_error(str(error)),
+            })
+        else:
+            self.set_reader_document(document)
+
+    def reader_json(self):
+        with self.lock:
+            if self.reader_payload is None:
+                self.reader_payload = json_bytes(self.reader_catalog)
+            return self.reader_payload
 
     def process(self, job_id):
         job = self.job(job_id)
@@ -338,8 +464,13 @@ class IntakeServer(ThreadingHTTPServer):
                     or [(item.get("id"), item.get("sha256")) for item in report.get("documents", [])]
                     != [(job["documentId"], job_id)]):
                 raise IntakeError("REPORT_INVALID", "The extractor did not return a complete report for this PDF.")
-            candidate.replace(folder / "report.json")
-            self.update(job, status="complete", phase="complete", claimCount=len(report["claims"]))
+            reader_document = self.reader_document(job, report, document)
+            receipt_sha = sha256_file(source)
+            with self.lock:
+                candidate.replace(folder / "report.json")
+                self.update(job, status="complete", phase="complete", claimCount=len(report["claims"]),
+                            sourcePagesSha256=receipt_sha)
+                self.set_reader_document(reader_document)
         except IntakeError as error:
             self.update(job, status="failed", phase="failed", error={"code": error.code, "message": clean_error(str(error))})
         except Exception as error:
@@ -384,6 +515,8 @@ class IntakeServer(ThreadingHTTPServer):
             "originalUrl": f"{prefix}/original.pdf",
             "pagesUrl": f"{prefix}/source-pages.json" if (folder / "source-pages.json").is_file() else None,
             "reportUrl": f"{prefix}/report.json" if job["status"] == "complete" else None,
+            "trackerUrl": f"/reader/#country/{quote(job['country'], safe='')}/{quote(job['documentId'], safe='')}"
+            if job["status"] == "complete" and job["id"] in self.reader_jobs else None,
         }
 
 
@@ -409,6 +542,19 @@ class IntakeHandler(BaseHTTPRequestHandler):
             if method == "GET" and route.path in ASSETS:
                 filename, mime = ASSETS[route.path]
                 self.file(REGIONAL / filename, mime)
+                return
+            if method == "GET" and route.path in READER_ASSETS:
+                filename, mime = READER_ASSETS[route.path]
+                self.file(REGIONAL / "site" / filename, mime)
+                return
+            if method == "GET" and route.path == "/reader":
+                self.send_response(308)
+                self.send_header("Location", "/reader/")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if method == "GET" and route.path == "/reader/catalog.json":
+                self.send_json_payload(200, self.server.reader_json())
                 return
             if route.path == "/api/jobs":
                 if method == "POST":
@@ -491,13 +637,15 @@ class IntakeHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(size))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
         if disposition:
             self.send_header("Content-Disposition", disposition)
         self.end_headers()
 
     def json(self, status, value):
-        payload = json_bytes(value)
+        self.send_json_payload(status, json_bytes(value))
+
+    def send_json_payload(self, status, payload):
         self.send_file_headers(status, "application/json; charset=utf-8", len(payload))
         self.wfile.write(payload)
 

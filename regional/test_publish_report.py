@@ -37,3 +37,17 @@ class PublishReportTests(unittest.TestCase):
     def test_refuses_changed_original(self):
         with self.assertRaisesRegex(ValueError,"fingerprint"):
             import_report(self.catalog,self.report,self.pages,"b"*64)
+
+    def test_reads_utf16_offsets_and_keeps_distinct_repeated_occurrences(self):
+        self.pages[0] = {"page": 1, "text": "🌳 Restore pasture. 🌿 Restore pasture.", "textOrigin": "Tesseract OCR"}
+        self.report["claims"][0]["evidence"] = [{
+            "id": f"occurrence-{index}", "documentId": "uploaded-a", "page": 1,
+            "originalExcerpt": "Restore pasture.", "englishExcerpt": "Restore pasture.",
+            "start": start, "end": end,
+        } for index, (start, end) in enumerate(((3, 19), (23, 39)))]
+        import_report(self.catalog, self.report, self.pages, "a"*64)
+        document = self.catalog["countries"][0]["documents"][0]
+        evidence = document["claims"][0]["evidence"]
+        self.assertEqual([(item["start"], item["end"]) for item in evidence], [(2, 18), (21, 37)])
+        self.assertEqual([item["id"] for item in evidence], ["occurrence-0", "occurrence-1"])
+        self.assertTrue(all(item["textOrigin"] == "Tesseract OCR" for item in evidence))

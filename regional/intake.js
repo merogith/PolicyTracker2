@@ -117,6 +117,11 @@ function jobRow(job) {
       link("Download report", job.reportUrl, `${job.documentId}-report.json`),
     );
   }
+  if (job.trackerUrl) {
+    const tracker = node("a", "Open in tracker");
+    tracker.href = job.trackerUrl;
+    actions.append(tracker);
+  }
   if (job.status === "failed") {
     actions.append(action("Retry", async (button) => {
       button.disabled = true;

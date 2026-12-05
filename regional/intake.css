@@ -20,7 +20,8 @@
 body { margin: 0; }
 .wrap { width: min(68rem, calc(100% - clamp(2rem, 8vw, 6rem))); margin-inline: auto; }
 .masthead { background: var(--navy); color: var(--white); font-weight: 650; }
-.masthead .wrap { padding-block: 1.05rem; }
+.masthead .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; padding-block: 1.05rem; }
+.masthead a { color: var(--white); }
 main { padding-block: clamp(2rem, 5vw, 4rem); }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.025em; font-weight: 400; }

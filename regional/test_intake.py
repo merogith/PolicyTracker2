@@ -31,15 +31,27 @@ pages = document.pop('pages')
 assert pages[0]['page'] == 1
 quote = 'The policy establishes flood warnings.'
 assert quote in pages[0]['text']
+text = pages[0]['text']
+evidence = []
+cursor = text.find(quote)
+while cursor >= 0:
+    evidence.append({
+        'documentId': document['id'], 'page': 1, 'originalExcerpt': quote,
+        'englishExcerpt': 'Authorities set up flood warnings.',
+        'start': cursor, 'end': cursor + len(quote),
+    })
+    cursor = text.find(quote, cursor + len(quote))
 print(json.dumps({'phase': 'page', 'completed': 1, 'total': 1}))
 output.write_text(json.dumps({
     'status': 'complete',
     'documents': [document],
     'claims': [{
         'id': 'claim-fixture', 'documentId': document['id'], 'sourcePage': 1,
-        'statement': quote, 'sourceExcerpt': quote, 'englishExcerpt': quote
+        'statement': quote, 'sourceExcerpt': quote, 'englishExcerpt': quote,
+        'informationType': 'Policy intent', 'domains': ['Water'], 'deliveryStage': 'Planned action',
+        'evidence': evidence,
     }],
-    'coverage': [{'documentId': document['id'], 'page': 1}],
+    'coverage': [{'documentId': document['id'], 'page': 1, 'disposition': 'covered'}],
     'method': {'fixture': True}
 }), encoding='utf-8')
 """
@@ -83,12 +95,21 @@ class IntakeTest(unittest.TestCase):
         root = Path(temp.name)
         fixture = root / "extractor.py"
         fixture.write_text(EXTRACTOR, encoding="utf-8")
-        self.pdf = fixture_pdf()
+        self.pdf = fixture_pdf("The policy establishes flood warnings. The policy establishes flood warnings.")
+        self.failing_known = self.pdf + b"\n% registered NAP edition\n"
         catalog = root / "catalog.json"
-        catalog.write_text(json.dumps({"countries": [{"id": "GEO", "name": "Georgia", "documents": [{
-            "id": "GEO-NDC-fixture", "sha256": hashlib.sha256(self.pdf).hexdigest(),
-            "title": "Climate policy", "kind": "Voluntary NDC",
-        }]}]}), encoding="utf-8")
+        catalog.write_text(json.dumps({
+            "domains": ["Water"], "types": ["Policy intent"], "stages": ["Planned action"],
+            "countries": [{"id": "GEO", "name": "Georgia", "documents": [{
+                "id": "GEO-NDC-fixture", "sha256": hashlib.sha256(self.pdf).hexdigest(),
+                "title": "Climate policy", "kind": "Voluntary NDC", "pages": 1,
+                "url": "https://example.org/ndc.pdf", "claims": [{"id": "public-ndc"}],
+            }, {
+                "id": "GEO-NAP-fixture", "sha256": hashlib.sha256(self.failing_known).hexdigest(),
+                "title": "Adaptation policy", "kind": "NAP", "pages": 1,
+                "url": "https://example.org/nap.pdf", "claims": [{"id": "public-nap"}],
+            }]}, {"id": "ARM", "name": "Armenia", "documents": []}],
+        }), encoding="utf-8")
         notes = root / "visual.json"
         self.reviewed = fixture_pdf(None)
         notes.write_text(json.dumps({hashlib.sha256(self.reviewed).hexdigest(): {"1": {
@@ -185,6 +206,74 @@ class IntakeTest(unittest.TestCase):
     def test_cross_origin_post_cannot_enqueue_work(self):
         self.assertEqual(self.upload(data=b"", headers={"Origin": "https://other.example"})[0], 403)
         self.assertEqual(self.request("/api/jobs")[1]["jobs"], [])
+
+    def test_local_reader_serves_bundled_assets_and_replaces_known_edition(self):
+        for resource in ("", "reader.css", "reader.mjs", "catalog-reader.mjs", "catalog.json"):
+            self.assertEqual(self.request(f"/reader/{resource}")[0], 200)
+        self.assertEqual(self.request("/reader/../intake.py")[0], 404)
+        local = self.request("/reader/catalog.json")[1]
+        self.assertTrue(local["localWorkspace"])
+        self.assertEqual(local["countries"][0]["documents"][0]["url"], "https://example.org/ndc.pdf")
+        accepted = self.upload("")[1]
+        job = self.wait(accepted["id"], "complete")
+        self.assertEqual(job["trackerUrl"], "/reader/#country/GEO/GEO-NDC-fixture")
+        documents = self.request("/reader/catalog.json")[1]["countries"][0]["documents"]
+        self.assertEqual(len(documents), 2)
+        document = next(item for item in documents if item["id"] == "GEO-NDC-fixture")
+        self.assertEqual(document["url"], job["originalUrl"])
+        self.assertEqual(document["status"], "Local extraction complete")
+        citations = document["claims"][0]["evidence"]
+        self.assertEqual([item["start"] for item in citations], [0, 39])
+        self.assertEqual([item["page"] for item in citations], [1, 1])
+        self.assertTrue(all(item["englishExcerpt"] == "Authorities set up flood warnings." for item in citations))
+        self.assertTrue(all(item["textOrigin"] == "native PDF text" for item in citations))
+
+    def test_reader_keeps_public_evidence_when_local_run_fails(self):
+        accepted = self.upload("", self.failing_known)[1]
+        job = self.wait(accepted["id"], "failed")
+        self.assertIsNone(job["trackerUrl"])
+        documents = self.request("/reader/catalog.json")[1]["countries"][0]["documents"]
+        document = next(item for item in documents if item["id"] == "GEO-NAP-fixture")
+        self.assertEqual(document["url"], "https://example.org/nap.pdf")
+        self.assertEqual(document["claims"], [{"id": "public-nap"}])
+
+    def test_reader_adds_new_completed_pdf_once(self):
+        accepted = self.upload(data=self.reviewed)[1]
+        job = self.wait(accepted["id"], "complete")
+        self.assertEqual(self.upload(data=self.reviewed)[0], 200)
+        documents = self.request("/reader/catalog.json")[1]["countries"][0]["documents"]
+        self.assertEqual(len(documents), 3)
+        document = next(item for item in documents if item["id"] == job["documentId"])
+        self.assertEqual(document["countryId"], "GEO")
+        self.assertEqual(document["sha256"], job["id"])
+        self.assertEqual(document["claims"][0]["domains"], ["Water"])
+        self.assertEqual(document["claims"][0]["evidence"][0]["textOrigin"], "visual transcription")
+
+    def test_detect_resolves_unregistered_country_and_kind_from_clear_filename(self):
+        body = self.pdf + b"\n% new Georgia edition\n"
+        status, job = self.request("/api/jobs?filename=Georgia%20Second%20NDC.pdf", body,
+                                   {"Content-Type": "application/pdf"})
+        self.assertEqual(status, 202)
+        self.assertEqual((job["country"], job["kind"]), ("GEO", "NDC"))
+        self.wait(job["id"], "complete")
+
+    def test_detect_rejects_joint_titles_and_incidental_body_country_names(self):
+        body = fixture_pdf("Georgia and Armenia share flood monitoring information.")
+        for title in ("Georgia%20joint%20NDC.pdf", "Georgia%20Armenia%20NDC.pdf", "Policy.pdf"):
+            status, details = self.request(f"/api/jobs?filename={title}", body,
+                                           {"Content-Type": "application/pdf"})
+            self.assertEqual(status, 422)
+            self.assertEqual(details["error"]["code"], "COUNTRY_REQUIRED")
+
+    def test_completed_reader_document_is_restored_on_reopen(self):
+        uploaded = self.upload(data=self.reviewed)[1]
+        job = self.wait(uploaded["id"], "complete")
+        root = self.server.workspace.parent
+        with IntakeServer(self.server.workspace, 0, [], root / "catalog.json", page_review=root / "visual.json") as reopened:
+            restored = json.loads(reopened.reader_json())
+            document = next(item for item in restored["countries"][0]["documents"] if item["id"] == job["documentId"])
+            self.assertEqual(document["url"], job["originalUrl"])
+            self.assertEqual(document["claims"][0]["evidence"][0]["textOrigin"], "visual transcription")
 
     def test_hash_matched_visual_transcription_recovers_original_physical_page(self):
         uploaded = self.upload(data=self.reviewed)[1]

@@ -10,6 +10,31 @@ from regional.catalog import HERE, anchor_claims, read, write
 from regional.prepare import prepare
 
 
+def exact_report_span(item, fallback, page, encoded_pages):
+    span = dict(fallback)
+    if "start" in item or "end" in item:
+        start, end = item.get("start"), item.get("end")
+        if type(start) is not int or type(end) is not int or not 0 <= start < end:
+            raise ValueError(f"Invalid evidence offsets on page {item['page']}")
+        if item["page"] not in encoded_pages:
+            encoded_pages[item["page"]] = page["text"].encode("utf-16-le")
+        encoded = encoded_pages[item["page"]]
+        try:
+            original = encoded[start * 2:end * 2].decode("utf-16-le")
+            character_start = len(encoded[:start * 2].decode("utf-16-le"))
+        except UnicodeDecodeError as error:
+            raise ValueError(f"Misaligned evidence offsets on page {item['page']}") from error
+        if end * 2 > len(encoded) or original != item["originalExcerpt"]:
+            raise ValueError(f"Quote differs from its cited offsets on page {item['page']}")
+        span.update(originalExcerpt=original, start=character_start, end=character_start + len(original))
+    for key in ("id", "segmentId"):
+        if key in item:
+            span[key] = item[key]
+    if page.get("textOrigin"):
+        span["textOrigin"] = page["textOrigin"]
+    return span
+
+
 def import_report(catalog, report, pages, digest):
     if report.get("status") != "complete" or len(report.get("documents",[])) != 1:
         raise ValueError("A completed single-document run is required")
@@ -26,9 +51,12 @@ def import_report(catalog, report, pages, digest):
     if any(row.get("documentId") != raw_id or row.get("disposition") not in allowed for row in coverage):
         raise ValueError("Invalid source page coverage")
     page_set={row["page"] for row in coverage}
-    if page_set != set(range(1,target["pages"]+1)) or len(pages) != target["pages"]:
+    expected_pages = list(range(1,target["pages"]+1))
+    if (page_set != set(expected_pages) or [page.get("page") for page in pages] != expected_pages
+            or any(page.get("status") in {"unreadable", "partial"} for page in pages)):
         raise ValueError("Incomplete physical page coverage")
     source={"id":target["id"],"pages":pages}
+    encoded_pages = {}
     verified=[]
     seen=set()
     for claim in report["claims"]:
@@ -48,10 +76,12 @@ def import_report(catalog, report, pages, digest):
             candidate={"statement":claim["statement"],"domains":domains,"type":info,"stage":stage,
                        "quote":item["originalExcerpt"],"english":item.get("englishExcerpt") or "","page":item["page"]}
             checked=anchor_claims(source,[candidate])[0]
-            spans.append(checked["evidence"][0])
+            spans.append(exact_report_span(item, checked["evidence"][0], pages[item["page"] - 1], encoded_pages))
             if len(spans)==1:
                 entry=checked
         entry.update(id=claim["id"],method="full-document-extraction",evidence=spans)
+        if "facets" in claim:
+            entry["facets"] = claim["facets"]
         verified.append(entry)
     method=report.get("method",{})
     target.update(claims=verified,status="Full document extraction",analysis={

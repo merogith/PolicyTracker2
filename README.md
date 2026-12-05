@@ -17,7 +17,9 @@ python -m pip install -r regional/requirements-intake.txt
 python -m regional.intake --open
 ```
 
-Drop PDFs or choose files at [the local intake workspace](http://127.0.0.1:8765/). Registered originals are recognized by fingerprint. Select a country for new editions. The workspace keeps the source PDF, page text, job status and downloadable evidence report. Inspect both language versions and follow the page links. Retry failed jobs from the workspace. The default local storage directory is `output/regional-intake/`.
+Drop PDFs or choose files at [the local intake workspace](http://127.0.0.1:8765/). Registered originals are recognized by fingerprint. Clear policy titles can identify an unregistered document’s country and type. Joint or ambiguous titles prompt for a country. The workspace keeps the PDF, page text, job status and downloadable evidence report. Retry failed jobs from the workspace.
+
+Completed uploads appear automatically in the [local country and evidence reader](http://127.0.0.1:8765/reader/). Select **Open in tracker** to see a new edition, its original-language evidence, any English translation and the local PDF page. The local reader includes the public collection and private additions from this workspace. The default storage directory is `output/regional-intake/`. For scanned PDFs install Poppler and Tesseract with the source language’s data, or set `REGIONAL_PDF_RENDERER`, `REGIONAL_TESSERACT_PATH` and `REGIONAL_OCR_LANGUAGES` to an existing installation.
 
 The provider defaults to Codex when an API key is absent. Set `REGIONAL_AI_PROVIDER=codex` to select the signed-in CLI explicitly, or configure `REGIONAL_AI_PROVIDER=openai` and `OPENAI_API_KEY` for direct API usage. Both default to `gpt-6.2-sol` and `xhigh`. Keep credentials on the processing machine.
 

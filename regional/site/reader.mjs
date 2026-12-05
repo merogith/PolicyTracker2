@@ -124,9 +124,10 @@ function documentInfo(country, source) {
   const title = node("h3", null, source.title);
   const details = node("div", null, title);
   if (meta) details.append(node("p", "document-meta", meta));
-  const count = source.evidence.length ? evidenceCounts(source.counters) : "No findings published for this document";
+  const emptyLabel = source.localUpload ? "No findings returned" : "No findings published for this document";
+  const count = source.evidence.length ? evidenceCounts(source.counters) : emptyLabel;
   details.append(node("p", "document-status", count));
-  if (source.status && source.evidence.length) details.append(node("p", "document-meta", source.status));
+  if (source.status && (source.evidence.length || source.localUpload)) details.append(node("p", "document-meta", source.status));
   for (const note of [source.scopeNote, source.sourceNotes].flat().filter(Boolean)) details.append(node("p", "document-meta", note));
 
   const controls = node("div", "document-links");
@@ -262,6 +263,9 @@ function sourceQuote(evidence) {
   const pdf = pdfLink(source.url, evidence.page, location.href);
   const original = evidence.originalExcerpt;
   const quote = node("div", "source-quote", node("h3", null, "Original quotation"));
+  if (evidence.textOrigin && /ocr|transcri/i.test(evidence.textOrigin)) {
+    quote.append(node("p", "document-meta", evidence.textOrigin));
+  }
   if (original) {
     const block = node("blockquote", null, original);
     const language = String(source.language ?? "").toLowerCase();
@@ -373,7 +377,16 @@ renderRoute();
 try {
   const response = await fetch(new URL("./catalog.json", import.meta.url));
   if (!response.ok) throw new Error(`Catalogue request returned HTTP ${response.status}`);
-  index = indexCatalog(await response.json());
+  const catalog = await response.json();
+  if (catalog.localWorkspace === true) {
+    const intake = new URL("../", import.meta.url);
+    document.querySelector('[data-nav="intake"]').href = intake.href;
+    document.querySelector("#intake .button").href = intake.href;
+    document.querySelector('footer a[href="./snapshot.html"]').href =
+      "https://merogith.github.io/PolicyTracker2/snapshot.html";
+    if (readRoute(location.hash).path[0] === "intake") location.replace(intake.href);
+  }
+  index = indexCatalog(catalog);
   initialiseCatalog();
   renderRoute();
 } catch (error) {
