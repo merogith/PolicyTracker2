@@ -297,14 +297,15 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
     let diagnostic;
     const attempts = batch.segments.length > 1 ? 1 : 3;
     for (let attempt = 0; attempt < attempts; attempt += 1) {
+      let candidate;
       try {
         opts.progress(attempt === 0 ? "extract" : "repair", batch, diagnostic);
-        const result = await invoke(provider, "extract", { ...batch, repair }, opts.signal);
-        ingest(result, batch);
+        candidate = await invoke(provider, "extract", { ...batch, repair }, opts.signal);
+        ingest(candidate, batch);
         opts.progress("review", batch);
-        const review = await invoke(provider, "review", { ...batch, ...result }, opts.signal);
+        const review = await invoke(provider, "review", { ...batch, ...candidate }, opts.signal);
         const issues = validateReview(review, batch);
-        if (issues.length === 0) return { result, review };
+        if (issues.length === 0) return { result: candidate, review };
         const problemSegments = new Set(issues.map((issue) => issue.segmentId));
         const topics = reviewTopics.filter(([, pattern]) => issues.some(({ message }) => pattern.test(message)))
           .map(([topic]) => topic);
@@ -313,11 +314,11 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
           reason: `Source review requested ${issues.length} correction${issues.length === 1 ? "" : "s"}${details}.`,
           affectedPages: unique(batch.segments.filter((segment) => problemSegments.has(segment.id)).map(({ page }) => page)),
         };
-        repair = { issues };
+        repair = { issues, previous: candidate };
       } catch (error) {
         if (!(error instanceof ModelValidationError)) throw error;
         diagnostic = { reason: error.message };
-        repair = { issues: [...inheritedIssues, { message: error.message }] };
+        repair = { issues: [...inheritedIssues, { message: error.message }], previous: candidate };
       }
     }
     if (batch.segments.length > 1) return { split: diagnostic, childIssues: repair.issues.filter(({ segmentId }) => segmentId) };

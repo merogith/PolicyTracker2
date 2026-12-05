@@ -106,6 +106,9 @@ test("retries when the source review finds a missing condition and rejects a rep
     if (!payload.repair) {
       result.items[0].statement = "The ministry will establish city forest belts by 2030.";
       result.items[0].facets = result.items[0].facets.slice(0, 1);
+    } else {
+      assert.equal(payload.repair.previous.items[0].statement, "The ministry will establish city forest belts by 2030.");
+      assert.deepEqual(payload.repair.previous.items[1], result.items[1]);
     }
     return result;
   }
