@@ -638,7 +638,10 @@ class IntakeHandler(BaseHTTPRequestHandler):
                 if compressed:
                     headers["Content-Encoding"] = "gzip"
                 self.send_file_headers(200, "application/json; charset=utf-8", len(payload), headers=headers)
-                self.wfile.write(payload)
+                payload_view = memoryview(payload)
+                block_size = 64 * 1024
+                for offset in range(0, len(payload_view), block_size):
+                    self.wfile.write(payload_view[offset:offset + block_size])
                 return
             if route.path == "/api/jobs":
                 if method == "POST":
