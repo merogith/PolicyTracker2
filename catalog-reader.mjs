@@ -1,4 +1,6 @@
-const filterKeys = ["country", "document", "domain", "type", "source", "q", "page"];
+import { isScoredAction } from "./action-scores.mjs";
+
+const filterKeys = ["country", "document", "domain", "type", "stage", "source", "q", "page", "scope", "sort"];
 
 export const sourceLabels = {
   "source-passage": "Source passage",
@@ -66,12 +68,16 @@ export function findEvidence(index, params) {
   const documentId = params.get("document");
   const domain = params.get("domain");
   const type = params.get("type");
+  const stage = params.get("stage");
+  const scoredScope = params.get("scope") === "score";
   const sourceKind = params.get("source");
   return index.entries.filter(({ country, document, claim, domains, source, text }) => (
     (!countryId || country.id === countryId) &&
     (!documentId || document.id === documentId) &&
     (!domain || domains.includes(domain)) &&
     (!type || claim.type === type) &&
+    (!stage || (claim.stage === stage && isScoredAction(claim))) &&
+    (!scoredScope || !document.localUpload) &&
     (!sourceKind || source === sourceKind) &&
     words.every((word) => text.includes(word))
   ));

@@ -1,10 +1,13 @@
 import { citationsForEntry, evidenceCsv, findEvidence, indexCatalog, pdfLink, readRoute, routeLink, searchText, sourceLabels } from "./catalog-reader.mjs";
+import { actionStages, compareActionStages } from "./action-scores.mjs";
 
 const screens = [...document.querySelectorAll("[data-screen]")];
 const pageSize = 25;
 const formatNumber = new Intl.NumberFormat("en").format;
 const $ = (selector) => document.querySelector(selector);
 const form = $("#evidence-form");
+const compareForm = $("#compare-form");
+const scoreNumber = new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format;
 const languageCodes = {
   albanian: "sq", armenian: "hy", azerbaijani: "az", belarusian: "be", bosnian: "bs", english: "en",
   georgian: "ka", greek: "el", kazakh: "kk", kyrgyz: "ky", macedonian: "mk", montenegrin: "cnr",
@@ -157,7 +160,9 @@ function renderCountry(country, documentId, focus) {
   const recordCount = country.counts.claims + country.counts.passages + country.counts.other;
   const intro = node("div", "country-head", node("div", null, labelledScreen(screen, country.name),
     node("p", "lead", `${plural(country.counts.documents, "policy document")} · ${evidenceCounts(country.counts)}`)));
-  if (recordCount) intro.append(anchor("Search this country’s evidence", routeLink(["evidence"], { country: country.id }), "button solid"));
+  if (recordCount) intro.append(node("div", "country-actions",
+    anchor("Search evidence", routeLink(["evidence"], { country: country.id }), "button solid"),
+    anchor("Compare policy stages", "#compare", "button secondary")));
   screen.replaceChildren(breadcrumbs([["All countries", "#region"]]), intro, node("h2", null, "Policy documents"));
   if (country.documents.length) {
     const items = country.documents.map((source) => documentInfo(country, source));
@@ -182,6 +187,65 @@ function optionList(select, label, pairs, selected) {
 
 function categoryPairs(values) {
   return values.map((value) => [value, value]);
+}
+
+const stageColumns = ["Committed", "Planned", "Underway", "Delivered"];
+
+function renderCompare(params, focus) {
+  const domain = index.domains.includes(params.get("domain")) ? params.get("domain") : "";
+  const scope = params.get("scope") === "all" ? "all" : "latest";
+  const sort = ["regional", "stage"].includes(params.get("sort")) ? params.get("sort") : "country";
+  optionList(compareForm.elements.domain, "All domains", categoryPairs(index.domains), domain);
+  compareForm.elements.scope.value = scope;
+  compareForm.elements.sort.value = sort;
+  const { rows, reference } = compareActionStages(index.countries, index.domains, scope, domain);
+  const metric = sort === "regional" ? "regional" : "raw";
+  if (sort !== "country") rows.sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1) || a.name.localeCompare(b.name, "en"));
+  $("#comparison-summary").textContent = reference.size >= 2
+    ? `Regional reference uses ${reference.size} countries with documented actions. The average action stage was ${scoreNumber(reference.mean)}/100.`
+    : `${plural(reference.size, "country", "countries")} can enter the regional reference. A regional score requires at least two.`;
+  const columns = ["Country and sources", ...stageColumns, "Average stage", "Regional score"];
+  const head = node("thead", null, node("tr", null, ...columns.map((label) => {
+    const cell = node("th", null, label);
+    cell.scope = "col";
+    return cell;
+  })));
+  const rowCell = (label, className, value) => node("td", className,
+    node("span", "comparison-cell-label", label), node("span", null, value));
+  const body = node("tbody", null, ...rows.map((row) => {
+    const hint = [];
+    if (row.documents.length === 1) {
+      const { id, title, submitted } = row.documents[0];
+      hint.push(anchor([title, submitted].filter(Boolean).join(" · "), routeLink(["country", row.id, id])));
+    } else if (row.documents.length) hint.push(node("span", null, plural(row.documents.length, "PDF")));
+    else hint.push(node("span", null, "No matching source"));
+    const notes = [];
+    if (row.joint) notes.push("Joint EU submission");
+    if (row.documents.length && !row.complete) notes.push("Page review in progress");
+    if (row.flags) notes.push(`${plural(row.flags, "page")} with open questions`);
+    const location = node("th", "comparison-country", anchor(row.name, routeLink(["country", row.id])),
+      node("span", "comparison-source", ...hint), notes.length ? node("span", "comparison-source", notes.join(" · ")) : []);
+    location.scope = "row";
+    const stageCells = actionStages.map((stage, i) => {
+      if (!row.actions) return rowCell(stageColumns[i], "comparison-stage", "—");
+      if (!row.counts[stage]) return rowCell(stageColumns[i], "comparison-stage", "0");
+      const link = anchor(formatNumber(row.counts[stage]), routeLink(["evidence"], {
+        country: row.id, domain, stage, scope: "score", document: row.documents.length === 1 ? row.documents[0].id : "",
+      }));
+      link.setAttribute("aria-label", `${row.name} ${stage} evidence (${row.counts[stage]} documented actions)`);
+      return rowCell(stageColumns[i], "comparison-stage", link);
+    });
+    return node("tr", null, location, ...stageCells,
+      rowCell("Average stage", "comparison-average", row.raw === null ? "—" : `${scoreNumber(row.raw)}/100`),
+      rowCell("Regional score", "comparison-regional", row.regional === null ? "—" : `${scoreNumber(row.regional)}/100`));
+  }));
+  const table = node("table", "comparison-table", node("caption", "visually-hidden", "Documented action stage by country"), head, body);
+  table.setAttribute("role", "table");
+  for (const [selector, role] of [["thead, tbody", "rowgroup"], ["tr", "row"], ["thead th", "columnheader"], ["tbody th", "rowheader"], ["td", "cell"]]) {
+    for (const item of table.querySelectorAll(selector)) item.setAttribute("role", role);
+  }
+  $("#comparison-results").replaceChildren(table);
+  show("compare", "compare", "Compare policy stages", focus);
 }
 
 function entryMetadata(entry) {
@@ -219,12 +283,13 @@ function renderEvidence(params, focus) {
   optionList(form.elements.country, "All countries", index.countries.map(({ id, name }) => [id, name]), params.get("country"));
   optionList(form.elements.domain, "All domains", categoryPairs(index.domains), params.get("domain"));
   optionList(form.elements.type, "All claim types", categoryPairs(index.types), params.get("type"));
+  optionList(form.elements.stage, "All action stages", categoryPairs(actionStages), params.get("stage"));
   const recordCounts = { "anchored-claim": index.counts.claims, "source-passage": index.counts.passages, unclassified: index.counts.other };
   const sourceOptions = Object.entries(sourceLabels).filter(([id]) => recordCounts[id]);
   const source = params.get("source");
   const hideSourceFilter = sourceOptions.length < 2 && !source;
   $("#source-filter").hidden = hideSourceFilter;
-  form.classList.toggle("filters-three", hideSourceFilter);
+  form.classList.toggle("filters-four", hideSourceFilter);
   optionList(form.elements.source, "All record types", sourceOptions, source);
 
   const results = findEvidence(index, params);
@@ -336,13 +401,18 @@ function renderRoute(focus = false) {
       return;
     }
   }
+  if (view === "compare") {
+    renderCompare(params, focus);
+    return;
+  }
   if (view === "evidence") {
     if (!id) {
       renderEvidence(params, focus);
       return;
     }
     const source = index.documentsById.get(id);
-    let entry = source?.evidence.find(({ claim }) => claim.id === key);
+    const correctedId = source?.reviewRedirects && Object.hasOwn(source.reviewRedirects, key) ? source.reviewRedirects[key] : null;
+    let entry = source?.evidence.find(({ claim }) => claim.id === (correctedId ?? key));
     const archived = !entry && source?.earlierHighlights?.find(({ id: claimId }) => claimId === key);
     if (archived) {
       const country = index.countries.find(({ documents }) => documents.includes(source));
@@ -350,6 +420,7 @@ function renderRoute(focus = false) {
     }
     if (entry) {
       renderRecord(entry, params, focus);
+      if (correctedId) $("#record article h1").after(node("p", "notice", "This finding was updated after source review."));
       if (archived) $("#record article h1").after(node("p", "notice", "Saved finding from the first edition of the tracker."));
       return;
     }
@@ -364,12 +435,20 @@ $(".skip-link").addEventListener("click", (event) => {
 });
 $("#country-search").addEventListener("input", renderRegion);
 
+compareForm.addEventListener("submit", (event) => event.preventDefault());
+compareForm.addEventListener("change", () => {
+  const params = new URLSearchParams(new FormData(compareForm));
+  history.replaceState(null, "", routeLink(["compare"], params));
+  renderCompare(params, false);
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const params = new URLSearchParams(new FormData(form));
   params.set("q", params.get("q").trim());
   const current = readRoute(location.hash).params;
   if (current.get("country") === params.get("country") && current.get("document")) params.set("document", current.get("document"));
+  if (current.get("scope") === "score" && params.get("stage")) params.set("scope", "score");
   const next = routeLink(["evidence"], params);
   if (location.hash === next) renderEvidence(params, false);
   else location.hash = next;
@@ -404,8 +483,9 @@ try {
   }
   index = indexCatalog(catalog);
   if (catalog.coverage) {
-    const { reviewedPages, physicalPages, editionsReviewComplete, editionsFullyExamined = editionsReviewComplete, documents, flaggedPages } = catalog.coverage;
-    $("#review-coverage").textContent = `Page-by-page review has examined ${reviewedPages.toLocaleString()} of ${physicalPages.toLocaleString()} PDF pages. All pages have been examined in ${editionsFullyExamined} of ${documents} editions. ${flaggedPages.toLocaleString()} reviewed ${flaggedPages === 1 ? "page has" : "pages have"} open questions.`;
+    const { reviewedPages, physicalPages, editionsReviewComplete, editionsFullyExamined = editionsReviewComplete, documents, flaggedPages, resolvedReviewPages } = catalog.coverage;
+    const resolved = resolvedReviewPages ? ` Focused review resolved questions on ${plural(resolvedReviewPages, "page")}.` : "";
+    $("#review-coverage").textContent = `Page-by-page review has examined ${reviewedPages.toLocaleString()} of ${physicalPages.toLocaleString()} PDF pages. All pages have been examined in ${editionsFullyExamined} of ${documents} editions.${resolved} ${flaggedPages.toLocaleString()} reviewed ${flaggedPages === 1 ? "page has" : "pages have"} open questions.`;
   }
   initialiseCatalog();
   renderRoute();
