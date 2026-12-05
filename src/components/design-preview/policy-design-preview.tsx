@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, CloudSun, FileSpreadsheet, FileText, Layers, LayoutDashboard, Leaf, Network, Scale, ShieldCheck, Sprout, Target, Trees, Waves, X, Zap } from "lucide-react";
 import { PREVIEW_DOMAINS, PREVIEW_LABELS, PREVIEW_METRICS, previewUnit, type PreviewCountry, type PreviewMetric, type PreviewScope, type PreviewTone } from "@/lib/dashboard-preview";
-import "./preview.css";
 import { DomainExplorer, DomainRadar, type ExplorerDomain } from "./overview-visuals";
 import { presentedScore, ScoreColorKey } from "@/components/charts/score-presentation";
 import { ActionStageSettings } from "@/components/charts/metric-controls";

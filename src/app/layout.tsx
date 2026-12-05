@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/shell/sidebar";
 import { STATIC_DEMO } from "@/lib/static-demo";
 import "./globals.css";
 import "@/components/charts/score-presentation.css";
+import "@/components/design-preview/preview.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

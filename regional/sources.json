@@ -1,0 +1,547 @@
+{
+  "countries": [
+    {
+      "id": "ALB",
+      "name": "Albania"
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia"
+    },
+    {
+      "id": "BLR",
+      "name": "Belarus"
+    },
+    {
+      "id": "BIH",
+      "name": "Bosnia and Herzegovina"
+    },
+    {
+      "id": "CYP",
+      "name": "Cyprus"
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia"
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan"
+    },
+    {
+      "id": "XKX",
+      "name": "Kosovo"
+    },
+    {
+      "id": "KGZ",
+      "name": "Kyrgyzstan"
+    },
+    {
+      "id": "MDA",
+      "name": "Moldova"
+    },
+    {
+      "id": "MNE",
+      "name": "Montenegro"
+    },
+    {
+      "id": "MKD",
+      "name": "North Macedonia"
+    },
+    {
+      "id": "SRB",
+      "name": "Serbia"
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan"
+    },
+    {
+      "id": "TUR",
+      "name": "Türkiye"
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan"
+    },
+    {
+      "id": "UKR",
+      "name": "Ukraine"
+    },
+    {
+      "id": "UZB",
+      "name": "Uzbekistan"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-479fa14721aeb6b3",
+      "countryId": "ALB",
+      "title": "Albania National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/National_Adaptation_Plan_Albania.pdf",
+      "language": "English",
+      "sha256": "3315420f8eb77e99fb9b0a512fc6319493ed848b395a4e7f08aefcb34b78676b",
+      "pages": 131
+    },
+    {
+      "id": "doc-899f2620ed676417",
+      "countryId": "ALB",
+      "title": "Albania First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2022-08/Albania%20Revised%20NDC.pdf",
+      "language": "English",
+      "sha256": "7652ff984915950d26045b43493ea4fe25da518f2562e8b3254bdb06d3d8876b",
+      "pages": 145,
+      "submitted": "2021-10-12"
+    },
+    {
+      "id": "doc-24824efa654df87c",
+      "countryId": "ALB",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2026-09/Albania%20NDC%203.0-%20Revised.pdf",
+      "language": "English",
+      "sha256": "7ab6384faddb623194d0956e6d4194107704b29ebb1bc1661b2a34b556cef165",
+      "pages": 70,
+      "submitted": "2026-09-16"
+    },
+    {
+      "id": "doc-abb6069a44d55a5e",
+      "countryId": "ARM",
+      "title": "Armenia National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/NAP_Armenia.pdf",
+      "language": "English",
+      "sha256": "2596a27377eb76dd13320a2443db9d17edc61eaf1470ba85d21da4a5e7310c9f",
+      "pages": 38
+    },
+    {
+      "id": "doc-d5f0e0611acdb670",
+      "countryId": "ARM",
+      "title": "Armenia First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/NDC%20of%20Republic%20of%20Armenia%20%202021-2030.pdf",
+      "language": "English",
+      "sha256": "3894e2035d3d4e8e98dc21438988a82f92b895494a03a1c139377fb459a85c1f",
+      "pages": 16,
+      "submitted": "2021-05-05"
+    },
+    {
+      "id": "doc-7d902daaee1522da",
+      "countryId": "ARM",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2026-01/Armenia%27s%20NDC%203.0.pdf",
+      "language": "English",
+      "sha256": "f9625c8a2cfab7d77638f1d0013bd7e30fecd189b491a83a350a58906f3f7e19",
+      "pages": 43,
+      "submitted": "2025-12-31"
+    },
+    {
+      "id": "doc-a2b2a58ff2573b05",
+      "countryId": "BLR",
+      "title": "Belarus First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/Belarus_NDC_English.pdf",
+      "language": "English",
+      "sha256": "4185e78f05f6724e984b837c76c5ebc395240e3e6d2a3fe0757860e17317006f",
+      "pages": 8,
+      "submitted": "2021-10-11"
+    },
+    {
+      "id": "doc-0c3ac57eba1f25c4",
+      "countryId": "BLR",
+      "title": "NDC for 2026–2035",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/Republic%20of%20Belarus%20NDC%20for%202026-2035.pdf",
+      "language": "Russian",
+      "sha256": "879977c958b50ff1daf6af6461ae35b840d6d119f18e1ea2dd95089a864add76",
+      "pages": 25,
+      "submitted": "2025-11-10"
+    },
+    {
+      "id": "doc-cffa909b630b3e46",
+      "countryId": "BIH",
+      "title": "Bosnia and Herzegovina National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/NAP-Bosnia-and-Herzegovina%20.pdf",
+      "language": "English",
+      "sha256": "5c425919dd3d3b63b7c968917f1e6d87e9777835a024c7104092701f5d0d3330",
+      "pages": 168
+    },
+    {
+      "id": "doc-da6c7f251423415f",
+      "countryId": "BIH",
+      "title": "Updated first NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/NDC%20BiH_November%202020%20FINAL%20DRAFT%2005%20Nov%20ENG%20LR.pdf",
+      "language": "English",
+      "sha256": "42b1f733a2876743d5b633af3a95da5dbfa8332c9542ca7ef7c2f93e17249b53",
+      "pages": 11,
+      "submitted": "2021-04-20"
+    },
+    {
+      "id": "doc-d407b82a0608cd16",
+      "countryId": "CYP",
+      "title": "EU and its Member States NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/DK-2025-11-05%20EU%20NDC.pdf",
+      "language": "English",
+      "sha256": "407ddef0519841d4491d3a0cb51162d5fdd9b019fe5d94e51e0b8a67ee66566f",
+      "pages": 47,
+      "submitted": "2025-11-05",
+      "scopeNote": "Joint submission by the European Union and its Member States. EU-wide figures apply to the bloc."
+    },
+    {
+      "id": "doc-e1d927f80e16d268",
+      "countryId": "CYP",
+      "title": "EU NDC 2023 update",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2023-10/ES-2023-10-17%20EU%20submission%20NDC%20update.pdf",
+      "language": "English",
+      "sha256": "3132b2a368f8cc2302ffac5c608358f4a734c81a4e3b0687040662473d64eb6d",
+      "pages": 23,
+      "submitted": "2023-10-19",
+      "scopeNote": "Joint submission by the European Union and its Member States. EU-wide figures apply to the bloc."
+    },
+    {
+      "id": "doc-73709ff9b87aae0d",
+      "countryId": "GEO",
+      "title": "Georgia First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/NDC%20Georgia_ENG%20WEB-approved.pdf",
+      "language": "English",
+      "sha256": "0c39fea98d3ad02c7063e22135fa441e2be64388430e480132636a6f8ba50480",
+      "pages": 44,
+      "submitted": "2021-05-05"
+    },
+    {
+      "id": "doc-2bbe58c31affdb4b",
+      "countryId": "GEO",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2026-03/NDC_3.0_Georgia_EN.pdf",
+      "language": "English",
+      "sha256": "cabf1528cf49ac728ca703fbf8de9f34b6edc7b5a2590735995d6a8553ab9176",
+      "pages": 37,
+      "submitted": "2026-03-25"
+    },
+    {
+      "id": "doc-308f43b46e75702f",
+      "countryId": "KAZ",
+      "title": "Kazakhstan First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2023-06/12updated%20NDC%20KAZ_Gov%20Decree313_19042023_en_cover%20page.pdf",
+      "language": "English",
+      "sha256": "2e03558180915e262cc322a69bdfcbca94256616af5ff7fefe274e2860eb4412",
+      "pages": 19,
+      "submitted": "2023-06-27"
+    },
+    {
+      "id": "doc-f2def2eb3254f3ed",
+      "countryId": "KAZ",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/NDC_Kazakhstan%203.0%20eng.pdf",
+      "language": "English",
+      "sha256": "b8bbb89d7dd7e545660fb99836d8b5839aefb3eb172dc2a5adcc649bc5b062d1",
+      "pages": 93,
+      "submitted": "2025-11-26"
+    },
+    {
+      "id": "doc-66cd03e8fb5b04a2",
+      "countryId": "KGZ",
+      "title": "Kyrgyzstan First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/%D0%9E%D0%9D%D0%A3%D0%92%20ENG%20%D0%BE%D1%82%2008102021.pdf",
+      "language": "English",
+      "sha256": "56b2c9cb637b0a700384fb2f27becf5149879b2106ea2c6016f8966450959395",
+      "pages": 41,
+      "submitted": "2021-10-09"
+    },
+    {
+      "id": "doc-0b7cce024495d7c6",
+      "countryId": "KGZ",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-10/NDC3.0_Kyrgyzstan_English_30-09-2025%20%282%29.pdf",
+      "language": "English",
+      "sha256": "34f308793516e0e77a4b4386ef89e1416cce536fcf6bb88e02b3ff0b87f7f464",
+      "pages": 94,
+      "submitted": "2025-10-02"
+    },
+    {
+      "id": "doc-adceb39228acab56",
+      "countryId": "MDA",
+      "title": "Moldova National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/NAP_Moldova_2024.pdf",
+      "language": "English",
+      "sha256": "73cfcde65f1240317ac9b7e8992d727b97f725e862a89a08caa4fe148ac3c0f3",
+      "pages": 99
+    },
+    {
+      "id": "doc-6e1d7510907f9d39",
+      "countryId": "MDA",
+      "title": "Action Plan to the NAP",
+      "kind": "NAP supporting output",
+      "url": "https://unfccc.int/sites/default/files/resource/Action_Plan_Moldova_2024.pdf",
+      "language": "English",
+      "sha256": "95ef7aa277a327d74921d5803bd39bd54e27d7284b8983f90da9ea6aa8929bd1",
+      "pages": 37,
+      "scopeNote": "Action plan accompanying Moldova’s national adaptation plan."
+    },
+    {
+      "id": "doc-905abeb2a34e2d77",
+      "countryId": "MDA",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-05/MD_NDC_3.pdf",
+      "language": "English",
+      "sha256": "ecf8d194e4613af949232c8e928d7a9c1f018c62ad81aa3a00008ad8d118c833",
+      "pages": 81,
+      "submitted": "2025-05-06"
+    },
+    {
+      "id": "doc-a91bb2cbea6bbf02",
+      "countryId": "MDA",
+      "title": "Republic of Moldova First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/MD_Updated_NDC_final_version_EN.pdf",
+      "language": "English",
+      "sha256": "896501ba40b4af93f24d5bcce9cc15ec02bb7b7c506526af43a24233c8c9b378",
+      "pages": 74,
+      "submitted": "2020-03-04"
+    },
+    {
+      "id": "doc-48cdca3c56bf0c7d",
+      "countryId": "MNE",
+      "title": "Montenegro National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/NAP_Montenegro_2025.pdf",
+      "language": "English",
+      "sha256": "9b0e9c63bc922d4ce9ed2b24bc1346a5d507596d1c20e74b5f7fd4301e6ff5eb",
+      "pages": 229
+    },
+    {
+      "id": "doc-7529c87781de8972",
+      "countryId": "MNE",
+      "title": "Montenegro First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/Updated%20NDC%20for%20Montenegro.pdf",
+      "language": "English",
+      "sha256": "c37e9639ceea43dadc1d3a962c9cac0172e4301b13678e9b08c280451be35efe",
+      "pages": 25,
+      "submitted": "2021-06-15"
+    },
+    {
+      "id": "doc-4a1795b7c5fe2f5c",
+      "countryId": "MNE",
+      "title": "Third NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-02/001_eng_NDC_Montenegro.pdf",
+      "language": "English",
+      "sha256": "48fcc5bf7567b402034e62b0ee50143c1de5f481b991031a2f5b27da96d275ea",
+      "pages": 14,
+      "submitted": "2025-02-21"
+    },
+    {
+      "id": "doc-595c3500aece18f2",
+      "countryId": "MKD",
+      "title": "Enhanced first NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/Macedonian%20enhanced%20NDC%20%28002%29.pdf",
+      "language": "English",
+      "sha256": "78ebd6e381ce8d9c636d457895980b4ea6f93ff8fa4d771a2b2a4c4e07ef19db",
+      "pages": 26,
+      "submitted": "2021-04-16"
+    },
+    {
+      "id": "doc-2ebb4fe8294a0ae1",
+      "countryId": "SRB",
+      "title": "Serbia National Adaptation Plan",
+      "kind": "NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/NAP_Serbia_2024.pdf",
+      "language": "English",
+      "sha256": "88938c2dec785cb76cbb8aab5c8fc2a3e517e6b477ff46d6ff9acc3d5a828a8a",
+      "pages": 180
+    },
+    {
+      "id": "doc-3c65a5fcb6e952b1",
+      "countryId": "SRB",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-09/NDC3%20of%20the%20Republic%20of%20Serbia.pdf",
+      "language": "English",
+      "sha256": "b9dd6dcffac3fb81737ffb2c57007a80d291ea8470390701fb43874d1b983a3f",
+      "pages": 13,
+      "submitted": "2025-09-12"
+    },
+    {
+      "id": "doc-7ae0d2ee46c3a4a0",
+      "countryId": "SRB",
+      "title": "Updated NDC Serbia",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-08/NDC%20Final_Serbia%20english.pdf",
+      "language": "English",
+      "sha256": "843a04600b4f1586975f2097540da6fd79b02004716bb604c00be345d580c5ea",
+      "pages": 13,
+      "submitted": "2022-08-24"
+    },
+    {
+      "id": "doc-6f622629c5d96265",
+      "countryId": "TJK",
+      "title": "Updated first NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/NDC_TAJIKISTAN_ENG.pdf",
+      "language": "English",
+      "sha256": "7bac3e5139c2ca6cc724fdfdadac30a19d82b3541bd6ed46c40689af79dadff8",
+      "pages": 36,
+      "submitted": "2021-10-12"
+    },
+    {
+      "id": "doc-6ac6f9eac76104a2",
+      "countryId": "TUR",
+      "title": "Second NDC (NDC 3.0)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/The%20Second%20NDC%20of%20T%C3%BCrkiye.pdf",
+      "language": "English",
+      "sha256": "5e9ee188b3ddc97eb72d9a04465170672119f93878ddf7beb37a4d19a56e5de8",
+      "pages": 21,
+      "submitted": "2025-11-09"
+    },
+    {
+      "id": "doc-14f27ffd8da0edee",
+      "countryId": "TUR",
+      "title": "TÜRKİYE UPDATED 1st NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2023-04/T%C3%9CRK%C4%B0YE_UPDATED%201st%20NDC_EN.pdf",
+      "language": "English",
+      "sha256": "be178bd9a74dc9c913f8e46e70ac007d781e330e923ccefb8824f1c0ff23847d",
+      "pages": 44,
+      "submitted": "2023-04-13"
+    },
+    {
+      "id": "doc-1a30e5de9e640f66",
+      "countryId": "TKM",
+      "title": "Updated NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2023-01/NDC_Turkmenistan_12-05-2022_approv.%20by%20Decree_Eng.pdf",
+      "language": "English",
+      "sha256": "0714a2009a2260897edc9fd1f83771cf9a67a32056101ad4211bfd97a746c461",
+      "pages": 60,
+      "submitted": "2023-01-30"
+    },
+    {
+      "id": "doc-079c7d831dd631e2",
+      "countryId": "UKR",
+      "title": "Second NDC",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/2%20Ukraine%20NDC2_adj_v2.pdf",
+      "language": "English",
+      "sha256": "6662f5cde6f41e933ae171eb60783c73b26a6646bf5943e5b6d0245ba9623620",
+      "pages": 21,
+      "submitted": "2025-11-11"
+    },
+    {
+      "id": "doc-fd07b699728ab55a",
+      "countryId": "UKR",
+      "title": "Ukraine First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/Ukraine%20NDC_July%2031.pdf",
+      "language": "English",
+      "sha256": "92bf75ed72bb63b129996e7cdc2f2f363d1a9c787c5d669a76388c40ca34216b",
+      "pages": 19,
+      "submitted": "2021-07-31"
+    },
+    {
+      "id": "doc-cf8fc8e1c801c35a",
+      "countryId": "UZB",
+      "title": "NDC 3.0",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/2025-11/Uzbekistan%20Third%20NDC.pdf",
+      "language": "English",
+      "sha256": "5df06e5dab5cb1865cc2bedbae5bcc37893db4ab1e99a46019adb0f33cde189b",
+      "pages": 60,
+      "submitted": "2025-11-06"
+    },
+    {
+      "id": "doc-bbbbbfbca41ebe99",
+      "countryId": "UZB",
+      "title": "Uzbekistan First NDC (Updated submission)",
+      "kind": "NDC",
+      "url": "https://unfccc.int/sites/default/files/NDC/2022-06/Uzbekistan_Updated%20NDC_2021_EN.pdf",
+      "language": "English",
+      "sha256": "46f40590ebfe8f840479f7757e8b0190329ee4583d4dafa42d5d8f6b2f76cf6e",
+      "pages": 28,
+      "submitted": "2021-10-30"
+    },
+    {
+      "id": "doc-73a32b277f82afda",
+      "countryId": "UZB",
+      "title": "Agriculture adaptation plan",
+      "kind": "Sectoral NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/Uzbekistan_SAP_Agriculture_RUS.pdf",
+      "language": "Russian",
+      "sha256": "23a91655403dd60bf513c0bd9738b559c527b39c4ac82f0814f292e2dc276116",
+      "pages": 162,
+      "scopeNote": "Sector-specific adaptation plan for Uzbekistan."
+    },
+    {
+      "id": "doc-b86e688423064c3c",
+      "countryId": "UZB",
+      "title": "Buildings adaptation plan",
+      "kind": "Sectoral NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/Uzbekistan_SAP_Buildings_RUS.pdf",
+      "language": "Russian",
+      "sha256": "a61a46569d409756ed59baa2f45ca6b848f8c6bb0bf6b655a0c3e31576b87ba0",
+      "pages": 130,
+      "scopeNote": "Sector-specific adaptation plan for Uzbekistan."
+    },
+    {
+      "id": "doc-984107ad78d7fb2c",
+      "countryId": "UZB",
+      "title": "Emergencies adaptation plan",
+      "kind": "Sectoral NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/Uzbekistan_SAP_Emergencies_RUS.pdf",
+      "language": "Russian",
+      "sha256": "8cf159d6731fef67c349bbee52a3cf515e08f500acdba0394806425ae16074de",
+      "pages": 80,
+      "scopeNote": "Sector-specific adaptation plan for Uzbekistan."
+    },
+    {
+      "id": "doc-189f61eba13bfa7a",
+      "countryId": "UZB",
+      "title": "Health adaptation plan",
+      "kind": "Sectoral NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/Uzbekistan_SAP_Health_RUS.pdf",
+      "language": "Russian",
+      "sha256": "6de020d2364592f6e9203b562b7cd6a5a16a95ec88382f78a75303f3685bec87",
+      "pages": 96,
+      "scopeNote": "Sector-specific adaptation plan for Uzbekistan."
+    },
+    {
+      "id": "doc-dae766325f7e0bd4",
+      "countryId": "UZB",
+      "title": "Water adaptation plan",
+      "kind": "Sectoral NAP",
+      "url": "https://unfccc.int/sites/default/files/resource/Uzbekistan_SAP_Water_RUS.pdf",
+      "language": "Russian",
+      "sha256": "2503ddca94a5528c57cd26b3469052af7e81fa937a6929f82b26884e9697cd1d",
+      "pages": 69,
+      "scopeNote": "Sector-specific adaptation plan for Uzbekistan."
+    },
+    {
+      "id": "xkx-voluntary-ndc-2025",
+      "countryId": "XKX",
+      "title": "First voluntary nationally determined contribution",
+      "kind": "Voluntary NDC",
+      "url": "https://ammk-rks.net/assets/cms/uploads/files/DECISION%20GRK%20NO.%2020_253%20The%20Nationally%20Determined%20Contribution%20%28NDC%29%20of%20Kosovo.pdf",
+      "language": "English",
+      "sha256": "04b5e1ef1cfbfd29aba56d8299509b637a42eef500feaf842f7ad1780f0d306a",
+      "pages": 108,
+      "scopeNote": "Kosovo’s first voluntary NDC. Its conditional and unconditional scenarios use different assumptions."
+    }
+  ]
+}

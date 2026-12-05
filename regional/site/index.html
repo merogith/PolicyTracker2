@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse national climate and disaster risk policies and trace evidence to the page in the original document.">
+  <meta name="theme-color" content="#142d38">
+  <title>Regional Policy Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./reader.css">
+  <script type="module" src="./reader.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#region"><span class="brand-mark" aria-hidden="true"></span>Policy Tracker</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#region" data-nav="region">Region</a>
+        <a href="#evidence" data-nav="evidence">Evidence</a>
+        <a href="#method" data-nav="method">Methodology</a>
+        <a href="#intake" data-nav="intake">Add documents</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="region" data-screen aria-labelledby="region-heading">
+      <div class="masthead">
+        <div class="wrap masthead-inner">
+          <div>
+            <h1 id="region-heading" tabindex="-1">Climate and disaster risk policy</h1>
+            <p>Explore national policy documents from Europe and Central Asia and trace each finding to its original page.</p>
+            <a class="button primary" href="#evidence">Search evidence</a>
+          </div>
+          <dl id="region-counts" class="metrics" hidden></dl>
+        </div>
+      </div>
+      <div class="wrap body-section">
+        <div class="section-heading">
+          <div>
+            <h2>Countries</h2>
+            <p>Choose a country to see its documents and evidence coverage.</p>
+          </div>
+          <label class="field country-search" id="country-search-label" hidden>
+            Find a country
+            <input id="country-search" type="search" placeholder="Country name or code" autocomplete="off" aria-controls="country-list">
+          </label>
+        </div>
+        <div id="region-status" class="muted" role="status">Loading the country catalogue…</div>
+        <ul id="country-list" class="country-grid" aria-label="Countries"></ul>
+        <noscript><p>Browse the <a href="./catalog.json">country and evidence catalogue</a> as JSON, or enable JavaScript to search and filter the reader.</p></noscript>
+      </div>
+    </section>
+
+    <section id="country" data-screen class="wrap body-section" hidden></section>
+
+    <section id="evidence" data-screen class="wrap body-section" aria-labelledby="evidence-heading" hidden>
+      <h1 id="evidence-heading" tabindex="-1">Evidence explorer</h1>
+      <p class="lead">Find evidence by country, topic, or text.</p>
+      <form id="evidence-form" class="filters" role="search" aria-label="Search evidence">
+        <label class="field evidence-search">Search text
+          <input name="q" type="search" placeholder="For example, flood risk" autocomplete="off" maxlength="200" aria-describedby="search-help">
+        </label>
+        <label class="field">Country <select name="country"></select></label>
+        <label class="field">Domain <select name="domain"></select></label>
+        <label class="field">Claim type <select name="type"></select></label>
+        <label class="field" id="source-filter">Record type <select name="source"></select></label>
+        <p id="search-help" class="search-help">Search matches every word across statements, quoted text and source titles. Accents and case are ignored.</p>
+        <button type="submit" class="button solid search-button">Search</button>
+      </form>
+      <div class="results-toolbar">
+        <p id="evidence-status" role="status" class="result-count"></p>
+        <div id="evidence-scope" class="scope"></div>
+        <a href="#evidence" id="clear-filters" hidden>Clear filters</a>
+        <button id="download-results" class="button secondary download" type="button" title="Download all matching results as CSV" disabled>Download results</button>
+      </div>
+      <div id="evidence-list" class="evidence-list"></div>
+      <nav id="evidence-pages" class="pagination" aria-label="Evidence pages" hidden></nav>
+    </section>
+
+    <section id="record" data-screen class="wrap body-section" hidden></section>
+
+    <section id="method" data-screen class="wrap body-section prose" aria-labelledby="method-heading">
+      <h1 id="method-heading" tabindex="-1">Methodology</h1>
+      <p class="lead">The tracker lets readers inspect what each supplied document says about climate and disaster risk policy.</p>
+
+      <h2>What the catalogue contains</h2>
+      <dl class="definitions">
+        <dt>Policy documents</dt>
+        <dd>Original PDFs in the current collection. A country can have several editions or different document types. Document notes identify joint submissions and other differences in scope where relevant.</dd>
+        <dt>Source passages</dt>
+        <dd>Selected page excerpts from the corpus. Selection and domain tags help readers find relevant text. These records count as passages.</dd>
+        <dt>Findings</dt>
+        <dd>Statements extracted from policy documents by the analysis pipeline and checked against the cited source text. The exact quotation and any English translation appear separately.</dd>
+      </dl>
+
+      <h2>How the evidence was selected</h2>
+      <p>Published edition highlights are a selection of up to eight findings per PDF. A second model reviewed the statements against their supporting text. The publication check matched each quotation to the original PDF page. Some documents are available in the catalogue before findings are published.</p>
+      <p>New local analyses preserve original PDF page numbers, examine readable page text in segments, and review discovery and evidence coverage. The pipeline checks quoted text and numerical details against the source before synthesizing claims. Repeated occurrences of the same claim can supply multiple supporting citations.</p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/PLAN.md">Read the method and quality checks</a> or <a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/edition-highlights.md">view the edition highlights prompt</a>.</p>
+
+      <details class="taxonomy-guide">
+        <summary>Taxonomy guide</summary>
+        <p>Domains describe the subject of a finding. Claim types describe what the source says about it.</p>
+        <div id="taxonomy-definitions">
+          <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/reader-taxonomy.json">Read the classification definitions</a></p>
+        </div>
+      </details>
+
+      <h2>How to interpret coverage</h2>
+      <p>Counts describe the supplied documents and current extraction. A missing document or an empty result may reflect the collection, available page text, or the search filters. Domains can overlap when several tags apply to one record.</p>
+      <p>Reported stages reflect the policy document’s own language. Implementation and impact require independent verification. Source quotations use physical PDF pages, which may differ from printed page numbers.</p>
+      <p><a href="./catalog.json">View the catalogue as JSON</a></p>
+    </section>
+
+    <section id="intake" data-screen class="wrap body-section prose" aria-labelledby="intake-heading">
+      <h1 id="intake-heading" tabindex="-1">Add documents</h1>
+      <p class="lead">Use the local intake to drop PDFs, choose a country and run source analysis on your own computer.</p>
+      <h2>Start the local intake</h2>
+      <p>On Windows, <a href="https://github.com/merogith/PolicyTracker2/archive/refs/heads/main.zip">download and extract the source ZIP</a>, then double-click <strong>Open regional workspace.cmd</strong>.</p>
+      <p>You can also run the command below from the project directory, then open the uploader in your browser.</p>
+      <pre><code>python -m regional.intake</code></pre>
+      <p><a class="button solid" href="http://127.0.0.1:8765/">Open local intake</a></p>
+      <p>Use the resulting local report to inspect the text, extracted claims and citations. The public catalogue is a published snapshot.</p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#local-document-intake">Open the setup instructions</a></p>
+    </section>
+
+    <section id="unavailable" data-screen class="wrap body-section prose" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Regional Policy Tracker</span>
+      <span id="catalog-date"></span>
+      <a href="./snapshot.html">Open previous dashboard</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { extractRegionalEvidence } from "./extractor.mjs";
+
+const forest = "Biodiversity, Land Use, Forestry, and Ecosystems";
+const settlements = "Buildings, Urbanization, and Infrastructure";
+const investment = "The ministry will establish city forest belts by 2030, subject to international grants.";
+const maintenance = "The city will maintain existing belts at school sites by 2028.";
+const p15 = `${investment} ${maintenance}`;
+const p16 = "Subject to international grants, city forest belts are planned for establishment by 2030.";
+const doc = {
+  id: "sample", title: "Climate action plan", region: "Central Asia", country: "Exampleland",
+  language: "en", sourceUrl: "https://example.org/plan.pdf",
+  pages: [{ page: 15, text: p15 }, { page: 16, text: p16 }],
+};
+const s15 = "sample:p15:s1";
+const s16 = "sample:p16:s1";
+
+function action(ownerSegmentId, statement, domains, original, facets = []) {
+  return {
+    ownerSegmentId, statement, domains, informationType: "Policy intent",
+    deliveryStage: "Planned action", otherDomain: null,
+    evidence: [{ segmentId: ownerSegmentId, original, english: original }],
+    facets: facets.map(([kind, value]) => ({ kind, value, sourceValue: value, evidenceIndex: 0 })),
+  };
+}
+
+function extraction() {
+  return {
+    items: [
+      action(s15, investment, [forest, settlements], p15, [
+        ["target_period", "2030"], ["condition", "subject to international grants"],
+      ]),
+      action(s15, maintenance, [settlements], p15, [["target_period", "2028"]]),
+      action(s16, "The plan proposes establishing city forest belts by 2030 if international grants are available.",
+        [settlements], p16, [["target_period", "2030"], ["condition", "international grants"]]),
+    ],
+    coverage: [
+      { segmentId: s15, disposition: "covered", reason: "" },
+      { segmentId: s16, disposition: "covered", reason: "" },
+    ],
+  };
+}
+
+function provider(extract = () => extraction(), review = () => ({ verdict: "pass", issues: [] })) {
+  return {
+    name: "test", model: "fixture", reasoningEffort: "fixture",
+    run({ phase, payload }) {
+      if (phase === "extract") return extract(payload);
+      if (phase === "review") {
+        return { ...review(payload), inspected: payload.segments.map((segment) => segment.id) };
+      }
+      if (phase === "reconcile") {
+        return { decisions: payload.pairs.map(({ left, right }) => ({
+          left: left.id, right: right.id,
+          relation: left.statement.includes("2030") && right.statement.includes("2030")
+            ? "same_claim" : "distinct",
+        })) };
+      }
+      throw new Error(`Unexpected phase ${phase}`);
+    },
+  };
+}
+
+test("combines a forest-belt restatement across domains and keeps the distinct shared-quote action", async () => {
+  const report = await extractRegionalEvidence({ documents: [doc], provider: provider() });
+  assert.equal(report.status, "complete");
+  assert.equal(report.claims.length, 2);
+  const establishment = report.claims.find((claim) => claim.statement.includes("2030"));
+  const schoolMaintenance = report.claims.find((claim) => claim.statement.includes("2028"));
+  assert.deepEqual(establishment.domains, [forest, settlements]);
+  assert.equal(establishment.evidence[0].id, schoolMaintenance.evidence[0].id);
+  assert.deepEqual(establishment.evidence.map(({ page }) => page), [15, 16]);
+  assert.ok(establishment.facets.some(({ kind, value }) => kind === "condition" && value.includes("grants")));
+  assert.ok(establishment.facets.some(({ kind, value }) => kind === "target_period" && value === "2030"));
+  assert.equal(report.coverage.length, 2);
+  assert.deepEqual(report.coverage[1].claimIds, [establishment.id]);
+  assert.equal(report.documents[0].sourceUrl, "https://example.org/plan.pdf");
+});
+
+test("combines identical extracted wording without dropping a separate supported domain label", async () => {
+  const report = await extractRegionalEvidence({
+    documents: [doc],
+    provider: provider(() => {
+      const result = extraction();
+      const [establishment] = result.items;
+      establishment.domains = [forest];
+      result.items.push({ ...establishment, domains: [settlements] });
+      return result;
+    }),
+  });
+  assert.deepEqual(report.claims.find((claim) => claim.statement.includes("2030")).domains, [forest, settlements]);
+});
+
+test("retries when the source review finds a missing condition and rejects a repeated failure", async () => {
+  const documents = [{ ...doc, pages: [doc.pages[0]] }];
+  const progress = [];
+  function initialOrRepaired(payload) {
+    const result = extraction();
+    result.items.pop();
+    result.coverage.pop();
+    if (!payload.repair) {
+      result.items[0].statement = "The ministry will establish city forest belts by 2030.";
+      result.items[0].facets = result.items[0].facets.slice(0, 1);
+    }
+    return result;
+  }
+  function review(payload) {
+    return payload.items[0].statement.includes("subject to international grants")
+      ? { verdict: "pass", issues: [] }
+      : { verdict: "repair", issues: [{ segmentId: s15, message: "Restore the stated grant condition." }] };
+  }
+  const result = await extractRegionalEvidence({
+    documents, provider: provider(initialOrRepaired, review), onProgress: (event) => progress.push(event),
+  });
+  assert.ok(result.claims[0].statement.includes("subject to international grants"));
+  const retry = progress.find((event) => event.phase === "repair");
+  assert.equal(retry.page, 15);
+  assert.match(retry.reason, /conditions/);
+  assert.doesNotMatch(retry.reason, /grant/);
+  await assert.rejects(() => extractRegionalEvidence({
+    documents, provider: provider(() => initialOrRepaired({}), review),
+  }), { code: "COVERAGE_FAILED", message: /physical page 15.*conditions/ });
+});
+
+test("rejects a fabricated quote, missing page disposition, or unsupported translated number", async () => {
+  const modifications = [
+    (result) => { result.items[0].evidence[0].original = "This was invented."; },
+    (result) => { result.coverage.pop(); },
+    (result) => { result.items[0].evidence[0].english = p15.replace("2030", "2035"); },
+    (result) => { result.items[0].facets[0] = { kind: "quantity", value: "30", sourceValue: "30", evidenceIndex: 0 }; },
+  ];
+  for (const modify of modifications) {
+    await assert.rejects(() => extractRegionalEvidence({
+      documents: [doc], provider: provider(() => {
+        const result = extraction();
+        modify(result);
+        return result;
+      }),
+    }), { code: "COVERAGE_FAILED" });
+  }
+});
+
+test("preserves exact original line breaks and stores a separate verified-number English translation", async () => {
+  const original = "Se establecerán cinturones forestales urbanos\npara 2030 si se reciben subvenciones.";
+  const translated = "Urban forest belts will be established by 2030 if grants are received.";
+  const report = await extractRegionalEvidence({
+    documents: [{ ...doc, language: "es", pages: [{ page: 15, text: original }] }],
+    provider: provider(() => ({
+      items: [{
+        ...action(s15, translated, [forest], original),
+        evidence: [{ segmentId: s15, original: original.replace("\n", " "), english: translated }],
+      }],
+      coverage: [{ segmentId: s15, disposition: "covered", reason: "" }],
+    })),
+  });
+  assert.equal(report.claims[0].sourceExcerpt, original);
+  assert.equal(report.claims[0].englishExcerpt, translated);
+  assert.equal(report.claims[0].evidence[0].start, 0);
+  assert.equal(report.claims[0].evidence[0].end, original.length);
+});
+
+test("blocks blank unrecovered pages and accepts explicitly verified nontext pages", async () => {
+  const noText = { ...doc, pages: [{ page: 1, text: "" }] };
+  await assert.rejects(() => extractRegionalEvidence({ documents: [noText], provider: provider() }),
+    { code: "PAGE_UNREADABLE" });
+  noText.pages[0].status = "nontext";
+  noText.pages[0].note = "Verified decorative cover with no text.";
+  const report = await extractRegionalEvidence({ documents: [noText], provider: provider() });
+  assert.equal(report.coverage[0].disposition, "nontext");
+  assert.deepEqual(report.claims, []);
+});
+
+test("resumes verified batches only when the exact document text and settings match", async () => {
+  const checkpointDir = mkdtempSync(join(tmpdir(), "policytracker-checkpoint-"));
+  try {
+    const first = await extractRegionalEvidence({ documents: [doc], provider: provider(), checkpointDir });
+    const unavailable = { ...provider(), run() { throw new Error("Uncached provider call"); } };
+    const recovered = await extractRegionalEvidence({ documents: [doc], provider: unavailable, checkpointDir });
+    assert.deepEqual(recovered, first);
+    const revised = { ...doc, pages: [{ page: 15, text: p15 + " Annex." }, doc.pages[1]] };
+    await assert.rejects(() => extractRegionalEvidence({ documents: [revised], provider: unavailable, checkpointDir }),
+      /Uncached provider call/);
+  } finally {
+    rmSync(checkpointDir, { recursive: true, force: true });
+  }
+});
+
+test("recovers a rejected batch through narrower reviewed scopes and resumes approved halves", async () => {
+  const checkpointDir = mkdtempSync(join(tmpdir(), "policytracker-split-"));
+  const progress = [];
+  const priorExtractCalls = [];
+  let interrupt = true;
+  const splitProvider = provider((payload) => {
+    const ids = payload.segments.map((segment) => segment.id);
+    priorExtractCalls.push(ids);
+    const result = extraction();
+    if (ids.length > 1) {
+      result.coverage.pop();
+      return result;
+    }
+    if (interrupt && ids[0] === s16) throw new Error("Interrupted after the first approved scope");
+    const items = result.items.filter((item) => ids.includes(item.ownerSegmentId));
+    if (ids[0] === s16) {
+      items[0].evidence.push({ segmentId: s15, original: investment, english: investment });
+    }
+    return { items, coverage: result.coverage.filter((record) => ids.includes(record.segmentId)) };
+  });
+  const args = { documents: [doc], provider: splitProvider, checkpointDir, onProgress: (event) => progress.push(event) };
+  try {
+    await assert.rejects(() => extractRegionalEvidence(args), /Interrupted after the first approved scope/);
+    assert.deepEqual(priorExtractCalls, [[s15, s16], [s15], [s16]]);
+    const split = progress.find((event) => event.phase === "split");
+    assert.equal(split.page, 15);
+    assert.equal(split.endPage, 16);
+    assert.equal(split.reason, "One or more owned source segments lack a coverage disposition.");
+
+    interrupt = false;
+    priorExtractCalls.length = 0;
+    const resumed = await extractRegionalEvidence(args);
+    assert.deepEqual(priorExtractCalls, [[s16]]);
+    assert.deepEqual(resumed.coverage.map(({ segmentId, page }) => [segmentId, page]), [[s15, 15], [s16, 16]]);
+    const establishment = resumed.claims.find((claim) => claim.statement.includes("2030"));
+    assert.deepEqual(new Set(establishment.evidence.map(({ page }) => page)), new Set([15, 16]));
+    assert.equal(resumed.method.batches, 2);
+    assert.equal(resumed.method.batchSplits, 1);
+  } finally {
+    rmSync(checkpointDir, { recursive: true, force: true });
+  }
+});
+
+test("CLI cleanly reports an unavailable provider without creating an output report", () => {
+  const directory = mkdtempSync(join(tmpdir(), "policytracker-test-"));
+  try {
+    const input = join(directory, "input.json");
+    const output = join(directory, "report.json");
+    writeFileSync(input, JSON.stringify({ documents: [doc] }));
+    const result = spawnSync(process.execPath, ["regional/extractor.mjs", "--input", input, "--output", output], {
+      env: { ...process.env, REGIONAL_AI_PROVIDER: "openai", OPENAI_API_KEY: "" },
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 2);
+    assert.equal(JSON.parse(result.stdout.trim().split("\n").at(-1)).code, "PROVIDER_UNAVAILABLE");
+    assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

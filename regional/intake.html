@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document intake | Regional Policy Tracker</title>
+  <link rel="stylesheet" href="/intake.css">
+  <script src="/intake.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">Regional Policy Tracker</div>
+  </header>
+  <main class="wrap">
+    <h1>Document intake</h1>
+    <p class="lead">Add climate policy PDFs to extract, classify and translate evidence. Review the findings against their original pages before publishing.</p>
+    <section class="add" aria-labelledby="add-title">
+      <div>
+        <h2 id="add-title">Add documents</h2>
+        <div class="metadata">
+          <div>
+            <label for="country">Country</label>
+            <select id="country" aria-describedby="country-help">
+              <option value="">Detect from catalog</option>
+            </select>
+          </div>
+          <div>
+            <label for="kind">Document type</label>
+            <select id="kind">
+              <option value="">Detect from catalog</option>
+            </select>
+          </div>
+        </div>
+        <p id="country-help" class="help">Choose a country when adding PDFs outside the catalog.</p>
+        <details class="source">
+          <summary>Official source for a single PDF</summary>
+          <label for="source-url">Official source URL (optional)</label>
+          <input type="url" id="source-url" placeholder="https://">
+        </details>
+      </div>
+      <div id="drop-zone" class="drop-zone">
+        <span class="paper-icon" aria-hidden="true"></span>
+        <p><strong>Drop PDFs here</strong></p>
+        <button id="choose" type="button" class="primary" disabled>Choose PDFs</button>
+        <input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+      <p class="privacy">The originals stay on this computer. The configured AI provider receives page text for analysis.</p>
+      <div id="intake-notice" class="notice" role="status" aria-live="polite"></div>
+      <noscript><p>Enable JavaScript to add PDFs and review their processing status.</p></noscript>
+    </section>
+    <section aria-labelledby="queue-title" class="queue">
+      <h2 id="queue-title">Documents</h2>
+      <p id="queue-summary" class="help" role="status" aria-live="polite">Loading local documents…</p>
+      <ul id="jobs" class="jobs"></ul>
+    </section>
+  </main>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="evidence-heading">
+      <h2 id="evidence-title">Evidence</h2>
+      <form method="dialog"><button class="secondary" type="submit">Close</button></form>
+    </div>
+    <p id="evidence-coverage" class="help" role="status"></p>
+    <ol id="claims" class="claims"></ol>
+    <button id="more" class="secondary" type="button" hidden>Show more findings</button>
+  </dialog>
+</body>
+</html>

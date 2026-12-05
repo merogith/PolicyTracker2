@@ -1,0 +1,64 @@
+{
+  "domains": [
+    "Climate",
+    "Economy and livelihoods",
+    "Society and inclusion",
+    "Energy",
+    "Transport",
+    "Industry and mining",
+    "Health",
+    "Disaster management",
+    "Waste",
+    "Tourism, Culture and heritage",
+    "Water",
+    "Agriculture",
+    "Buildings, Urbanization, and Infrastructure",
+    "Biodiversity, Land Use, Forestry, and Ecosystems",
+    "Other - specify"
+  ],
+  "types": [
+    "Target",
+    "Policy intent",
+    "Concern",
+    "Barrier",
+    "Context",
+    "Projection",
+    "Reported implementation",
+    "Other"
+  ],
+  "stages": [
+    "Commitment",
+    "Planned action",
+    "Underway",
+    "Delivered"
+  ],
+  "definitions": {
+    "domains": {
+      "Climate": "Climate governance, greenhouse gas inventories, economy-wide mitigation and climate science. Add a sector domain when the finding substantively addresses that sector.",
+      "Economy and livelihoods": "Economic effects, jobs, household income, livelihoods, public finance and funding instruments that span sectors.",
+      "Society and inclusion": "Equity, participation, education, social protection and the needs of specific groups, such as women, children, older people or people with disabilities.",
+      "Energy": "Power, heat, fuels, energy production and supply, electricity networks and energy use across systems.",
+      "Transport": "Passenger and freight mobility, vehicles, public transit and the climate or disaster resilience of transport networks.",
+      "Industry and mining": "Manufacturing, industrial processes, extractive activities and their emissions, resource use and resilience.",
+      "Health": "Physical and mental health, disease and heat exposure, health services, and the resilience of health facilities and systems.",
+      "Disaster management": "All-hazards risk governance, warnings, preparedness, response and recovery. A flood warning system belongs here and can also involve Water if the finding addresses water management.",
+      "Waste": "Waste prevention, collection, treatment, recycling, disposal and emissions from solid waste and related processes.",
+      "Tourism, Culture and heritage": "Tourism, cultural practices and heritage sites, including their exposure, adaptation and recovery.",
+      "Water": "Water availability, supply and sanitation, water quality, and management of rivers, aquifers and water infrastructure. Flood preparedness, emergency warnings and response also fall under Disaster management when the finding addresses them.",
+      "Agriculture": "Crops, livestock, farming systems, food production and agricultural livelihoods or resilience.",
+      "Buildings, Urbanization, and Infrastructure": "Buildings, settlements, spatial planning, public space and infrastructure. An urban forest belt can carry this label alongside the ecosystems domain when the finding supports both.",
+      "Biodiversity, Land Use, Forestry, and Ecosystems": "Species, forests, soils, land use, ecosystem services, conservation and ecological restoration.",
+      "Other - specify": "Substantive climate or disaster risk information on a subject outside the listed domains. Name the specific subject."
+    },
+    "types": {
+      "Target": "A measurable goal or specified outcome the document sets out to achieve. A target can depend on conditions such as finance or technical support.",
+      "Policy intent": "A stated objective, recommendation, undertaking, proposed measure or planned policy action.",
+      "Concern": "A risk, vulnerability, impact, stated need or priority problem, such as growing exposure to floods.",
+      "Barrier": "A concrete gap or constraint that limits a response, such as missing finance, staff or monitoring data.",
+      "Context": "A relevant fact, condition, past event, baseline or existing capacity that helps explain the policy.",
+      "Projection": "An expected or modelled future outcome. For example, a scenario can estimate coming water demand. A Target is an outcome the policy aims to achieve.",
+      "Reported implementation": "Action underway, an output delivered or a result the source reports. The label reflects the source's account.",
+      "Other": "Substantive information within scope that fits none of the other claim types."
+    }
+  }
+}

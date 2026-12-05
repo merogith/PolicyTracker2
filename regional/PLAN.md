@@ -1,0 +1,37 @@
+# Regional Policy Tracker release plan
+
+The first question the reader should answer is “What does this country’s policy say, and where does it say it?” A claim opens its evidence in the original language and links to the physical PDF page. Country coverage, document coverage and numbers of findings have different meanings. Avoid turning any of these counts into a national performance score.
+
+## Sources and scope
+
+The November handoff identifies the three-country dashboard and the expert taxonomy workbook. The earlier design audit found that parallel domain extraction double-counted Kazakhstan’s planned city forest belts. A quote starting on a continuation page also lost the action it described. These two examples shape the extractor, deduplication rules and verification cases. The public taxonomy guide illustrates the distinctions with original documents. [Worked taxonomy examples](https://merogith.github.io/Climate-policy-taxonomy/climate-policy-taxonomy.html)
+
+The regional register uses the 18 entries in the project inventory. It includes a national, voluntary submission for Kosovo, joint EU submissions relevant to Cyprus, and sectoral adaptation plans for Uzbekistan. Geographic relevance does not transfer a joint target to one country. Each PDF edition keeps its own ID, physical page count, publisher URL and SHA-256 fingerprint. A new edition receives a new identity. [Project inventory](https://github.com/merogith/PolicyTracker) · [Kosovo’s voluntary NDC](https://ammk-rks.net/assets/cms/uploads/files/DECISION%20GRK%20NO.%2020_253%20The%20Nationally%20Determined%20Contribution%20%28NDC%29%20of%20Kosovo.pdf)
+
+## Build sequence and acceptance
+
+| Step | Implementation | Acceptance |
+| --- | --- | --- |
+| 1. Register the editions | Match original bytes to the inventory. Account for physical pages and inspect thin text layers. | Every listed edition resolves to the intended country or joint scope. An upstream replacement file fails the fingerprint check. |
+| 2. Establish the initial public register | Read each short edition or select text windows distributed through a long edition. Extract a small set of important findings per edition, preserving qualifiers. Run a second model pass against the citation and its context. | Each published statement has a supporting original-language quote on its cited page. Failed location or semantic checks exclude a proposal. Readers can distinguish selected findings from exhaustive extraction. |
+| 3. Automate document intake | Accept PDF drops and a keyboard-operated file chooser. Identify registered copies, read physical pages, recover difficult pages where possible, extract in batches, translate excerpts, reconcile duplicates, and save source-linked results. | A document can be processed from upload to result with one submission. A failed operation reports the reason, retains the original, and can be retried. |
+| 4. Simplify the reader | Start at the region, enter a country in one click or search evidence directly. Use one view for source, translation and citation, with persistent filter URLs and working browser Back. Preserve established links to the earlier dashboard. | All 18 country routes work. Domain and type filters combine, empty results explain how to recover, and finding links reopen the correct record. Keyboard and mobile flows reach the evidence. |
+| 5. Release and verify | Publish only the public catalog and reader assets to Pages. Keep model credentials, uploaded originals, local jobs, and unaccepted outputs in the local workspace. | Read the production URL back and compare the public catalog digest with the verified release. Open an original page from a live finding. |
+
+## Taxonomy and evidence decisions
+
+One primary information type answers what a statement asserts. Multiple domains describe its subject. Delivery stage is optional and requires supporting language. Named actors, dates, units, baselines, geographic scope, conditions and uncertainty stay attached to the assertion they qualify. Distinct outcomes and actions can share an excerpt. Equivalent assertions can carry multiple labels and multiple source occurrences.
+
+Keep the English translation alongside the original. A translated phrase cannot establish an original quotation. Use an edition fingerprint, physical page number, contiguous quotation and location within that page to recover the evidence. Human inspection remains important for schedules, footnotes, complicated tables, reported results and changes across editions. [W3C Web Annotation selectors](https://www.w3.org/TR/annotation-model/#selectors)
+
+Use a native file input with drag and drop as a convenience, and expose errors next to the upload. A published reader can be used without installing software. Documents added on a user’s computer are processed in the local workspace. [GOV.UK file upload guidance](https://design-system.service.gov.uk/components/file-upload/)
+
+## Verified regional edition
+
+The December 5, 2026 edition contains 321 selected findings from 43 PDFs in all 18 countries. The source files contain 2,778 physical pages. The extraction pass proposed 342 findings. Nine failed the original-quotation check and twelve failed the independent model review. The register includes 46 English translations alongside original-language evidence.
+
+The highlights pass reads complete extracted text for editions within a 70,000-character budget. For longer editions it chooses contiguous windows distributed through the PDF. The separate local extraction mode assigns every supplied source segment a disposition and can recover scanned text with OCR. During release verification, all 43 publisher links opened a PDF in a browser and all 18 country routes opened in the reader.
+
+## Next editorial cycle
+
+Track new NDC and NAP editions against the registry, review source replacements explicitly, and publish versioned updates. Before using claims in a comparative study, define the country and document scope, the time window, and a bilingual human-reviewed sample stratified by language and information type. Assess recall with a page-by-page reference sample and evaluate false merges separately from missing merges. The release checks verify reproducibility and grounding. A region-wide measurement of semantic accuracy or recall requires that external reference set.

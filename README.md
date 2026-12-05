@@ -1,5 +1,47 @@
 # Policy Tracker
 
+The [regional reader](https://merogith.github.io/PolicyTracker2/) covers all 18 countries in the Europe and Central Asia project inventory. Choose a country or search the evidence register by domain and information type. Each finding opens its original-language quotation and physical PDF page. The source register includes national plans, sectoral adaptation plans, two joint EU submissions relevant to Cyprus and Kosovo’s voluntary NDC.
+
+The public edition contains selected findings from each of 43 documents. GPT-6.2 Sol with extra-high reasoning proposes findings and independently reviews them against quotations and surrounding text. The release builder rechecks each accepted quotation against the fingerprinted PDF. Finding counts describe this selection. The local extractor supports a fuller page-by-page run.
+
+[Release plan and design decisions](regional/PLAN.md) · [Regional source registry](regional/sources.json) · [Taxonomy](regional/reader-taxonomy.json) · [Extraction rules](regional/regional-method.mjs) · [Edition selection prompt](regional/edition-highlights.md)
+
+## Local document intake
+
+Download and extract the [source ZIP from the main branch](https://github.com/merogith/PolicyTracker2/archive/refs/heads/main.zip). On Windows, double-click **Open regional workspace.cmd**. The launcher opens the local intake page and uses a project-local Python environment when dependencies are needed. It requires Python 3.10+, Node 20+ and a signed-in Codex CLI or a configured OpenAI API key. Model runs use the selected account. Browsing the public reader requires no account.
+
+From the project directory on macOS, Linux or Windows, use a Python environment with the PDF dependency and a recent Node on PATH.
+
+```sh
+python -m pip install -r regional/requirements-intake.txt
+python -m regional.intake --open
+```
+
+Drop PDFs or choose files at [the local intake workspace](http://127.0.0.1:8765/). Registered originals are recognized by fingerprint. Select a country for new editions. The workspace keeps the source PDF, page text, job status and downloadable evidence report. Inspect both language versions and follow the page links. Retry failed jobs from the workspace. The default local storage directory is `output/regional-intake/`.
+
+The provider defaults to Codex when an API key is absent. Set `REGIONAL_AI_PROVIDER=codex` to select the signed-in CLI explicitly, or configure `REGIONAL_AI_PROVIDER=openai` and `OPENAI_API_KEY` for direct API usage. Both default to `gpt-6.2-sol` and `xhigh`. Keep credentials on the processing machine.
+
+### Rebuild the public evidence edition
+
+The following commands run from the project root. Provide one or more PDF directories using repeated `--pdf` arguments, or pass `--download` to fetch missing originals from the listed publishers. A changed file or an HTML response fails the fingerprint check. A publisher that requires a browser can be opened manually and the saved original supplied to `--pdf`.
+
+```sh
+python -m regional.prepare --pdf path/to/policy-pdfs --out tmp/region/inputs
+python -m regional.highlights --inputs tmp/region/inputs --out tmp/region/proposed
+python -m regional.review_highlights --inputs tmp/region/inputs --proposals tmp/region/proposed --out tmp/region/reviewed
+python -m regional.catalog --inputs tmp/region/inputs --reports tmp/region/reviewed --updated YYYY-MM-DD
+```
+
+The two middle commands make live model calls. The other steps run locally. Reuse the same checkpoint directories to resume a batch. For a registered original, a completed intake report can replace that edition’s highlights in a release candidate after its evidence is checked against the PDF.
+
+```sh
+python -m regional.publish_report --pdf original.pdf --report report.json --out tmp/revised-catalog.json
+```
+
+The release candidate preserves other editions. To stage the chosen `regional/site/catalog.json` and reader assets over the existing Pages tree, run `python -m regional.stage_pages path/to/gh-pages-worktree`, inspect the diff and publish that worktree to `gh-pages`. The legacy three-country dashboard and its saved citations remain available through [the snapshot](https://merogith.github.io/PolicyTracker2/snapshot.html).
+
+## Earlier dashboard and worker
+
 A dashboard for national climate and disaster-risk policy documents. Create a country, upload its PDFs, and every document is asked one question per domain of the taxonomy (16 domains, 64 topics, seeded from `fresh-start/config/taxonomy.json`). Each answer lists findings with their response stage, the figures they state and quotes with page numbers, checked automatically against the page text. Each domain also gets a combined summary across the country's documents, and each country gets an overview of charts.
 
 Every finding is tagged with topic IDs; domains come from the topics' placements. The Domains & topics tab of a country shows findings by domain and topic, merging matching statements and figures that cite the same quote. Different statements sharing a quotation remain separate. A topic can sit in two domains, so domain counts overlap and are never added up.
