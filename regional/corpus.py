@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import unicodedata
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from regional.catalog import HERE, anchor_claims, compact, read, write
@@ -96,6 +97,26 @@ def numbers(text):
     return [s.replace(",", ".") for s in re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)*", text)]
 
 
+@lru_cache(maxsize=128)
+def layout_number_runs(layout):
+    joined = {}
+    for line in layout.splitlines():
+        parts = re.split(r"\s{2,}", line.strip())
+        cells = [numbers(cell)[0] if re.fullmatch(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+", cell) else "" for cell in parts]
+        for start, first in enumerate(cells):
+            if not first:
+                continue
+            run = [first]
+            for value in cells[start + 1:]:
+                if not value:
+                    break
+                run.append(value)
+                key = "".join(run)
+                current = set(run)
+                joined[key] = current if key not in joined else joined[key] & current
+    return joined
+
+
 def verified_claim(document, owned, taxonomy, item):
     page = item["page"]
     if type(page) is not int or page not in owned or not item["citations"]:
@@ -122,7 +143,13 @@ def verified_claim(document, owned, taxonomy, item):
             span["textOrigin"] = source_page["textOrigin"]
         evidence[(span["page"], span["start"], span["end"])] = span
     evidence = list(evidence.values())
-    original_numbers = {n for span in evidence for n in numbers(span["originalExcerpt"])}
+    original_numbers = set()
+    layout = document.get("pdfLayout", {})
+    for span in evidence:
+        found = numbers(span["originalExcerpt"])
+        runs = layout_number_runs(layout[span["page"]]) if span["page"] in layout else {}
+        for number in found:
+            original_numbers.update(runs.get(number) or (number,))
     if not set(numbers(item["statement"])) <= original_numbers:
         raise ValueError("A finding contains a number absent from its original evidence")
     first = evidence[0]

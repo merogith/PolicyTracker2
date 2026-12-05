@@ -42,6 +42,8 @@ A local drag-and-drop test used the eight-page English edition of Belarus’s up
 
 The page-by-page edition of Belarus’s updated first NDC resolves the questions on pages 5–8. The 2018 gas-share finding cites the denominator on page 4 and the percentage on page 5. The assessment finding preserves the December 31, 2024 deadline and the linked submission of the progress report across pages 7 and 8. The future carbon-intensity and reporting-cycle aims retain their stated policy-intent label. [Original Belarus submission](https://unfccc.int/sites/default/files/NDC/2022-06/Belarus_NDC_English.pdf)
 
+Where a PDF's text layer joins adjacent monetary amounts, the verifier can check the original table layout for distinct cells. A separate review confirms that the verified amount belongs to the right action, year and funding column. This recovered additional funding figures from Moldova’s adaptation action plan. [Moldova adaptation action plan](https://unfccc.int/sites/default/files/resource/Action_Plan_Moldova_2024.pdf)
+
 ## Next editorial cycle
 
 Track new NDC and NAP editions against the registry, review source replacements explicitly, and publish versioned updates. Before using claims in a comparative study, define the country and document scope, the time window, and a bilingual human-reviewed sample stratified by language and information type. Assess recall with a page-by-page reference sample and evaluate false merges separately from missing merges. The release checks verify reproducibility and grounding. A region-wide measurement of semantic accuracy or recall requires that external reference set.

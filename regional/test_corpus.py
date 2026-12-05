@@ -19,6 +19,21 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numbers("Average gains were 0.5 per cent in 1995 -2018."), ["0.5", "1995", "2018"])
         self.assertEqual(numbers("Baseline 2021 -1480 kg; change −0.008."), ["2021", "-1480", "-0.008"])
 
+    def test_layout_disambiguates_collapsed_finance_columns(self):
+        text = "Annual funding in lei\n160 000 320 000"
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Climate"], "types": ["Context"], "stages": []}
+        claim = {"type": "Context", "domains": ["Climate"], "stage": "", "page": 1,
+                 "statement": "Funding cells show 160 000 and 320 000 lei.",
+                 "citations": [{"page": 1, "quote": text, "english": ""}]}
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+        doc["pdfLayout"] = {1: "Annual funding in lei\n160 000               320 000"}
+        self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
+        claim["statement"] = "Funding is 160 lei."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
     def test_source_can_span_pages_and_detects_changed_numbers(self):
         doc = {"id": "edition", "language": "English", "pages": [
             {"page": 1, "text": "Reduce emissions by 35 per cent."},
