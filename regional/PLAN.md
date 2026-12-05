@@ -26,6 +26,8 @@ Keep the English translation alongside the original. A translated phrase cannot 
 
 Use a native file input with drag and drop as a convenience, and expose errors next to the upload. A published reader can be used without installing software. Completed uploads appear automatically in the local country and evidence views. Each citation opens the original PDF on that computer. The public reader uses its own versioned catalog. [GOV.UK file upload guidance](https://design-system.service.gov.uk/components/file-upload/)
 
+When a source segment still fails evidence review after repair, record its physical page, text offsets and reason. Finish processing the other pages. The upload workspace lets the analyst read the verified findings and retry unresolved segments from the same PDF. Only a complete report can replace an edition in the country reader or enter the public release workflow.
+
 ## Verified regional edition
 
 The December 5, 2026 edition contains 321 selected findings from 43 PDFs in all 18 countries. The source files contain 2,778 physical pages. The extraction pass proposed 342 findings. Nine failed the original-quotation check and twelve failed the independent model review. The register includes 46 English translations alongside original-language evidence.

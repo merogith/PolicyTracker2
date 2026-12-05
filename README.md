@@ -21,6 +21,10 @@ Drop PDFs or choose files at [the local intake workspace](http://127.0.0.1:8765/
 
 Completed uploads appear automatically in the [local country and evidence reader](http://127.0.0.1:8765/reader/). Select **Open in tracker** to see a new edition, its original-language evidence, any English translation and the local PDF page. The local reader includes the public collection and private additions from this workspace. The default storage directory is `output/regional-intake/`. For scanned PDFs install Poppler and Tesseract with the source language’s data, or set `REGIONAL_PDF_RENDERER`, `REGIONAL_TESSERACT_PATH` and `REGIONAL_OCR_LANGUAGES` to an existing installation.
 
+A run marked **Needs review** lists the physical pages with unresolved evidence. Open or download the findings that passed review from the upload workspace. **Retry** reuses verified batches and revisits the unresolved evidence. The country reader continues to show its last complete edition until the new run passes.
+
+For scans, intake uses the registered edition’s language when known. For new editions it selects installed Tesseract models for the country, including additional scripts used in Serbia and Uzbekistan, with English available for English or bilingual pages. Turkmen uses Tesseract’s general Latin-script model. `REGIONAL_OCR_LANGUAGES` can select an explicit language or combination for a run. [Official Tesseract language models](https://github.com/tesseract-ocr/tessdata_fast)
+
 The provider defaults to Codex when an API key is absent. Set `REGIONAL_AI_PROVIDER=codex` to select the signed-in CLI explicitly, or configure `REGIONAL_AI_PROVIDER=openai` and `OPENAI_API_KEY` for direct API usage. Both default to `gpt-6.2-sol` and `xhigh`. Keep credentials on the processing machine.
 
 ### Rebuild the public evidence edition

@@ -130,6 +130,27 @@ test("retries when the source review finds a missing condition and rejects a rep
   }), { code: "COVERAGE_FAILED", message: /physical page 15.*conditions/ });
 });
 
+test("keeps source review feedback after a revised draft fails deterministic verification", async () => {
+  const issue = { segmentId: s15, message: "Restore the stated grant condition." };
+  let attempt = 0;
+  const result = await extractRegionalEvidence({
+    documents: [{ ...doc, pages: [doc.pages[0]] }],
+    provider: provider((payload) => {
+      attempt += 1;
+      const { items, coverage } = extraction();
+      const candidate = { items: items.slice(0, 2), coverage: coverage.slice(0, 1) };
+      if (attempt === 2) candidate.items[0].evidence[0].original = "An invented source quote.";
+      if (attempt === 3) {
+        assert.ok(payload.repair.issues.some((record) => record.message === issue.message));
+        assert.ok(payload.repair.issues.some((record) => record.message.includes("does not match")));
+        assert.equal(payload.repair.previous.items[0].evidence[0].original, "An invented source quote.");
+      }
+      return candidate;
+    }, () => attempt === 1 ? { verdict: "repair", issues: [issue] } : { verdict: "pass", issues: [] }),
+  });
+  assert.equal(result.status, "complete");
+});
+
 test("rejects a fabricated quote, missing page disposition, or unsupported translated number", async () => {
   const modifications = [
     (result) => { result.items[0].evidence[0].original = "This was invented."; },
@@ -236,13 +257,71 @@ test("recovers a rejected batch through narrower reviewed scopes and resumes app
   }
 });
 
+test("keeps a reviewed sibling and retries the unresolved leaf using its last draft", async () => {
+  const checkpointDir = mkdtempSync(join(tmpdir(), "policytracker-retained-"));
+  const calls = [];
+  let recover = false;
+  const retainedProvider = provider((payload) => {
+    const ids = payload.segments.map((segment) => segment.id);
+    calls.push(ids);
+    const result = extraction();
+    if (ids.length > 1) {
+      result.coverage.pop();
+      return result;
+    }
+    if (recover) {
+      assert.deepEqual(ids, [s15]);
+      assert.equal(payload.repair.previous.items[1].statement, maintenance);
+      assert.deepEqual(payload.repair.issues, [{ segmentId: s15, message: "Restore the stated grant condition." }]);
+    }
+    return {
+      items: result.items.filter(({ ownerSegmentId }) => ids.includes(ownerSegmentId)),
+      coverage: result.coverage.filter(({ segmentId }) => ids.includes(segmentId)),
+    };
+  }, (payload) => !recover && payload.segments[0].id === s15
+    ? { verdict: "repair", issues: [{ segmentId: s15, message: "Restore the stated grant condition." }] }
+    : { verdict: "pass", issues: [] });
+  const args = { documents: [doc], provider: retainedProvider, checkpointDir };
+  try {
+    const progress = [];
+    const retained = await extractRegionalEvidence({
+      ...args, retainReviewed: true, onProgress: (event) => progress.push(event),
+    });
+    assert.equal(retained.status, "needs_review");
+    assert.equal(retained.claims.length, 1);
+    assert.equal(retained.claims[0].sourcePage, 16);
+    assert.deepEqual(retained.sourceItems.map((item) => item.evidence[0].page), [16]);
+    assert.deepEqual(retained.coverageSummary, {
+      totalSegments: 2, reviewedSegments: 1, needsReviewSegments: 1, needsReviewPages: 1,
+    });
+    const unresolved = retained.coverage[0];
+    assert.deepEqual(unresolved, {
+      documentId: "sample", page: 15, segmentId: s15, start: 0, end: p15.length,
+      disposition: "needs_review", reason: "Source review requested 1 correction involving conditions and scenarios.",
+      claimIds: [],
+    });
+    assert.ok(progress.some(({ phase, page }) => phase === "needs_review" && page === 15));
+    assert.deepEqual(calls, [[s15, s16], [s15], [s15], [s15], [s16]]);
+
+    calls.length = 0;
+    recover = true;
+    const resumed = await extractRegionalEvidence(args);
+    assert.deepEqual(calls, [[s15]]);
+    assert.equal(resumed.status, "complete");
+    assert.equal(resumed.claims.length, 2);
+    assert.equal(resumed.coverageSummary.needsReviewSegments, 0);
+  } finally {
+    rmSync(checkpointDir, { recursive: true, force: true });
+  }
+});
+
 test("CLI cleanly reports an unavailable provider without creating an output report", () => {
   const directory = mkdtempSync(join(tmpdir(), "policytracker-test-"));
   try {
     const input = join(directory, "input.json");
     const output = join(directory, "report.json");
     writeFileSync(input, JSON.stringify({ documents: [doc] }));
-    const result = spawnSync(process.execPath, ["regional/extractor.mjs", "--input", input, "--output", output], {
+    const result = spawnSync(process.execPath, ["regional/extractor.mjs", "--input", input, "--output", output, "--retain-reviewed"], {
       env: { ...process.env, REGIONAL_AI_PROVIDER: "openai", OPENAI_API_KEY: "" },
       encoding: "utf8",
     });

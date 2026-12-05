@@ -20,7 +20,8 @@ from urllib.request import urlopen
 
 from pypdf import PdfReader
 
-from regional.publish_report import import_report
+from regional.ocr_languages import installed_models, select_models
+from regional.publish_report import import_report, verify_retained_review
 
 
 REGIONAL = Path(__file__).resolve().parent
@@ -231,8 +232,10 @@ class IntakeServer(ThreadingHTTPServer):
                     "code": "INTERRUPTED",
                     "message": "Intake stopped before this run finished. Retry will use the saved PDF.",
                 })
-            elif job["status"] == "complete":
+            if job["status"] == "complete":
                 self.restore_reader_document(job)
+            elif job.get("reviewAttempt"):
+                self.restore_review_report(job)
 
     def server_close(self):
         if hasattr(self, "queue"):
@@ -353,8 +356,8 @@ class IntakeServer(ThreadingHTTPServer):
     def retry(self, job_id):
         with self.lock:
             job = self.job(job_id)
-            if job["status"] != "failed":
-                raise IntakeError("RETRY_UNAVAILABLE", "Only failed runs can be retried.", 409)
+            if job["status"] not in {"failed", "needs_review"}:
+                raise IntakeError("RETRY_UNAVAILABLE", "Only failed runs and runs that need review can be retried.", 409)
             self.enqueue(job)
             return job
 
@@ -416,6 +419,58 @@ class IntakeServer(ThreadingHTTPServer):
                 self.reader_payload = json_bytes(self.reader_catalog)
             return self.reader_payload
 
+    def review_artifacts(self, job):
+        run = job.get("reviewAttempt")
+        if type(run) is int and run > 0:
+            folder = self.workspace / job["id"]
+            return folder / f"report-review-{run}.json", folder / f"source-pages-review-{run}.json"
+        return None, None
+
+    def verify_review(self, job, report, source):
+        if (source.get("sha256"), source.get("id")) != (job["id"], job["documentId"]):
+            raise IntakeError("REPORT_INVALID", "The page receipt differs from this PDF edition.")
+        if [document.get("id") for document in report.get("documents", [])] != [job["documentId"]]:
+            raise IntakeError("REPORT_INVALID", "The report refers to a different edition.")
+        pages = source["pages"]
+        target = {
+            "id": job["documentId"],
+            "sha256": job["id"],
+            "pages": self.documents.get(job["id"], {}).get("pages", len(pages)),
+        }
+        try:
+            return verify_retained_review(self.reader_catalog, report, pages, target)
+        except (KeyError, TypeError, ValueError, IndexError) as error:
+            raise IntakeError("REPORT_INVALID", f"Could not verify the retained source evidence. {error}") from error
+
+    def restore_review_report(self, job):
+        try:
+            pdf = self.workspace / job["id"] / "original.pdf"
+            if not pdf.is_file() or sha256_file(pdf) != job["id"]:
+                raise IntakeError("PDF_CHANGED", "The saved PDF differs from the original upload. Add the correct edition again.")
+            report, source = self.review_artifacts(job)
+            if not source or sha256_file(source) != job.get("reviewSourceSha256"):
+                raise IntakeError("REPORT_INVALID", "Saved review page text has changed. Retry to re-extract from the original PDF.")
+            page_receipt, = read_json(source)["documents"]
+            count, pages = self.verify_review(job, read_json(report), page_receipt)
+            self.update(job, reviewClaimCount=count, reviewPages=pages)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            message = {"code": getattr(error, "code", "REPORT_INVALID"), "message": clean_error(str(error))}
+            retained = {"reviewAttempt": None, "reviewPages": [], "reviewClaimCount": None, "reviewSourceSha256": None}
+            if job["status"] == "needs_review" or message["code"] == "PDF_CHANGED":
+                retained.update(status="failed", phase="failed", error=message)
+            self.update(job, **retained)
+
+    def result_artifacts(self, job):
+        folder = self.workspace / job["id"]
+        source = folder / "source-pages.json"
+        if job["status"] == "complete":
+            return folder / "report.json", source
+        if (job.get("error") or {}).get("code") != "PDF_CHANGED":
+            report, reviewed_source = self.review_artifacts(job)
+            if report and report.is_file() and reviewed_source.is_file():
+                return report, reviewed_source
+        return None, source
+
     def process(self, job_id):
         job = self.job(job_id)
         folder = self.workspace / job_id
@@ -427,10 +482,9 @@ class IntakeServer(ThreadingHTTPServer):
             pdf = folder / "original.pdf"
             if not pdf.is_file() or sha256_file(pdf) != job_id:
                 raise IntakeError("PDF_CHANGED", "The saved PDF differs from the original upload. Add the correct edition again.")
-            languages = self.ocr_languages or ("rus" if job["language"] in {"Russian", "ru", "rus"} else "eng")
-
             def recover(number):
                 self.update(job, phase="ocr", progress={"page": number})
+                languages = self.ocr_languages or select_models(job["country"], job["language"], installed_models(self.tesseract))
                 return ocr_page(pdf, number, self.renderer, self.tesseract, languages)
 
             pages = read_pdf(pdf, self.page_review.get(job_id, {}), recover)
@@ -457,19 +511,30 @@ class IntakeServer(ThreadingHTTPServer):
                         ocrPages=sum(page["textOrigin"] == "Tesseract OCR" for page in pages))
             self.run_extractor(job, source, candidate)
             report = read_json(candidate)
-            if (report.get("status") != "complete"
+            outcome = report.get("status")
+            if (outcome not in {"complete", "needs_review"}
                     or not isinstance(report.get("claims"), list)
                     or not isinstance(report.get("coverage"), list)
                     or not isinstance(report.get("method"), dict)
                     or [(item.get("id"), item.get("sha256")) for item in report.get("documents", [])]
                     != [(job["documentId"], job_id)]):
-                raise IntakeError("REPORT_INVALID", "The extractor did not return a complete report for this PDF.")
-            reader_document = self.reader_document(job, report, document)
+                raise IntakeError("REPORT_INVALID", "The extractor did not return a reviewable report for this PDF.")
             receipt_sha = sha256_file(source)
+            if outcome == "needs_review":
+                count, review_pages = self.verify_review(job, report, document)
+                review_attempt = job["attempt"]
+                saved_report, saved_source = self.review_artifacts({**job, "reviewAttempt": review_attempt})
+                shutil.copyfile(source, saved_source)
+                candidate.replace(saved_report)
+                self.update(job, status="needs_review", phase="needs_review", reviewAttempt=review_attempt,
+                            reviewPages=review_pages, reviewClaimCount=count, reviewSourceSha256=receipt_sha)
+                return
+            reader_document = self.reader_document(job, report, document)
             with self.lock:
                 candidate.replace(folder / "report.json")
                 self.update(job, status="complete", phase="complete", claimCount=len(report["claims"]),
-                            sourcePagesSha256=receipt_sha)
+                            sourcePagesSha256=receipt_sha, reviewAttempt=None, reviewPages=[],
+                            reviewClaimCount=None, reviewSourceSha256=None)
                 self.set_reader_document(reader_document)
         except IntakeError as error:
             self.update(job, status="failed", phase="failed", error={"code": error.code, "message": clean_error(str(error))})
@@ -481,7 +546,7 @@ class IntakeServer(ThreadingHTTPServer):
     def run_extractor(self, job, source, candidate):
         command = [
             *self.extractor_command, "--input", str(source), "--output", str(candidate),
-            "--checkpoint-dir", str(source.parent / "checkpoints"),
+            "--checkpoint-dir", str(source.parent / "checkpoints"), "--retain-reviewed",
         ]
         failure = None
         with (source.parent / "extractor.log").open("w", encoding="utf-8") as log:
@@ -509,12 +574,13 @@ class IntakeServer(ThreadingHTTPServer):
 
     def public_job(self, job):
         prefix = f"/api/jobs/{job['id']}"
-        folder = self.workspace / job["id"]
+        report, pages = self.result_artifacts(job)
         return {
             **job,
             "originalUrl": f"{prefix}/original.pdf",
-            "pagesUrl": f"{prefix}/source-pages.json" if (folder / "source-pages.json").is_file() else None,
-            "reportUrl": f"{prefix}/report.json" if job["status"] == "complete" else None,
+            "pagesUrl": f"{prefix}/source-pages.json" if pages.is_file() else None,
+            "reportUrl": f"{prefix}/report.json" if report else None,
+            "reportStatus": ("complete" if job["status"] == "complete" else "needs_review") if report else None,
             "trackerUrl": f"/reader/#country/{quote(job['country'], safe='')}/{quote(job['documentId'], safe='')}"
             if job["status"] == "complete" and job["id"] in self.reader_jobs else None,
         }
@@ -582,11 +648,13 @@ class IntakeHandler(BaseHTTPRequestHandler):
             if action is None:
                 self.json(200, self.server.public_job(job))
             else:
-                if action == "report.json" and job["status"] != "complete":
-                    raise IntakeError("REPORT_UNAVAILABLE", "A complete report is unavailable for this PDF.", 404)
+                report, pages = self.server.result_artifacts(job)
+                if action == "report.json" and report is None:
+                    raise IntakeError("REPORT_UNAVAILABLE", "No verified report is available for this PDF.", 404)
                 is_pdf = action == "original.pdf"
                 disposition = f"inline; filename*=UTF-8''{quote(job['filename'], safe='')}" if is_pdf else None
-                self.file(self.server.workspace / job_id / action,
+                path = (self.server.workspace / job_id / action) if is_pdf else (report if action == "report.json" else pages)
+                self.file(path,
                           "application/pdf" if is_pdf else "application/json; charset=utf-8", disposition)
         except IntakeError as error:
             self.json(error.status, {"error": {"code": error.code, "message": clean_error(str(error))}})

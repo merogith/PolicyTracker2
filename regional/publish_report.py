@@ -35,19 +35,17 @@ def exact_report_span(item, fallback, page, encoded_pages):
     return span
 
 
-def import_report(catalog, report, pages, digest):
-    if report.get("status") != "complete" or len(report.get("documents",[])) != 1:
-        raise ValueError("A completed single-document run is required")
+def verify_report(catalog, report, pages, target, *, status):
+    if report.get("status") != status or len(report.get("documents",[])) != 1:
+        raise ValueError("Unexpected status for a single-document report")
     metadata=report["documents"][0]
-    if metadata.get("sha256") != digest:
+    if metadata.get("sha256") != target["sha256"]:
         raise ValueError("Run fingerprint differs from the original PDF")
-    matches=[doc for c in catalog["countries"] for doc in c["documents"] if doc["sha256"] == digest]
-    if len(matches) != 1:
-        raise ValueError("The PDF fingerprint must identify exactly one registered edition")
-    target=matches[0]
     raw_id=metadata["id"]
     coverage=report.get("coverage",[])
     allowed={"covered","out_of_scope","non_substantive","nontext"}
+    if status == "needs_review":
+        allowed.add("needs_review")
     if any(row.get("documentId") != raw_id or row.get("disposition") not in allowed for row in coverage):
         raise ValueError("Invalid source page coverage")
     page_set={row["page"] for row in coverage}
@@ -57,6 +55,23 @@ def import_report(catalog, report, pages, digest):
         raise ValueError("Incomplete physical page coverage")
     source={"id":target["id"],"pages":pages}
     encoded_pages = {}
+    unresolved = []
+    for row in coverage:
+        if row["disposition"] != "needs_review":
+            continue
+        number, start, end = row["page"], row.get("start"), row.get("end")
+        encoded = pages[number - 1]["text"].encode("utf-16-le")
+        reason = row.get("reason")
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(encoded) // 2
+                or not isinstance(reason, str) or not reason.strip() or row.get("claimIds")):
+            raise ValueError(f"Invalid unresolved segment on page {number}")
+        try:
+            encoded[start * 2:end * 2].decode("utf-16-le")
+        except UnicodeDecodeError as error:
+            raise ValueError(f"Misaligned unresolved segment on page {number}") from error
+        unresolved.append(number)
+    if status == "needs_review" and not unresolved:
+        raise ValueError("A needs-review report must identify unresolved pages")
     verified=[]
     seen=set()
     for claim in report["claims"]:
@@ -83,6 +98,24 @@ def import_report(catalog, report, pages, digest):
         if "facets" in claim:
             entry["facets"] = claim["facets"]
         verified.append(entry)
+    return verified, sorted(set(unresolved))
+
+
+def verify_retained_review(catalog, report, pages, target):
+    verified, unresolved = verify_report(catalog, report, pages, target, status="needs_review")
+    return len(verified), unresolved
+
+
+def import_report(catalog, report, pages, digest):
+    if report.get("status") != "complete" or len(report.get("documents",[])) != 1:
+        raise ValueError("A completed single-document run is required")
+    if report["documents"][0].get("sha256") != digest:
+        raise ValueError("Run fingerprint differs from the original PDF")
+    matches=[doc for c in catalog["countries"] for doc in c["documents"] if doc["sha256"] == digest]
+    if len(matches) != 1:
+        raise ValueError("The PDF fingerprint must identify exactly one registered edition")
+    target=matches[0]
+    verified, _ = verify_report(catalog, report, pages, target, status="complete")
     method=report.get("method",{})
     target.update(claims=verified,status="Full document extraction",analysis={
         "method":method.get("version"),"model":method.get("model"),"reasoningEffort":method.get("reasoningEffort"),

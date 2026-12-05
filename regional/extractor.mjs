@@ -31,6 +31,14 @@ class ModelValidationError extends RegionalExtractionError {
   }
 }
 
+class UnresolvedCoverageError extends RegionalExtractionError {
+  constructor(documentId, page, reason) {
+    super("COVERAGE_FAILED",
+      `Validation remained unresolved for document ${documentId}, physical page ${page}. ${reason} No complete result was written.`);
+    this.reason = reason;
+  }
+}
+
 function requireValid(condition, message, code = "INVALID_MODEL_OUTPUT") {
   if (condition) return;
   if (code === "INVALID_MODEL_OUTPUT") throw new ModelValidationError(message);
@@ -273,14 +281,25 @@ async function invoke(provider, phase, payload, signal) {
   }
 }
 
+async function readCheckpoint(file, key) {
+  try {
+    const entry = JSON.parse(await readFile(file, "utf8"));
+    if (entry?.key === key && entry.result !== undefined && entry.checksum === digest(entry.result)) return entry.result;
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && error.code !== "ENOENT") throw error;
+  }
+}
+
 async function fromCheckpoint(checkpointDir, key, create, validate) {
   if (!checkpointDir) return validate(await create());
   const file = join(checkpointDir, `${key}.json`);
-  try {
-    const entry = JSON.parse(await readFile(file, "utf8"));
-    if (entry.key === key && entry.checksum === digest(entry.result)) return validate(entry.result);
-  } catch (error) {
-    if (!(error instanceof SyntaxError) && !["ENOENT", "INVALID_MODEL_OUTPUT"].includes(error.code)) throw error;
+  const saved = await readCheckpoint(file, key);
+  if (saved !== undefined) {
+    try {
+      return validate(saved);
+    } catch (error) {
+      if (!(error instanceof ModelValidationError)) throw error;
+    }
   }
   const result = await create();
   const validated = validate(result);
@@ -292,14 +311,17 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
   const identityParts = [modelContract, provider.name, provider.model, provider.reasoningEffort, batch];
   if (inheritedIssues.length) identityParts.push(inheritedIssues);
   const identity = digest(identityParts);
+  const leaf = batch.segments.length === 1;
+  const draftFile = leaf && opts.checkpointDir ? join(opts.checkpointDir, `${identity}.repair.json`) : null;
   const resolution = await fromCheckpoint(opts.checkpointDir, identity, async () => {
-    let repair = inheritedIssues.length ? { issues: inheritedIssues } : undefined;
-    let diagnostic;
-    const attempts = batch.segments.length > 1 ? 1 : 3;
+    const saved = draftFile ? await readCheckpoint(draftFile, identity) : undefined;
+    let repair = saved?.repair ?? (inheritedIssues.length ? { issues: inheritedIssues } : undefined);
+    let diagnostic = saved?.diagnostic;
+    const attempts = leaf ? 3 : 1;
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       let candidate;
       try {
-        opts.progress(attempt === 0 ? "extract" : "repair", batch, diagnostic);
+        opts.progress(diagnostic ? "repair" : "extract", batch, diagnostic);
         candidate = await invoke(provider, "extract", { ...batch, repair }, opts.signal);
         ingest(candidate, batch);
         opts.progress("review", batch);
@@ -318,13 +340,19 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
       } catch (error) {
         if (!(error instanceof ModelValidationError)) throw error;
         diagnostic = { reason: error.message };
-        repair = { issues: [...inheritedIssues, { message: error.message }], previous: candidate };
+        const sourceIssues = (repair?.issues ?? inheritedIssues).filter(({ segmentId }) => segmentId);
+        repair = { issues: [...sourceIssues, { message: error.message }], previous: candidate };
+      }
+      if (draftFile) {
+        const draft = { repair, diagnostic };
+        const encoded = JSON.stringify(draft);
+        if (Buffer.byteLength(encoded) <= 128 * 1024) {
+          await writeAtomic(draftFile, { key: identity, checksum: digest(encoded), result: draft });
+        }
       }
     }
-    if (batch.segments.length > 1) return { split: diagnostic, childIssues: repair.issues.filter(({ segmentId }) => segmentId) };
-    const first = batch.segments[0].page;
-    throw new RegionalExtractionError("COVERAGE_FAILED",
-      `Validation remained unresolved for document ${batch.document.id}, physical page ${first}. ${diagnostic.reason} No complete result was written.`);
+    if (!leaf) return { split: diagnostic, childIssues: repair.issues.filter(({ segmentId }) => segmentId) };
+    throw new UnresolvedCoverageError(batch.document.id, batch.segments[0].page, diagnostic.reason);
   }, ({ result, review, split, childIssues }) => {
     if (split) {
       requireValid(batch.segments.length > 1 && present(split.reason) && Array.isArray(childIssues), "Invalid adaptive batch checkpoint.");
@@ -332,8 +360,21 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
     }
     requireValid(validateReview(review, batch).length === 0, "Checkpoint source review requires a passing verdict.");
     return { ...ingest(result, batch), validatedBatches: 1, batchSplits: 0 };
+  }).catch((error) => {
+    if (!leaf || !opts.retainReviewed || !(error instanceof UnresolvedCoverageError)) throw error;
+    const { id: segmentId, page, start, end } = batch.segments[0];
+    opts.progress("needs_review", batch, { reason: error.reason });
+    return {
+      items: [], validatedBatches: 0, batchSplits: 0,
+      coverage: [{
+        documentId: batch.document.id, page, segmentId, start, end, disposition: "needs_review", reason: error.reason,
+      }],
+    };
   });
-  if (!resolution.split) return resolution;
+  if (!resolution.split) {
+    if (draftFile && resolution.validatedBatches) await rm(draftFile, { force: true });
+    return resolution;
+  }
 
   opts.progress("split", batch, resolution.split);
   const [first, second] = splitBatch(batch);
@@ -481,7 +522,7 @@ async function mergeItems(items, provider, opts) {
 }
 
 export async function extractRegionalEvidence({
-  documents, provider, onProgress = () => {}, signal, checkpointDir,
+  documents, provider, onProgress = () => {}, signal, checkpointDir, retainReviewed = false,
   batchChars = Number(process.env.REGIONAL_BATCH_CHARS || 6_000),
   concurrency = Number(process.env.REGIONAL_BATCH_CONCURRENCY || 1),
 } = {}) {
@@ -503,7 +544,7 @@ export async function extractRegionalEvidence({
       completed, total: batches.length, ...diagnostic,
     });
   };
-  const opts = { checkpointDir, signal: runSignal, progress };
+  const opts = { checkpointDir, signal: runSignal, progress, retainReviewed: retainReviewed === true };
   progress("start");
   const results = new Array(batches.length);
   let next = 0;
@@ -515,7 +556,8 @@ export async function extractRegionalEvidence({
       try {
         results[index] = await processBatch(batches[index], service, opts);
         completed += 1;
-        progress("validated", batches[index]);
+        const hasUnresolved = results[index].coverage.some(({ disposition }) => disposition === "needs_review");
+        progress(hasUnresolved ? "processed" : "validated", batches[index]);
       } catch (failure) {
         error ??= failure;
         abort.abort();
@@ -537,11 +579,21 @@ export async function extractRegionalEvidence({
   const coverage = [
     ...results.flatMap((result) => result.coverage),
     ...plans.flatMap((plan) => plan.nontext),
-  ].map((record) => ({ ...record, claimIds: claimIndex.get(record.segmentId) ?? [] }))
+  ].map((record) => ({
+    ...record, claimIds: record.disposition === "needs_review" ? [] : claimIndex.get(record.segmentId) ?? [],
+  }))
     .sort((a, b) => a.documentId.localeCompare(b.documentId) || a.page - b.page || (a.start ?? 0) - (b.start ?? 0));
-  progress("complete");
+  const unresolved = coverage.filter(({ disposition }) => disposition === "needs_review");
+  const coverageSummary = {
+    totalSegments: coverage.length,
+    reviewedSegments: coverage.length - unresolved.length,
+    needsReviewSegments: unresolved.length,
+    needsReviewPages: unique(unresolved.map(({ documentId, page }) => JSON.stringify([documentId, page]))).length,
+  };
+  const status = unresolved.length ? "needs_review" : "complete";
+  progress("complete", undefined, { status, coverageSummary });
   return {
-    status: "complete", documents: plans.map(({ document }) => document), claims, coverage, sourceItems,
+    status, documents: plans.map(({ document }) => document), claims, coverage, coverageSummary, sourceItems,
     method: {
       version: methodVersion, contract: modelContract, provider: service.name, model: service.model,
       reasoningEffort: service.reasoningEffort, batchChars,
@@ -559,10 +611,11 @@ async function main() {
   try {
     const { values } = parseArgs({ options: {
       input: { type: "string" }, output: { type: "string" }, "checkpoint-dir": { type: "string" },
-      "batch-chars": { type: "string" }, concurrency: { type: "string" }, help: { type: "boolean" },
+      "batch-chars": { type: "string" }, concurrency: { type: "string" },
+      "retain-reviewed": { type: "boolean" }, help: { type: "boolean" },
     } });
     if (values.help) {
-      process.stdout.write("node regional/extractor.mjs --input source-pages.json --output report.json [--checkpoint-dir DIRECTORY] [--batch-chars N] [--concurrency N]\n");
+      process.stdout.write("node regional/extractor.mjs --input source-pages.json --output report.json [--checkpoint-dir DIRECTORY] [--batch-chars N] [--concurrency N] [--retain-reviewed]\n");
       return;
     }
     requireValid(values.input && values.output, "Supply --input and --output files.", "INVALID_INPUT");
@@ -574,13 +627,16 @@ async function main() {
       throw new RegionalExtractionError("INVALID_INPUT", "The input file must contain valid source-page JSON.");
     }
     const report = await extractRegionalEvidence({
-      documents: input?.documents, checkpointDir: values["checkpoint-dir"],
+      documents: input?.documents, checkpointDir: values["checkpoint-dir"], retainReviewed: values["retain-reviewed"],
       batchChars: values["batch-chars"] === undefined ? undefined : Number(values["batch-chars"]),
       concurrency: values.concurrency === undefined ? undefined : Number(values.concurrency),
       onProgress: (event) => { if (event.phase !== "complete") emit(event); },
     });
     await writeAtomic(values.output, report);
-    emit({ phase: "complete", status: report.status, claims: report.claims.length, documents: report.documents.length });
+    emit({
+      phase: "complete", status: report.status, claims: report.claims.length, documents: report.documents.length,
+      coverageSummary: report.coverageSummary,
+    });
   } catch (error) {
     emit({
       phase: "error", code: error instanceof RegionalExtractionError ? error.code : "EXTRACTION_FAILED",

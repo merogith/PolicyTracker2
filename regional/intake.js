@@ -12,10 +12,16 @@ const jobsList = document.querySelector("#jobs");
 const evidence = document.querySelector("#evidence");
 const evidenceTitle = document.querySelector("#evidence-title");
 const evidenceCoverage = document.querySelector("#evidence-coverage");
+const evidenceReview = document.createElement("details");
+evidenceReview.className = "evidence-review";
+evidenceReview.hidden = true;
+evidenceCoverage.after(evidenceReview);
 const claimsList = document.querySelector("#claims");
 const more = document.querySelector("#more");
 
-const statusNames = { queued: "Queued", processing: "Processing", complete: "Ready", failed: "Failed" };
+const statusNames = {
+  queued: "Queued", processing: "Processing", complete: "Ready", needs_review: "Needs review", failed: "Failed",
+};
 const kindNames = { NDC: "Nationally determined contribution", NAP: "National adaptation plan", Other: "Other policy document" };
 const phaseNames = {
   reading: "Reading PDF pages",
@@ -25,6 +31,8 @@ const phaseNames = {
   review: "Reviewing source support and translation",
   repair: "Rechecking source evidence",
   validated: "Checked source evidence",
+  processed: "Processed evidence batches",
+  needs_review: "Recording evidence that needs review",
   reconcile: "Reconciling matching statements",
   extracting: "Extracting and classifying statements",
   classify: "Classifying statements",
@@ -89,6 +97,10 @@ function resultText(job) {
     const ocr = job.ocrPages ? ` · OCR on ${job.ocrPages} ${job.ocrPages === 1 ? "page" : "pages"}` : "";
     return `${job.claimCount} ${findings} · ${job.pageCount} PDF ${pages}${ocr}`;
   }
+  if (job.status === "needs_review") {
+    const findings = job.reviewClaimCount === 1 ? "finding" : "findings";
+    return `${job.reviewClaimCount} verified ${findings} available`;
+  }
   if (job.status !== "processing") return "";
   const label = phaseNames[job.phase] || "Analyzing and checking evidence";
   const progress = job.progress;
@@ -96,6 +108,21 @@ function resultText(job) {
     return `${label} (${progress.completed} of ${progress.total})`;
   }
   return progress?.page > 0 ? `${label} (PDF page ${progress.page})` : label;
+}
+
+function reviewNotice(job) {
+  const pages = job.reviewPages ?? [];
+  const notice = node("p", null, "job-review");
+  if (job.status !== "needs_review") notice.append("Earlier verified findings are still available. ");
+  notice.append(pages.length === 1 ? "Review required on PDF page " : "Review required on PDF pages ");
+  pages.forEach((page, index) => {
+    if (index) notice.append(", ");
+    const anchor = link(String(page), `${job.originalUrl}#page=${page}`);
+    anchor.setAttribute("aria-label", `Review PDF page ${page}`);
+    notice.append(anchor);
+  });
+  notice.append(".");
+  return notice;
 }
 
 function jobRow(job) {
@@ -108,13 +135,17 @@ function jobRow(job) {
   const detail = resultText(job);
   if (detail) row.append(node("p", detail, "job-detail"));
   if (job.error) row.append(node("p", job.error.message, "job-error"));
+  if (job.reportStatus === "needs_review" && job.reviewPages?.length) row.append(reviewNotice(job));
   const actions = node("div", null, "actions");
   actions.append(link("Original PDF", job.originalUrl));
   if (job.pagesUrl) actions.append(link("Download page text", job.pagesUrl, `${job.documentId}-pages.json`));
   if (job.reportUrl) {
     actions.append(
       action("Read evidence", (button) => openEvidence(job, button), `evidence-${job.id}`),
-      link("Download report", job.reportUrl, `${job.documentId}-report.json`),
+      link(
+        job.reportStatus === "needs_review" ? "Download review report" : "Download report",
+        job.reportUrl, `${job.documentId}-${job.reportStatus === "needs_review" ? "review-" : ""}report.json`,
+      ),
     );
   }
   if (job.trackerUrl) {
@@ -122,7 +153,7 @@ function jobRow(job) {
     tracker.href = job.trackerUrl;
     actions.append(tracker);
   }
-  if (job.status === "failed") {
+  if (job.status === "failed" || job.status === "needs_review") {
     actions.append(action("Retry", async (button) => {
       button.disabled = true;
       try {
@@ -159,10 +190,12 @@ async function refresh() {
     }
     const complete = data.jobs.filter((job) => job.status === "complete").length;
     const working = data.jobs.filter((job) => ["queued", "processing"].includes(job.status)).length;
-    const failed = data.jobs.length - complete - working;
+    const review = data.jobs.filter((job) => job.status === "needs_review").length;
+    const failed = data.jobs.filter((job) => job.status === "failed").length;
     const text = data.jobs.length ? [
       complete ? `${complete} ready` : "",
       working ? `${working} waiting or processing` : "",
+      review ? `${review} need review` : "",
       failed ? `${failed} failed` : "",
     ].filter(Boolean).join(" · ") : "No PDFs added yet.";
     if (queueSummary.textContent !== text) queueSummary.textContent = text;
@@ -214,6 +247,8 @@ async function openEvidence(job, trigger) {
   previousEvidenceTrigger = trigger.dataset.focusKey;
   evidenceTitle.textContent = job.title;
   evidenceCoverage.textContent = "Reading saved report…";
+  evidenceReview.hidden = true;
+  evidenceReview.replaceChildren();
   claimsList.replaceChildren();
   more.hidden = true;
   evidence.showModal();
@@ -221,9 +256,25 @@ async function openEvidence(job, trigger) {
     const { data } = await request(job.reportUrl);
     if (visibleReport !== selection) return;
     selection.claims = data.claims;
-    evidenceCoverage.textContent = data.claims.length
-      ? `${resultText(job)}. Open a finding to compare its evidence with the original PDF.`
-      : "This completed run returned no findings.";
+    if (data.status === "needs_review") {
+      const count = data.claims.length;
+      const unresolved = data.coverage.filter(({ disposition }) => disposition === "needs_review");
+      evidenceCoverage.textContent = count
+        ? `${count} verified ${count === 1 ? "finding" : "findings"}. Some sections still need review.`
+        : "Some sections still need review. The verified sections returned no findings.";
+      const list = node("ul", null, "review-segments");
+      for (const { page, reason } of unresolved) {
+        const segment = node("li");
+        segment.append(link(`PDF page ${page}`, `${job.originalUrl}#page=${page}`), " ", reason);
+        list.append(segment);
+      }
+      evidenceReview.append(node("summary", "Pages needing review"), list);
+      evidenceReview.hidden = false;
+    } else {
+      evidenceCoverage.textContent = data.claims.length
+        ? `${resultText({ ...job, status: "complete", claimCount: data.claims.length })}. Open a finding to compare its evidence with the original PDF.`
+        : "This completed run returned no findings.";
+    }
     showMoreFindings();
   } catch (error) {
     if (visibleReport === selection) evidenceCoverage.textContent = error.message;

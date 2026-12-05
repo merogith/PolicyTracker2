@@ -42,8 +42,26 @@ while cursor >= 0:
     })
     cursor = text.find(quote, cursor + len(quote))
 print(json.dumps({'phase': 'page', 'completed': 1, 'total': 1}))
+status = 'complete'
+coverage = [{'documentId': document['id'], 'page': 1, 'disposition': 'covered'}]
+if document['kind'] == 'NAP supporting output':
+    assert '--retain-reviewed' in sys.argv
+    marker = output.with_suffix('.reviewed-once')
+    if not marker.exists():
+        marker.touch()
+        status = 'needs_review'
+        coverage.append({
+            'documentId': document['id'], 'page': 1, 'segmentId': 'review-segment',
+            'start': len(quote) + 1, 'end': len(text), 'disposition': 'needs_review',
+            'reason': 'Cannot establish the scope of the qualification.', 'claimIds': [],
+        })
+    elif 'Simulate provider retry failure' in text:
+        print(json.dumps({'phase': 'error', 'code': 'provider_error', 'message': 'Provider unavailable.'}))
+        raise SystemExit(2)
+    if 'Unverifiable retained result' in text:
+        evidence[0]['originalExcerpt'] = 'An unsupported quotation.'
 output.write_text(json.dumps({
-    'status': 'complete',
+    'status': status,
     'documents': [document],
     'claims': [{
         'id': 'claim-fixture', 'documentId': document['id'], 'sourcePage': 1,
@@ -51,7 +69,7 @@ output.write_text(json.dumps({
         'informationType': 'Policy intent', 'domains': ['Water'], 'deliveryStage': 'Planned action',
         'evidence': evidence,
     }],
-    'coverage': [{'documentId': document['id'], 'page': 1, 'disposition': 'covered'}],
+    'coverage': coverage,
     'method': {'fixture': True}
 }), encoding='utf-8')
 """
@@ -97,6 +115,7 @@ class IntakeTest(unittest.TestCase):
         fixture.write_text(EXTRACTOR, encoding="utf-8")
         self.pdf = fixture_pdf("The policy establishes flood warnings. The policy establishes flood warnings.")
         self.failing_known = self.pdf + b"\n% registered NAP edition\n"
+        self.partial = fixture_pdf("The policy establishes flood warnings. Conditions remain unclear.")
         catalog = root / "catalog.json"
         catalog.write_text(json.dumps({
             "domains": ["Water"], "types": ["Policy intent"], "stages": ["Planned action"],
@@ -108,7 +127,11 @@ class IntakeTest(unittest.TestCase):
                 "id": "GEO-NAP-fixture", "sha256": hashlib.sha256(self.failing_known).hexdigest(),
                 "title": "Adaptation policy", "kind": "NAP", "pages": 1,
                 "url": "https://example.org/nap.pdf", "claims": [{"id": "public-nap"}],
-            }]}, {"id": "ARM", "name": "Armenia", "documents": []}],
+            }]}, {"id": "ARM", "name": "Armenia", "documents": [{
+                "id": "ARM-review-fixture", "sha256": hashlib.sha256(self.partial).hexdigest(),
+                "title": "Armenia adaptation policy", "kind": "NAP supporting output", "pages": 1,
+                "url": "https://example.org/armenia.pdf", "claims": [{"id": "public-armenia"}],
+            }]}],
         }), encoding="utf-8")
         notes = root / "visual.json"
         self.reviewed = fixture_pdf(None)
@@ -145,7 +168,7 @@ class IntakeTest(unittest.TestCase):
     def wait(self, job_id, status):
         for _ in range(100):
             _, job = self.request(f"/api/jobs/{job_id}")
-            if job["status"] in {"complete", "failed"}:
+            if job["status"] in {"complete", "needs_review", "failed"}:
                 self.assertEqual(job["status"], status, job)
                 return job
             time.sleep(.025)
@@ -236,6 +259,55 @@ class IntakeTest(unittest.TestCase):
         document = next(item for item in documents if item["id"] == "GEO-NAP-fixture")
         self.assertEqual(document["url"], "https://example.org/nap.pdf")
         self.assertEqual(document["claims"], [{"id": "public-nap"}])
+
+    def test_partial_report_keeps_published_evidence_and_can_complete_on_retry(self):
+        uploaded = self.upload("", self.partial)[1]
+        job = self.wait(uploaded["id"], "needs_review")
+        self.assertIsNone(job["trackerUrl"])
+        self.assertEqual(job["reviewPages"], [1])
+        report = self.request(job["reportUrl"])[1]
+        self.assertEqual(report["status"], "needs_review")
+        self.assertEqual(report["claims"][0]["evidence"][0]["originalExcerpt"], "The policy establishes flood warnings.")
+        self.assertEqual(report["coverage"][1]["reason"], "Cannot establish the scope of the qualification.")
+        catalog = self.request("/reader/catalog.json")[1]
+        self.assertEqual(catalog["countries"][1]["documents"][0]["claims"], [{"id": "public-armenia"}])
+        self.assertEqual(self.request(f"/api/jobs/{job['id']}/retry", b"")[0], 202)
+        done = self.wait(job["id"], "complete")
+        self.assertEqual(done["attempt"], 2)
+        self.assertEqual(done["reviewPages"], [])
+        self.assertEqual(self.request(done["reportUrl"])[1]["status"], "complete")
+        self.assertEqual(done["trackerUrl"], "/reader/#country/ARM/ARM-review-fixture")
+
+    def test_failed_retry_preserves_prior_verified_report_and_its_receipt(self):
+        raw = fixture_pdf("The policy establishes flood warnings. Simulate provider retry failure.")
+        uploaded = self.upload("&country=GEO&kind=NAP%20supporting%20output", raw)[1]
+        retained = self.wait(uploaded["id"], "needs_review")
+        prior_pages = self.request(retained["pagesUrl"])[1]
+        self.assertEqual(self.request(f"/api/jobs/{retained['id']}/retry", b"")[0], 202)
+        failed = self.wait(retained["id"], "failed")
+        self.assertEqual(failed["error"]["code"], "provider_error")
+        self.assertIsNone(failed["trackerUrl"])
+        self.assertEqual(self.request(failed["reportUrl"])[1]["status"], "needs_review")
+        self.assertEqual(self.request(failed["pagesUrl"])[1], prior_pages)
+
+    def test_unanchored_retained_claim_creates_no_review_report(self):
+        raw = fixture_pdf("The policy establishes flood warnings. Unverifiable retained result.")
+        uploaded = self.upload("&country=GEO&kind=NAP%20supporting%20output", raw)[1]
+        failed = self.wait(uploaded["id"], "failed")
+        self.assertIn("Quote differs", failed["error"]["message"])
+        self.assertIsNone(failed["reportUrl"])
+        self.assertEqual(self.request(f"/api/jobs/{failed['id']}/report.json")[0], 404)
+
+    def test_retained_review_artifacts_are_restored_on_reopen(self):
+        uploaded = self.upload("", self.partial)[1]
+        job = self.wait(uploaded["id"], "needs_review")
+        root = self.server.workspace.parent
+        with IntakeServer(self.server.workspace, 0, [], root / "catalog.json", page_review=root / "visual.json") as reopened:
+            restored = reopened.public_job(reopened.job(job["id"]))
+            self.assertEqual(restored["status"], "needs_review")
+            self.assertEqual(restored["reviewPages"], [1])
+            self.assertEqual(restored["reportUrl"], job["reportUrl"])
+            self.assertIsNone(restored["trackerUrl"])
 
     def test_reader_adds_new_completed_pdf_once(self):
         accepted = self.upload(data=self.reviewed)[1]

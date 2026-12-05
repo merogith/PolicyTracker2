@@ -38,6 +38,13 @@ class PublishReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"fingerprint"):
             import_report(self.catalog,self.report,self.pages,"b"*64)
 
+    def test_public_import_refuses_a_retained_review_report(self):
+        self.report["status"] = "needs_review"
+        self.report["coverage"][1].update(disposition="needs_review", start=0, end=20, reason="Scope is unclear.")
+        with self.assertRaisesRegex(ValueError, "completed"):
+            import_report(self.catalog, self.report, self.pages, "a"*64)
+        self.assertEqual(self.catalog["countries"][0]["documents"][0]["claims"], [])
+
     def test_reads_utf16_offsets_and_keeps_distinct_repeated_occurrences(self):
         self.pages[0] = {"page": 1, "text": "🌳 Restore pasture. 🌿 Restore pasture.", "textOrigin": "Tesseract OCR"}
         self.report["claims"][0]["evidence"] = [{

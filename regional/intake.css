@@ -114,8 +114,10 @@ a { color: var(--green); text-underline-offset: .17em; }
 .job h3 { overflow-wrap: anywhere; }
 .job-meta, .job-detail { color: var(--muted); font-size: .89rem; margin-top: .3rem; }
 .job-error { color: var(--error); margin-top: .45rem; overflow-wrap: anywhere; }
+.job-review { color: #694918; margin-top: .45rem; overflow-wrap: anywhere; }
 .job-status { background: var(--paper); color: var(--ink); padding: .16rem .45rem; border-radius: .16rem; font-size: .84rem; white-space: nowrap; }
 .job-status[data-state="complete"] { background: var(--green-light); color: #0b493f; }
+.job-status[data-state="needs_review"] { background: #faebcb; color: #694918; }
 .job-status[data-state="failed"] { background: #f9e3df; color: var(--error); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; margin-top: .6rem; font-size: .89rem; }
 dialog {
@@ -130,6 +132,10 @@ dialog {
 dialog::backdrop { background: rgb(20 45 56 / .66); }
 .evidence-heading { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .evidence-heading h2 { overflow-wrap: anywhere; }
+.evidence-review { background: #faebcb; color: #694918; margin-top: .75rem; padding: .6rem .8rem; }
+.evidence-review summary { color: inherit; }
+.review-segments { margin: .5rem 0 0; padding-left: 1.15rem; overflow-wrap: anywhere; }
+.review-segments li + li { margin-top: .45rem; }
 .claims { list-style: none; padding: 0; }
 .claim { border-top: 1px solid var(--rule); padding: .85rem 0; }
 .claim summary { margin-top: .5rem; }
