@@ -125,6 +125,7 @@ p { max-width: 70ch; }
 .source-quote { margin-top: .85rem; border: 1px solid var(--rule); border-left: .3rem solid var(--green); background: var(--surface); padding: clamp(.9rem, 3vw, 1.5rem); }
 .source-quote h3 { font-size: .9rem; }
 .source-quote blockquote { max-width: 72ch; margin: .55rem 0 0; white-space: pre-wrap; }
+.source-quote .source-table { max-width: 100%; overflow-x: auto; font-family: ui-monospace, monospace; font-size: .88em; white-space: pre; }
 .source-quote .translation { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: .75rem; }
 .source-quote .source-link { margin-top: .85rem; }
 
