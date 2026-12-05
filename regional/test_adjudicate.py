@@ -1,6 +1,6 @@
 import unittest
 
-from regional.adjudicate import apply_resolution, check_decisions, make_questions
+from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, remaining_questions
 
 
 class AdjudicationTest(unittest.TestCase):
@@ -30,3 +30,14 @@ class AdjudicationTest(unittest.TestCase):
         self.assertEqual(edition["reviewRedirects"], {"old": "new"})
         self.assertEqual(edition["analysis"]["reviewIssuesPages"], [2])
         self.assertEqual(edition["analysis"]["resolvedReviewPages"], [1])
+
+    def test_follow_up_can_keep_one_valid_answer_when_another_proof_is_wrong(self):
+        questions = [{"id": "Q1", "page": 1, "reason": "Check cost."}, {"id": "Q2", "page": 1, "reason": "Check actor."}]
+        batch = {"questions": questions, "existing": {}, "document": {"id": "doc", "pages": [{"page": 1, "text": "The ministry funds the plan."}]}}
+        audit = {"decisions": [], "questions": [
+            {"id": "Q1", "status": "resolved", "reason": "A cost was specified.", "claims": [], "existing": [], "source": [{"page": 1, "quote": "5 million."}]},
+            {"id": "Q2", "status": "resolved", "reason": "The actor is the ministry.", "claims": [], "existing": [], "source": [{"page": 1, "quote": "The ministry funds the plan."}]},
+        ]}
+        safe = check_decisions(batch, {}, follow_up_decisions(batch, {}, audit))
+        self.assertEqual([q["status"] for q in safe["questions"]], ["open", "resolved"])
+        self.assertEqual([q["id"] for q in remaining_questions(questions, [safe])], ["Q1"])

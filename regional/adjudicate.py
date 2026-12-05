@@ -4,15 +4,20 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import re
 from collections import defaultdict, deque
 from datetime import date
 from pathlib import Path
+
+from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from regional.catalog import HERE, compact, read, write
 from regional.corpus import (
     EFFORT, INTEGER, METHOD, MODEL, STRING, ModelError, ProviderLimit, array, audited_reports,
     call_model, checkpoint, choices, claim_schema, load_prepared, merge_findings, obj, receipt, verified_claim,
 )
+from regional.prepare import local_sources
 
 
 VERSION = "regional-review-resolution-v1"
@@ -59,6 +64,11 @@ def batch_sections(questions, document, limit):
 def batch_input(document, edition, questions, taxonomy):
     owned = {q["page"] for q in questions}
     context = {n for page in owned for n in (page - 1, page + 1) if 1 <= n <= len(document["pages"])} - owned
+    references = {int(n) for question in questions if question.get("previousReview")
+                  for n in re.findall(r"\bpage\s+(\d+)\b", question["reason"] + " " + question["previousReview"], re.I)}
+    if any(re.search(r"\bparagraph 1\b", q.get("previousReview", ""), re.I) for q in questions):
+        references.update((1, 2))
+    context.update(n for n in references if 1 <= n <= len(document["pages"]) and n not in owned)
     allowed = owned | context
     current = [c for c in edition["claims"] if c["page"] in allowed]
     existing = {f"E{i:04}": c for i, c in enumerate(current, 1)}
@@ -67,7 +77,8 @@ def batch_input(document, edition, questions, taxonomy):
                     "cites": [e["page"] for e in c["evidence"]]} for key, c in existing.items()]
     return {"document": document, "questions": questions, "existing": existing, "allowed": allowed, "payload": {
         "document": {k: document[k] for k in ("title", "country", "language", "kind")},
-        "pages": [{**document["pages"][p - 1], "owned": p in owned} for p in sorted(allowed)],
+        "pages": [{**document["pages"][p - 1], "owned": p in owned,
+                   **({"tableLayout": document["pdfLayout"][p]} if p in document.get("pdfLayout", {}) else {})} for p in sorted(allowed)],
         "questions": questions, "existing": review_rows, "taxonomy": taxonomy["definitions"],
     }}
 
@@ -124,6 +135,24 @@ def check_decisions(batch, candidates, audit):
     return {"questions": outcomes, "claims": merge_findings(v["claim"] for v in accepted.values()), "supersedes": replacements}
 
 
+def follow_up_decisions(batch, candidates, raw):
+    """Keep sound decisions when an individual answer still lacks a reproducible witness."""
+    audit = {**raw, "questions": []}
+    answers = exactly(raw["questions"], [q["id"] for q in batch["questions"]])
+    for query in batch["questions"]:
+        row = answers[query["id"]]
+        trial = {**raw, "questions": [row]}
+        try:
+            check_decisions({**batch, "questions": [query]}, candidates, trial)
+        except ValueError as error:
+            if not str(error).startswith(("A question", "A resolved question")):
+                raise
+            row = {**row, "status": "open", "reason": compact(row["reason"]) + " The proposed resolution still needs a reproducible source witness.",
+                   "claims": [], "existing": [], "source": []}
+        audit["questions"].append(row)
+    return audit
+
+
 def resolve_batch(document, edition, questions, taxonomy, folder):
     batch = batch_input(document, edition, questions, taxonomy)
     payload = batch["payload"]
@@ -163,6 +192,8 @@ def resolve_batch(document, edition, questions, taxonomy, folder):
                       for k, v in candidates.items()], "notes": notes, "failedAnchors": failures}
     def audit():
         result = call_model(VERIFY, review_payload, AUDIT_SCHEMA)
+        if any(q.get("previousReview") for q in questions):
+            result = follow_up_decisions(batch, candidates, result)
         check_decisions(batch, candidates, result)
         return result
     review = checkpoint(prefix.with_suffix(".audit.json"), receipt(review_payload), audit)
@@ -189,13 +220,20 @@ def apply_resolution(edition, runs):
             redirects[old] = replacement
     existing = {c["id"] for c in edition["claims"]}
     new_ids = {c["id"] for c in new}
-    if any(old in new_ids or target not in existing | new_ids or target in redirects for old, target in redirects.items()):
-        raise ValueError("A corrected record must link directly to an available replacement")
+    for old in redirects:
+        target = redirects[old]
+        seen = {old}
+        while target in redirects and target not in seen:
+            seen.add(target)
+            target = redirects[target]
+        if target in seen or target not in existing | new_ids:
+            raise ValueError("A corrected record must link directly to an available replacement")
+        redirects[old] = target
     examined = {page for page, rows in outcome_by_page.items() if all(q["status"] == "resolved" for q in rows)}
     edition["analysis"]["resolvedReviewPages"] = sorted(set(analysis.get("resolvedReviewPages", [])) | examined)
     edition["analysis"]["reviewIssuesPages"] = sorted(set(analysis["reviewIssuesPages"]) - examined)
     edition["analysis"]["reviewRecheckedPages"] = sorted(set(analysis.get("reviewRecheckedPages", [])) | set(outcome_by_page))
-    claims = merge_findings([c for c in edition["claims"] if c["id"] not in redirects] + new)
+    claims = merge_findings(c for c in edition["claims"] + new if c["id"] not in redirects)
     edition.update(claims=claims, reviewRedirects=redirects)
     analysis.update(accepted=sum(c.get("method") == METHOD for c in claims), reviewResolutionMethod=VERSION)
     if not analysis["reviewIssuesPages"] and not analysis["remainingPages"]:
@@ -235,6 +273,30 @@ def load_runs(folder, edition, expected, document, taxonomy):
     return all_runs
 
 
+def remaining_questions(questions, prior):
+    outcomes = {r["id"]: r for run in prior for r in run["questions"]}
+    return [{**q, "previousReview": outcomes.get(q["id"], {}).get("resolution", "No valid first-pass resolution was recorded.")}
+            for q in questions if outcomes.get(q["id"], {}).get("status") != "resolved"]
+
+
+def with_original_layout(document, pdf, questions):
+    table = re.compile(r"\b(table|row|column|cost|budget|finance|figures?|graphic|legend|units?)\b", re.I)
+    numbers = {q["page"] for q in questions if table.search(q["reason"] + " " + q["previousReview"])}
+    if not numbers:
+        return document
+    try:
+        reader = PdfReader(pdf)
+    except (OSError, PdfReadError, ValueError):
+        return document
+    layout = {}
+    for number in numbers:
+        try:
+            layout[number] = reader.pages[number-1].extract_text(extraction_mode="layout")
+        except (PdfReadError, ValueError):
+            continue
+    return {**document, "pdfLayout": layout}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True, type=Path)
@@ -242,6 +304,7 @@ def main():
     parser.add_argument("--prepared", required=True, type=Path)
     parser.add_argument("--pdf", required=True, action="append")
     parser.add_argument("--scratch", required=True, type=Path)
+    parser.add_argument("--follow-up", type=Path, help="Use this directory for a second source review of remaining questions")
     parser.add_argument("--workers", type=int, default=20)
     parser.add_argument("--batch-chars", type=int, default=36000)
     parser.add_argument("--release", type=Path)
@@ -252,6 +315,7 @@ def main():
     catalog = read(args.baseline)
     taxonomy = read(HERE / "reader-taxonomy.json")
     documents = load_prepared(args.pdf, args.prepared)
+    originals = local_sources([Path(path) for path in args.pdf]) if args.follow_up and not args.release else {}
     tasks = []
     per_country = defaultdict(deque)
     editions = [edition for country in catalog["countries"] for edition in country["documents"]]
@@ -265,9 +329,26 @@ def main():
             questions = make_questions(flags, audited_reports(args.receipts / edition["id"]))
             if args.release:
                 runs = load_runs(folder, edition, {q["id"]: (q["page"], q["reason"]) for q in questions}, doc, taxonomy)
+                if args.follow_up:
+                    outstanding = remaining_questions(questions, runs)
+                    additions = load_runs(args.follow_up / edition["id"], edition,
+                                          {q["id"]: (q["page"], q["reason"]) for q in outstanding}, doc, taxonomy)
+                    superseded = {q["id"] for r in additions for q in r["questions"]}
+                    for run in runs:
+                        run["questions"] = [q for q in run["questions"] if q["id"] not in superseded]
+                    runs += additions
                 if runs:
                     apply_resolution(edition, runs)
             else:
+                if args.follow_up:
+                    runs = load_runs(folder, edition, {q["id"]: (q["page"], q["reason"]) for q in questions}, doc, taxonomy)
+                    questions = remaining_questions(questions, runs)
+                    if not questions:
+                        continue
+                    edition = {**edition, "analysis": {**edition["analysis"]}}
+                    apply_resolution(edition, runs)
+                    doc = with_original_layout(doc, originals[doc["sha256"]], questions)
+                    folder = args.follow_up / edition["id"]
                 per_country[country["id"]].extend((doc, edition, group, folder) for group in batch_sections(questions, doc, args.batch_chars))
     if args.release:
         coverage = catalog["coverage"]
