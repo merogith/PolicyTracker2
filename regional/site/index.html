@@ -95,10 +95,10 @@
         <dd>Statements extracted from policy documents by the analysis pipeline and checked against the cited source text. The exact quotation and any English translation appear separately.</dd>
       </dl>
 
-      <h2>How the evidence was selected</h2>
-      <p>Published edition highlights are a selection of up to eight findings per PDF. A second model reviewed the statements against their supporting text. The publication check matched each quotation to the original PDF page. Some documents are available in the catalogue before findings are published.</p>
-      <p>New local analyses preserve original PDF page numbers, examine readable page text in segments, and review discovery and evidence coverage. The pipeline checks quoted text and numerical details against the source before synthesizing claims. Repeated occurrences of the same claim can supply multiple supporting citations.</p>
-      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/PLAN.md">Read the method and quality checks</a> or <a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/edition-highlights.md">view the edition highlights prompt</a>.</p>
+      <h2>How findings are reviewed</h2>
+      <p id="review-coverage">The first release used separately reviewed highlights. Page-by-page extraction reads the entire PDF, including annexes and tables, and can publish more findings for each edition.</p>
+      <p>An independent pass checks each proposed statement against its original wording and surrounding pages. The release also checks that every quotation matches its physical PDF page and recorded position. The document list shows which editions have been reviewed page by page and flags open questions.</p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/PLAN.md">Read the method and quality checks</a>.</p>
 
       <details class="taxonomy-guide">
         <summary>Taxonomy guide</summary>

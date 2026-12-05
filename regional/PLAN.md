@@ -28,13 +28,19 @@ Use a native file input with drag and drop as a convenience, and expose errors n
 
 When a source segment still fails evidence review after repair, record its physical page, text offsets and reason. Finish processing the other pages. The upload workspace lets the analyst read the verified findings and retry unresolved segments from the same PDF. Only a complete report can replace an edition in the country reader or enter the public release workflow.
 
-## Verified regional edition
+## First regional edition
 
 The December 5, 2026 edition contains 321 selected findings from 43 PDFs in all 18 countries. The source files contain 2,778 physical pages. The extraction pass proposed 342 findings. Nine failed the original-quotation check and twelve failed the independent model review. The register includes 46 English translations alongside original-language evidence.
 
 The highlights pass reads complete extracted text for editions within a 70,000-character budget. For longer editions it chooses contiguous windows distributed through the PDF. The separate local extraction mode assigns every supplied source segment a disposition and can recover scanned text with OCR. During release verification, all 43 publisher links opened a PDF in a browser and all 18 country routes opened in the reader.
 
 A local drag-and-drop test used the eight-page English edition of Belarus’s updated first NDC. Intake recognized the PDF by fingerprint. After a retry, 35 findings passed review and all 57 citation spans matched the original PDF text at their recorded offsets. Pages 5–8 still carried review questions about timing, scope or classification. The local workspace retained those findings and flagged the four pages. The public edition kept its separately reviewed selection. [Original Belarus submission](https://unfccc.int/sites/default/files/NDC/2022-06/Belarus_NDC_English.pdf)
+
+## Page-by-page regional extraction
+
+`regional.corpus` reads each fingerprinted PDF in contiguous physical-page batches. It gives the model the adjacent pages for sentences or qualifications that cross a page boundary. Every batch records its owned pages, proposed claims, independent review decisions and any open questions. Claims carry exact original quotations, English translations where applicable, the policy taxonomy and page offsets. The release checks each positive review decision and re-anchors the original evidence. The public catalog reports both the number of pages examined and the number with open review questions. Saved finding links from the first edition remain accessible.
+
+The page-by-page edition of Belarus’s updated first NDC resolves the questions on pages 5–8. The 2018 gas-share finding cites the denominator on page 4 and the percentage on page 5. The assessment finding preserves the December 31, 2024 deadline and the linked submission of the progress report across pages 7 and 8. The future carbon-intensity and reporting-cycle aims retain their stated policy-intent label. [Original Belarus submission](https://unfccc.int/sites/default/files/NDC/2022-06/Belarus_NDC_English.pdf)
 
 ## Next editorial cycle
 

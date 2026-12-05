@@ -128,6 +128,15 @@ function documentInfo(country, source) {
   const count = source.evidence.length ? evidenceCounts(source.counters) : emptyLabel;
   details.append(node("p", "document-status", count));
   if (source.status && (source.evidence.length || source.localUpload)) details.append(node("p", "document-meta", source.status));
+  if (Number.isInteger(source.analysis?.reviewedPages)) {
+    const { reviewedPages, reviewIssuesPages = [] } = source.analysis;
+    details.append(node("p", "document-meta", `${reviewedPages} of ${source.pages} PDF pages reviewed`));
+    if (reviewIssuesPages.length) {
+      details.append(node("details", "document-meta",
+        node("summary", null, `${plural(reviewIssuesPages.length, "page")} with open review questions`),
+        node("p", null, `PDF ${reviewIssuesPages.length === 1 ? "page" : "pages"} ${reviewIssuesPages.join(", ")}`)));
+    }
+  }
   for (const note of [source.scopeNote, source.sourceNotes].flat().filter(Boolean)) details.append(node("p", "document-meta", note));
 
   const controls = node("div", "document-links");
@@ -332,9 +341,16 @@ function renderRoute(focus = false) {
       renderEvidence(params, focus);
       return;
     }
-    const entry = index.documentsById.get(id)?.evidence.find(({ claim }) => claim.id === key);
+    const source = index.documentsById.get(id);
+    let entry = source?.evidence.find(({ claim }) => claim.id === key);
+    const archived = !entry && source?.earlierHighlights?.find(({ id: claimId }) => claimId === key);
+    if (archived) {
+      const country = index.countries.find(({ documents }) => documents.includes(source));
+      entry = { country, document: source, claim: archived, domains: archived.domains, source: archived.sourceKind };
+    }
     if (entry) {
       renderRecord(entry, params, focus);
+      if (archived) $("#record article h1").after(node("p", "notice", "Saved finding from the first edition of the tracker."));
       return;
     }
   }
@@ -387,6 +403,10 @@ try {
     if (readRoute(location.hash).path[0] === "intake") location.replace(intake.href);
   }
   index = indexCatalog(catalog);
+  if (catalog.coverage) {
+    const { reviewedPages, physicalPages, editionsReviewComplete, documents, flaggedPages } = catalog.coverage;
+    $("#review-coverage").textContent = `Page-by-page review has examined ${reviewedPages.toLocaleString()} of ${physicalPages.toLocaleString()} PDF pages. ${editionsReviewComplete} of ${documents} editions have completed this review, and ${flaggedPages} reviewed ${flaggedPages === 1 ? "page has" : "pages have"} open questions. Editions still in review can include separately reviewed highlights.`;
+  }
   initialiseCatalog();
   renderRoute();
 } catch (error) {

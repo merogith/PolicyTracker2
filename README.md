@@ -2,7 +2,7 @@
 
 The [regional reader](https://merogith.github.io/PolicyTracker2/) covers all 18 countries in the Europe and Central Asia project inventory. Choose a country or search the evidence register by domain and information type. Each finding opens its original-language quotation and physical PDF page. The source register includes national plans, sectoral adaptation plans, two joint EU submissions relevant to Cyprus and Kosovo’s voluntary NDC.
 
-The public edition contains selected findings from each of 43 documents. GPT-6.2 Sol with extra-high reasoning proposes findings and independently reviews them against quotations and surrounding text. The release builder rechecks each accepted quotation against the fingerprinted PDF. Finding counts describe this selection. The local extractor supports a fuller page-by-page run.
+The public catalog contains 43 fingerprinted PDFs. GPT-6.2 Sol with extra-high reasoning proposes findings and independently reviews them against quotations and surrounding text. The release builder rechecks each accepted quotation against the fingerprinted PDF. Each document shows whether it has received page-by-page review and identifies open review questions.
 
 [Release plan and design decisions](regional/PLAN.md) · [Regional source registry](regional/sources.json) · [Taxonomy](regional/reader-taxonomy.json) · [Extraction rules](regional/regional-method.mjs) · [Edition selection prompt](regional/edition-highlights.md)
 
@@ -28,6 +28,15 @@ For scans, intake uses the registered edition’s language when known. For new e
 The provider defaults to Codex when an API key is absent. Set `REGIONAL_AI_PROVIDER=codex` to select the signed-in CLI explicitly, or configure `REGIONAL_AI_PROVIDER=openai` and `OPENAI_API_KEY` for direct API usage. Both default to `gpt-6.2-sol` and `xhigh`. Keep credentials on the processing machine.
 
 ### Rebuild the public evidence edition
+
+For page-by-page extraction, give the corpus runner the PDF collection and a checkpoint directory. It reads all pages in contiguous groups and saves the proposals, independent decisions and accepted findings. Reuse the same checkpoint directory and batch size to resume. Build a candidate from the checkpoints with `--release` before staging it for GitHub Pages.
+
+```sh
+python -m regional.corpus --pdf path/to/policy-pdfs --scratch tmp/region/corpus --batch-chars 65000
+python -m regional.corpus --pdf path/to/policy-pdfs --scratch tmp/region/corpus --release tmp/revised-catalog.json
+```
+
+### Rebuild the first edition of highlights
 
 The following commands run from the project root. Provide one or more PDF directories using repeated `--pdf` arguments, or pass `--download` to fetch missing originals from the listed publishers. A changed file or an HTML response fails the fingerprint check. A publisher that requires a browser can be opened manually and the saved original supplied to `--pdf`.
 
