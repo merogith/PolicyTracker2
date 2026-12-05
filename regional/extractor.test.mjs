@@ -151,21 +151,76 @@ test("keeps source review feedback after a revised draft fails deterministic ver
   assert.equal(result.status, "complete");
 });
 
-test("rejects a fabricated quote, missing page disposition, or unsupported translated number", async () => {
+test("rejects a fabricated quote, missing page disposition, or unsupported number in a claim or facet", async () => {
   const modifications = [
-    (result) => { result.items[0].evidence[0].original = "This was invented."; },
-    (result) => { result.coverage.pop(); },
-    (result) => { result.items[0].evidence[0].english = p15.replace("2030", "2035"); },
-    (result) => { result.items[0].facets[0] = { kind: "quantity", value: "30", sourceValue: "30", evidenceIndex: 0 }; },
+    [(result) => { result.items[0].evidence[0].original = "This was invented."; }, /does not match/],
+    [(result) => { result.coverage.pop(); }, /lack a coverage disposition/],
+    [(result) => { result.items[0].statement = investment.replace("2030", "2035"); }, /claim contains a number absent/],
+    [(result) => { result.items[0].facets[0] = { kind: "quantity", value: "30", sourceValue: "30", evidenceIndex: 0 }; },
+      /facet contains a number absent/],
   ];
-  for (const modify of modifications) {
+  for (const [modify, message] of modifications) {
     await assert.rejects(() => extractRegionalEvidence({
-      documents: [doc], provider: provider(() => {
+      documents: [{ ...doc, pages: [doc.pages[0]] }], provider: provider(() => {
         const result = extraction();
+        result.items.pop();
+        result.coverage.pop();
         modify(result);
         return result;
       }),
-    }), { code: "COVERAGE_FAILED" });
+    }), { code: "COVERAGE_FAILED", message });
+  }
+});
+
+test("reviews and stores the anchored original for declared English even if the redundant English copy differs", async () => {
+  const original = p15.replace("by 2030", "by\n2030");
+  const entries = [
+    Object.freeze({ segmentId: s16, original: p16, english: "A redundant English quote is inaccurate." }),
+    Object.freeze({ segmentId: s15, original: p15, english: p15.replace("2030", "2035") }),
+  ];
+  const candidate = {
+    items: [{
+      ...action(s15, investment, [forest, settlements], p15),
+      evidence: Object.freeze(entries),
+      facets: [{ kind: "condition", value: "international grants", sourceValue: "international grants", evidenceIndex: 0 }],
+    }],
+    coverage: [
+      { segmentId: s15, disposition: "covered", reason: "" },
+      { segmentId: s16, disposition: "covered", reason: "" },
+    ],
+  };
+  const report = await extractRegionalEvidence({
+    documents: [{ ...doc, language: "English", pages: [{ page: 15, text: original }, doc.pages[1]] }],
+    provider: provider(() => candidate, (payload) => {
+      assert.deepEqual(payload.items[0].evidence, [
+        { segmentId: s16, original: p16, english: p16 },
+        { segmentId: s15, original, english: original },
+      ]);
+      assert.equal(payload.items[0].facets[0].evidenceIndex, 0);
+      return { verdict: "pass", issues: [] };
+    }),
+  });
+  const [claim] = report.claims;
+  assert.equal(claim.sourceExcerpt, original);
+  assert.equal(claim.englishExcerpt, original);
+  assert.equal(claim.facets[0].evidenceId, claim.evidence.find(({ page }) => page === 16).id);
+  assert.equal(candidate.items[0].evidence[1].english, p15.replace("2030", "2035"));
+});
+
+test("rejects changed numbers in English translations when the original language is non-English or unknown", async () => {
+  const original = "Se establecerán cinturones forestales urbanos para 2030.";
+  const wronglyTranslated = "Urban forest belts will be established by 2035.";
+  for (const language of ["es", undefined]) {
+    await assert.rejects(() => extractRegionalEvidence({
+      documents: [{ ...doc, language, pages: [{ page: 15, text: original }] }],
+      provider: provider(() => ({
+        items: [{
+          ...action(s15, "Urban forest belts will be established by 2030.", [forest], original),
+          evidence: [{ segmentId: s15, original, english: wronglyTranslated }],
+        }],
+        coverage: [{ segmentId: s15, disposition: "covered", reason: "" }],
+      })),
+    }), { code: "COVERAGE_FAILED", message: /English excerpt changed or omitted source numbers/ });
   }
 });
 

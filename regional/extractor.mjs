@@ -168,21 +168,20 @@ function numbers(value) {
       .replace(/,/gu, "."));
 }
 
-function verifyEnglishEvidence(original, english, language) {
-  const englishSource = /^(?:english|en(?:[-_].+)?)$/i.test(language ?? "");
-  const identical = flat(original) === flat(english);
-  requireValid(!englishSource || identical, "Copy the original wording for English-language evidence.");
+function verifyEnglishTranslation(original, english) {
   requireValid(same(numbers(original).sort(), numbers(english).sort()), "An English excerpt changed or omitted source numbers.");
-  return identical ? original : flat(english);
+  return flat(original) === flat(english) ? original : flat(english);
 }
 
 function ingest(response, batch) {
   requireValid(Array.isArray(response?.items) && Array.isArray(response.coverage),
     "Return both the extracted items and the per-segment coverage records.");
   const documentId = batch.document.id;
+  const englishSource = /^(?:english|en(?:[-_].+)?)$/i.test(batch.document.language ?? "");
   const owned = new Map(batch.segments.map((segment) => [segment.id, segment]));
   const allowed = new Map([...batch.segments, ...batch.neighbors].map((segment) => [segment.id, segment]));
   const covered = new Set();
+  const reviewItems = [];
   const items = response.items.map((item) => {
     requireValid(item && owned.has(item.ownerSegmentId) && present(item.statement) && taxonomy.types.includes(item.informationType),
       "Each item needs an owned segment, English statement, and valid information type.");
@@ -195,15 +194,25 @@ function ingest(response, batch) {
       "Each item needs evidence from its owned segment.");
     const evidence = item.evidence.map((entry) => {
       const segment = allowed.get(entry?.segmentId);
-      requireValid(segment && present(entry.original) && present(entry.english), "Use supplied segment IDs and both original and English excerpts.");
+      requireValid(segment && present(entry.original) && (englishSource || present(entry.english)),
+        "Use supplied segment IDs, exact original excerpts, and English translations where required.");
       const quote = sourceQuote(segment, entry.original);
-      const englishExcerpt = verifyEnglishEvidence(quote.originalExcerpt, entry.english, batch.document.language);
+      const englishExcerpt = englishSource
+        ? quote.originalExcerpt : verifyEnglishTranslation(quote.originalExcerpt, entry.english);
       covered.add(segment.id);
       return {
         id: `ev-${digest([documentId, segment.page, quote.start, quote.end]).slice(0, 20)}`,
         documentId, page: segment.page, segmentId: segment.id, ...quote, englishExcerpt,
       };
     });
+    if (englishSource) {
+      reviewItems.push({
+        ...item,
+        evidence: evidence.map(({ segmentId, originalExcerpt }) => ({
+          segmentId, original: originalExcerpt, english: originalExcerpt,
+        })),
+      });
+    }
     const supportedNumbers = new Set(evidence.flatMap((entry) => numbers(entry.originalExcerpt)));
     requireValid(numbers(item.statement).every((number) => supportedNumbers.has(number)),
       "The claim contains a number absent from its original evidence.");
@@ -243,7 +252,7 @@ function ingest(response, batch) {
     };
   });
   requireValid(seen.size === owned.size, "One or more owned source segments lack a coverage disposition.");
-  return { items, coverage };
+  return { items, coverage, candidate: englishSource ? { ...response, items: reviewItems } : response };
 }
 
 function validateReview(review, batch) {
@@ -323,7 +332,7 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
       try {
         opts.progress(diagnostic ? "repair" : "extract", batch, diagnostic);
         candidate = await invoke(provider, "extract", { ...batch, repair }, opts.signal);
-        ingest(candidate, batch);
+        candidate = ingest(candidate, batch).candidate;
         opts.progress("review", batch);
         const review = await invoke(provider, "review", { ...batch, ...candidate }, opts.signal);
         const issues = validateReview(review, batch);
@@ -359,7 +368,8 @@ async function processBatch(batch, provider, opts, inheritedIssues = []) {
       return { split, childIssues };
     }
     requireValid(validateReview(review, batch).length === 0, "Checkpoint source review requires a passing verdict.");
-    return { ...ingest(result, batch), validatedBatches: 1, batchSplits: 0 };
+    const { items, coverage } = ingest(result, batch);
+    return { items, coverage, validatedBatches: 1, batchSplits: 0 };
   }).catch((error) => {
     if (!leaf || !opts.retainReviewed || !(error instanceof UnresolvedCoverageError)) throw error;
     const { id: segmentId, page, start, end } = batch.segments[0];
