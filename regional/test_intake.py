@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import sys
@@ -100,6 +101,16 @@ def fixture_pdf(quote="The policy establishes flood warnings."):
 
 
 class IntakeTest(unittest.TestCase):
+    def test_reader_compression_is_negotiated(self):
+        plain = self.request("/reader/catalog.json")[1]
+        for encoding, expected in (("gzip, br", "gzip"), ("br, gzip;q=0", None)):
+            request = Request(self.base + "/reader/catalog.json", headers={"Accept-Encoding": encoding})
+            with urlopen(request, timeout=3) as response:
+                self.assertEqual(response.headers.get("Content-Encoding"), expected)
+                self.assertEqual(response.headers.get("Vary"), "Accept-Encoding")
+                data = response.read()
+            self.assertEqual(json.loads(gzip.decompress(data) if expected else data), plain)
+
     def test_running_workspace_can_be_reopened(self):
         response = self.request("/api/jobs")[1]
         self.assertEqual(response.get("application"), "regional-policy-tracker")

@@ -187,7 +187,7 @@ def checkpoint(path, key, work):
     return result
 
 
-def batch_review(document, taxonomy, owned_pages, context_pages, root, attempt):
+def batch_review(document, taxonomy, owned_pages, context_pages, root, attempt, *, short_ids=True):
     owned = {p["page"] for p in owned_pages}
     def page_data(pages):
         return [{"page": p["page"], "text": p["text"], **({"note": p["note"]} if p.get("note") else {})} for p in pages]
@@ -213,10 +213,12 @@ def batch_review(document, taxonomy, owned_pages, context_pages, root, attempt):
             row_id = receipt(row)[:20]
             candidates[row_id] = row
         review_candidates = {**accepted, **candidates}
-        candidate_ids = {f"C{i:04}": key for i, key in enumerate(review_candidates, 1)}
-        rows = [{"candidateId": short_id, "statement": c["statement"], "type": c["type"], "domains": c["domains"],
-                 "stage": c["stage"], "page": c["page"], "citations": c["evidence"]}
-                for short_id, key in candidate_ids.items() for c in [review_candidates[key]]]
+        candidate_ids = {f"C{i:04}" if short_ids else key: key for i, key in enumerate(review_candidates, 1)}
+        rows = []
+        for short_id, key in candidate_ids.items():
+            c = review_candidates[key]
+            rows.append({"candidateId": short_id, "statement": c["statement"], "type": c["type"], "domains": c["domains"],
+                         "stage": c["stage"], "page": c["page"], "citations": c["evidence"]})
         def independently_review():
             result = call_model(REVIEW, {**source, "candidates": rows, "anchorFailures": failures}, REVIEW_SCHEMA)
             check_pages(owned, result["pages"])
@@ -227,7 +229,8 @@ def batch_review(document, taxonomy, owned_pages, context_pages, root, attempt):
         review = checkpoint(prefix.with_suffix(f".review-{index}.json"), receipt([key, rows, failures]),
                             independently_review)
         check_pages(owned, review["pages"])
-        decided = {review["candidateReceipts"][r["id"]]: r for r in review["decisions"]}
+        lookup = review.get("candidateReceipts", candidate_ids)
+        decided = {lookup[r["id"]]: r for r in review["decisions"]}
         if set(decided) != set(review_candidates) or len(decided) != len(review["decisions"]):
             raise ValueError("Reviewer must give one decision for every proposed finding")
         accepted = {k: row for k, row in review_candidates.items() if decided[k]["accept"]}
@@ -261,7 +264,7 @@ def load_prepared(pdf_root, inputs):
     return sources
 
 
-def run_corpus(documents, taxonomy, root, *, workers, max_chars, attempts):
+def run_corpus(documents, taxonomy, root, *, workers, max_chars, attempts, short_ids=True):
     tasks = []
     for doc in sorted(documents.values(), key=lambda d: len(d["pages"])):
         for owned, context in batches(doc["pages"], max_chars):
@@ -275,7 +278,7 @@ def run_corpus(documents, taxonomy, root, *, workers, max_chars, attempts):
             previous = next(audited_reports(path, only=target), None)
             if previous is not None and previous["pages"] == [p["page"] for p in owned]:
                 return previous
-        result = batch_review(doc, taxonomy, owned, context, path, attempts)
+        result = batch_review(doc, taxonomy, owned, context, path, attempts, short_ids=short_ids)
         write(target, result)
         return result
     failed = 0

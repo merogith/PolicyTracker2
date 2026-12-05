@@ -1,6 +1,7 @@
 """Loopback document intake for the regional evidence extractor."""
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -212,6 +213,7 @@ class IntakeServer(ThreadingHTTPServer):
         self.reader_countries = {item["id"]: item for item in entries}
         self.reader_jobs = set()
         self.reader_payload = None
+        self.reader_gzip = None
         self.country_titles = {
             country: re.compile(r"\b(?:" + "|".join(re.escape(normalized_title(alias))
                                                     for alias in (name, *COUNTRY_ALIASES.get(country, ()))) + r")\b")
@@ -394,6 +396,7 @@ class IntakeServer(ThreadingHTTPServer):
                 documents.append(document)
             self.reader_jobs.add(document["sha256"])
             self.reader_payload = None
+            self.reader_gzip = None
 
     def restore_reader_document(self, job):
         folder = self.workspace / job["id"]
@@ -413,10 +416,14 @@ class IntakeServer(ThreadingHTTPServer):
         else:
             self.set_reader_document(document)
 
-    def reader_json(self):
+    def reader_json(self, compressed=False):
         with self.lock:
             if self.reader_payload is None:
                 self.reader_payload = json_bytes(self.reader_catalog)
+            if compressed:
+                if self.reader_gzip is None:
+                    self.reader_gzip = gzip.compress(self.reader_payload, compresslevel=5, mtime=0)
+                return self.reader_gzip
             return self.reader_payload
 
     def review_artifacts(self, job):
@@ -620,7 +627,18 @@ class IntakeHandler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
             if method == "GET" and route.path == "/reader/catalog.json":
-                self.send_json_payload(200, self.server.reader_json())
+                compressed = False
+                for option in self.headers.get("Accept-Encoding", "").split(","):
+                    encoding, _, quality = option.strip().partition(";")
+                    if encoding.strip().lower() == "gzip":
+                        compressed = not quality or bool(re.fullmatch(r"\s*q\s*=\s*(?:1(?:\.0+)?|0\.\d*[1-9]\d*)\s*", quality))
+                        break
+                payload = self.server.reader_json(compressed)
+                headers = {"Vary": "Accept-Encoding"}
+                if compressed:
+                    headers["Content-Encoding"] = "gzip"
+                self.send_file_headers(200, "application/json; charset=utf-8", len(payload), headers=headers)
+                self.wfile.write(payload)
                 return
             if route.path == "/api/jobs":
                 if method == "POST":
@@ -699,7 +717,7 @@ class IntakeHandler(BaseHTTPRequestHandler):
             if path:
                 path.unlink(missing_ok=True)
 
-    def send_file_headers(self, status, mime, size, disposition=None):
+    def send_file_headers(self, status, mime, size, disposition=None, headers=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(size))
@@ -708,6 +726,8 @@ class IntakeHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
         if disposition:
             self.send_header("Content-Disposition", disposition)
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
         self.end_headers()
 
     def json(self, status, value):
