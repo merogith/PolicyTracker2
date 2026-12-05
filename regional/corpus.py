@@ -415,6 +415,7 @@ def build_release(catalog, sources, root, updated):
     catalog["coverage"] = {
         "documents": len(editions), "physicalPages": sum(edition["pages"] for edition in editions),
         "reviewedPages": sum(run["reviewedPages"] for run in verified),
+        "editionsFullyExamined": sum(not run["remainingPages"] for run in verified),
         "editionsReviewComplete": sum(not (run["remainingPages"] or run["reviewIssuesPages"]) for run in verified),
         "flaggedPages": sum(len(run["reviewIssuesPages"]) for run in verified),
         "reviewedFindings": sum(run["accepted"] for run in verified),

@@ -404,8 +404,8 @@ try {
   }
   index = indexCatalog(catalog);
   if (catalog.coverage) {
-    const { reviewedPages, physicalPages, editionsReviewComplete, documents, flaggedPages } = catalog.coverage;
-    $("#review-coverage").textContent = `Page-by-page review has examined ${reviewedPages.toLocaleString()} of ${physicalPages.toLocaleString()} PDF pages. ${editionsReviewComplete} of ${documents} editions have completed this review, and ${flaggedPages} reviewed ${flaggedPages === 1 ? "page has" : "pages have"} open questions. Editions still in review can include separately reviewed highlights.`;
+    const { reviewedPages, physicalPages, editionsReviewComplete, editionsFullyExamined = editionsReviewComplete, documents, flaggedPages } = catalog.coverage;
+    $("#review-coverage").textContent = `Page-by-page review has examined ${reviewedPages.toLocaleString()} of ${physicalPages.toLocaleString()} PDF pages. All pages have been examined in ${editionsFullyExamined} of ${documents} editions. ${flaggedPages.toLocaleString()} reviewed ${flaggedPages === 1 ? "page has" : "pages have"} open questions.`;
   }
   initialiseCatalog();
   renderRoute();

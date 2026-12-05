@@ -44,6 +44,8 @@ The page-by-page edition of Belarus’s updated first NDC resolves the questions
 
 Where a PDF's text layer joins adjacent monetary amounts, the verifier can check the original table layout for distinct cells. A separate review confirms that the verified amount belongs to the right action, year and funding column. This recovered additional funding figures from Moldova’s adaptation action plan. [Moldova adaptation action plan](https://unfccc.int/sites/default/files/resource/Action_Plan_Moldova_2024.pdf)
 
+The expanded December 5, 2026 release examined all 2,778 pages of the 43 registered PDFs. It contains 25,513 findings from page-by-page review and 233 separately reviewed findings from the first edition. A fresh extraction from the fingerprinted originals reproduced 36,656 citation spans across the published findings and saved links. Independent review recorded open editorial questions on 1,866 pages. The catalog displays those questions alongside the page coverage totals. Belarus’s updated first NDC has 96 findings and no open review questions.
+
 ## Next editorial cycle
 
 Track new NDC and NAP editions against the registry, review source replacements explicitly, and publish versioned updates. Before using claims in a comparative study, define the country and document scope, the time window, and a bilingual human-reviewed sample stratified by language and information type. Assess recall with a page-by-page reference sample and evaluate false merges separately from missing merges. The release checks verify reproducibility and grounding. A region-wide measurement of semantic accuracy or recall requires that external reference set.
