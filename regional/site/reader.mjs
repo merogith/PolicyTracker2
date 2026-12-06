@@ -135,9 +135,21 @@ function documentInfo(country, source) {
     const { reviewedPages, reviewIssuesPages = [] } = source.analysis;
     details.append(node("p", "document-meta", `${reviewedPages} of ${source.pages} PDF pages reviewed`));
     if (reviewIssuesPages.length) {
+      const pages = node("p", null, `PDF ${reviewIssuesPages.length === 1 ? "page" : "pages"} `);
+      for (const [index, page] of reviewIssuesPages.entries()) {
+        if (index) pages.append(", ");
+        const href = pdfLink(source.url, page, location.href);
+        if (!href) {
+          pages.append(String(page));
+          continue;
+        }
+        const link = anchor(String(page), href);
+        link.setAttribute("aria-label", `Open original PDF page ${page}`);
+        pages.append(link);
+      }
       details.append(node("details", "document-meta",
         node("summary", null, `${plural(reviewIssuesPages.length, "page")} with open review questions`),
-        node("p", null, `PDF ${reviewIssuesPages.length === 1 ? "page" : "pages"} ${reviewIssuesPages.join(", ")}`)));
+        pages));
     }
   }
   for (const note of [source.scopeNote, source.sourceNotes].flat().filter(Boolean)) details.append(node("p", "document-meta", note));

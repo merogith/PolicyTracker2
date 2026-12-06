@@ -81,6 +81,18 @@ class CorpusTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "number"):
             verified_claim(doc, {1}, labels, claim)
 
+    def test_enumerated_thousands_can_use_english_grouping(self):
+        text = "Le budget est de 550 000 lei."
+        doc = {"id": "edition", "language": "French", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Finance"], "types": ["Context"], "stages": []}
+        claim = {"type": "Context", "domains": ["Finance"], "stage": "", "page": 1,
+                 "statement": "The budget is 550,000 lei.",
+                 "citations": [{"page": 1, "quote": text, "english": "The budget is 550,000 lei."}]}
+        self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
+        claim["citations"][0]["english"] = "The budget is 550,001 lei."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
     def test_numeric_footnote_geometry_separates_adjacent_columns(self):
         def glyphs(text, x, y=20, size=12):
             return [{"text": ch, "x0": x + i * size / 2, "x1": x + (i + 1) * size / 2,

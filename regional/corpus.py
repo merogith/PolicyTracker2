@@ -145,9 +145,13 @@ SCALED_QUANTITY = re.compile(r"(?<![\w.,])([-+−]?\d+(?:[.,]\d+)?)\s+(" +
 ENGLISH_GROUPED = re.compile(r"(?<![\w.,])([-+−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?)(?![\w,]|\.\d)")
 
 
+def english_grouping(text):
+    return ENGLISH_GROUPED.sub(lambda match: match[0].replace(",", ""), text)
+
+
 def quantity_numbers(text, *, english=False):
     if english:
-        text = ENGLISH_GROUPED.sub(lambda match: match[0].replace(",", ""), text)
+        text = english_grouping(text)
 
     def expand(match):
         value = Decimal(match[1].replace(",", ".").replace("−", "-"))
@@ -230,8 +234,10 @@ def verified_claim(document, owned, taxonomy, item):
         used_scale |= has_scale
         found = quantity_numbers(source_text) if has_scale else numbers(source_text)
         translated = quantity_numbers(english, english=True) if has_scale else numbers(english)
-        if not english_source and (not english or sorted(found) != sorted(translated)):
-            raise ValueError("The English translation is missing or changes a source number")
+        if not english_source:
+            same_numbers = sorted(found) == sorted(translated) or (not has_scale and sorted(found) == sorted(numbers(english_grouping(english))))
+            if not english or not same_numbers:
+                raise ValueError("The English translation is missing or changes a source number")
         runs = layout_number_runs(layout[physical_page]) if physical_page in layout else {}
         for number in found:
             original_numbers.update(runs.get(number) or (number,))
@@ -242,7 +248,7 @@ def verified_claim(document, owned, taxonomy, item):
     statement = compact(item["statement"])
     stated = quantity_numbers(statement, english=True) if used_scale else numbers(statement)
     if not set(stated) <= original_numbers:
-        dated_statement = canonical_dates(statement)
+        dated_statement = canonical_dates(english_grouping(statement))
         dated_numbers = quantity_numbers(dated_statement, english=True) if used_scale else numbers(dated_statement)
         for source_text, has_scale in comparable_text:
             dated_source = canonical_dates(source_text)
