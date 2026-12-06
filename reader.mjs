@@ -294,26 +294,34 @@ const stageColumns = ["Committed", "Planned", "Underway", "Delivered"];
 function renderCompare(params, focus) {
   const domain = index.domains.includes(params.get("domain")) ? params.get("domain") : "";
   const scope = params.get("scope") === "all" ? "all" : "latest";
-  const sort = ["regional", "stage"].includes(params.get("sort")) ? params.get("sort") : "country";
+  const { rows, reference } = compareActionStages(index.countries, index.domains, scope, domain);
+  const requestedSort = params.get("sort");
+  const sort = requestedSort === "stage" || (requestedSort === "regional" && reference.enabled) ? requestedSort : "country";
   optionList(compareForm.elements.domain, "All domains", categoryPairs(index.domains), domain);
   compareForm.elements.scope.value = scope;
+  compareForm.elements.sort.querySelector('[value="regional"]').disabled = !reference.enabled;
   compareForm.elements.sort.value = sort;
-  const { rows, reference } = compareActionStages(index.countries, index.domains, scope, domain);
+  if (focus || $("#compare").hidden) $("#compare-options").open = scope === "all" || sort !== "country";
   const metric = sort === "regional" ? "regional" : "raw";
   if (sort !== "country") rows.sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1) || a.name.localeCompare(b.name, "en"));
-  $("#comparison-summary").textContent = !reference.comparable
-    ? "Peer positions require a domain and the latest NDCs."
-    : reference.enabled
-      ? `${plural(reference.size, "country", "countries")} in this domain meet the latest NDC comparison criteria.`
-      : `${plural(reference.size, "country", "countries")} meet the criteria. Peer positions require at least ${reference.minimumPeers}.`;
-  const columns = ["Country and sources", ...stageColumns, "Underway or delivered", "Peer position"];
+  const sources = scope === "latest" ? "Latest NDCs" : "All PDFs";
+  const cohort = reference.enabled ? ` · ${plural(reference.size, "eligible country", "eligible countries")} for peer comparison`
+    : reference.comparable ? ` · Peer comparison needs ${reference.minimumPeers} eligible countries` : "";
+  const summary = $("#comparison-summary");
+  summary.replaceChildren(
+    node("strong", null, "Underway or delivered"),
+    node("span", null, `Share of staged findings · ${sources}${cohort}`));
+  const columns = ["Country and sources", ...stageColumns, "Underway or delivered", ...(reference.enabled ? ["Peer position"] : [])];
   const head = node("thead", null, node("tr", null, ...columns.map((label) => {
     const cell = node("th", null, label);
     cell.scope = "col";
     return cell;
   })));
-  const rowCell = (label, className, value) => node("td", className,
-    node("span", "comparison-cell-label", label), node("span", null, value));
+  const results = $("#comparison-results");
+  const openCountries = new Set([...results.querySelectorAll(".compact-countries details[open]")].map(({ dataset }) => dataset.country));
+  const compact = node("ul", "compact-countries");
+  compact.setAttribute("aria-label", "Country comparisons");
+  compact.setAttribute("role", "list");
   const body = node("tbody", null, ...rows.map((row) => {
     const hint = [];
     if (row.documents.length === 1) {
@@ -329,32 +337,47 @@ function renderCompare(params, focus) {
     if (row.unstaged) notes.push(`${plural(row.unstaged, "unstaged finding")}`);
     if (row.conflicting) notes.push(`${plural(row.conflicting, "conflicting stage assignment")}`);
     if (row.actions && row.actions < reference.minimumActions) notes.push("Small evidence set");
-    const location = node("th", "comparison-country", anchor(row.name, routeLink(["country", row.id])),
-      node("span", "comparison-source", ...hint), notes.length ? node("span", "comparison-source", notes.join(" · ")) : []);
+    const countryUrl = routeLink(["country", row.id]);
+    const source = node("span", "comparison-source", ...hint);
+    const sourceNotes = notes.length ? node("span", "comparison-source", notes.join(" · ")) : null;
+    const location = node("th", "comparison-country", anchor(row.name, countryUrl), source, sourceNotes ?? []);
     location.scope = "row";
-    const stageCells = actionStages.map((stage, i) => {
-      if (!row.actions) return rowCell(stageColumns[i], "comparison-stage", "—");
-      if (!row.counts[stage]) return rowCell(stageColumns[i], "comparison-stage", "0");
+    const stageValues = actionStages.map((stage, i) => {
+      if (!row.actions) return "—";
+      if (!row.counts[stage]) return "0";
       const count = plural(row.counts[stage], "documented action");
       const link = anchor(formatNumber(row.counts[stage]), routeLink(["evidence"], {
         country: row.id, domain, stage, scope: `score-${scope}`, document: row.documents.length === 1 ? row.documents[0].id : "",
       }));
       link.setAttribute("aria-label", `${count} for ${row.name}, ${stageColumns[i].toLowerCase()}`);
-      return rowCell(stageColumns[i], "comparison-stage", link);
+      return link;
     });
-    const share = row.raw === null ? "—" : node("span", "comparison-share", `${scoreNumber(row.raw)}%`,
-      node("small", null, `${row.advanced} of ${row.actions}`),
-      node("small", null, `${scoreNumber(row.sensitivity[0])}–${scoreNumber(row.sensitivity[1])}% if one changes`));
-    return node("tr", null, location, ...stageCells,
-      rowCell("Underway or delivered", "comparison-average", share),
-      rowCell("Peer position", "comparison-regional", row.regional === null ? "—" : `Percentile ${scoreNumber(row.regional)}`));
+    const percent = row.raw === null ? null : `${scoreNumber(row.raw)}%`;
+    const fraction = `${formatNumber(row.advanced)} of ${formatNumber(row.actions)}`;
+    const sensitivity = row.sensitivity ? `${scoreNumber(row.sensitivity[0])}–${scoreNumber(row.sensitivity[1])}% if one finding changes stage group` : "";
+    const peer = row.regional === null ? null : `Percentile ${scoreNumber(row.regional)}`;
+    const stages = node("dl", "compact-stages", ...stageValues.map((value, i) => node("div", null,
+      node("dt", null, stageColumns[i]), node("dd", null, typeof value === "string" ? value : value.cloneNode(true)))));
+    const label = node("summary", null, node("strong", null, row.name), percent === null
+      ? node("span", "compact-unavailable", "No staged findings")
+      : node("span", "compact-share", node("strong", null, percent), node("small", null, fraction)));
+    const details = node("div", "compact-detail", stages,
+      node("p", "document-meta", [peer, sensitivity].filter(Boolean).join(" · ")),
+      node("div", "compact-source", anchor("Country documents", countryUrl), source.cloneNode(true), sourceNotes?.cloneNode(true) ?? []));
+    const disclosure = node("details", null, label, details);
+    disclosure.dataset.country = row.id;
+    disclosure.open = openCountries.has(row.id);
+    compact.append(node("li", null, disclosure));
+    const share = percent === null ? "—" : node("span", "comparison-share", percent, node("small", null, fraction), node("small", null, sensitivity));
+    return node("tr", null, location, ...stageValues.map((value) => node("td", "comparison-stage", value)),
+      node("td", "comparison-average", share), reference.enabled ? node("td", "comparison-regional", peer ?? "—") : []);
   }));
   const table = node("table", "comparison-table", node("caption", "visually-hidden", "Documented action stage by country"), head, body);
   table.setAttribute("role", "table");
   for (const [selector, role] of [["thead, tbody", "rowgroup"], ["tr", "row"], ["thead th", "columnheader"], ["tbody th", "rowheader"], ["td", "cell"]]) {
     for (const item of table.querySelectorAll(selector)) item.setAttribute("role", role);
   }
-  $("#comparison-results").replaceChildren(table);
+  results.replaceChildren(table, compact);
   show("compare", "compare", "Compare policy stages", focus);
 }
 
@@ -366,6 +389,10 @@ function renderRisk(params, focus) {
   optionList(riskForm.elements.country, "All countries", dashboard.countries.map(({ id, name }) => [id, name]), country);
   optionList(riskForm.elements.hazard, "All hazards", hazards.map(({ id, label }) => [id, label]), hazard);
   optionList(riskForm.elements.type, "All types", categoryPairs(["Concern", "Projection"]), type);
+  if (focus || $("#risk").hidden) $("#risk-options").open = Boolean(type);
+  if (focus) $(".risk-breakdown").open = false;
+  $("#risk-filter-count").textContent = type ? " (1)" : "";
+  $("#risk-reset").hidden = !(country || hazard || type);
   const results = filterRiskEvidence(dashboard, { country, hazard, type });
   const byHazard = new Map();
   const byCountry = new Map();
@@ -393,7 +420,7 @@ function renderRisk(params, focus) {
   $("#download-risk").disabled = !results.length;
   const context = new URLSearchParams({ country, hazard, type, scope: "risk", page: current > 1 ? current : "" });
   $("#risk-list").replaceChildren(...results.slice(first, last).map(({ entry }) => evidenceItem(entry, context)));
-  if (!results.length) $("#risk-list").append(node("p", "notice", "No evidence matches these filters. Choose a different hazard or country."));
+  if (!results.length) $("#risk-list").append(node("p", "notice", "No findings match. Try a different filter or clear all filters."));
   const pages = $("#risk-pages");
   const link = (n, label) => anchor(label, routeLink(["risk"], { country, hazard, type, page: n > 1 ? n : "" }), "button secondary");
   pages.hidden = total <= 1;
