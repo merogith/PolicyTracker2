@@ -93,10 +93,13 @@ def check_pages(expected, returned):
 
 def numbers(text):
     text = unicodedata.normalize("NFKC", text)
+    text = text.replace("−", "-").replace("٫", ".").replace("٬", ",")
+    text = re.sub(r"\b(to|from|by|in)(?=[-+]?\d)", r"\1 ", text, flags=re.I)
     text = re.sub(r"(?<![\w.,+−-])([12]\d{3})\s*[-–—]\s*([12]\d{3})(?!\w|[.,]\d|[ \t]*(?:[%‰°]|(?:kg|g|ha|km|[kmg]?t|[kmg]?wh|ton(?:ne)?s?)\b))",
                   lambda match: f"{match[1]} to {match[2]}" if match[1] <= match[2] else match[0], text, flags=re.I)
-    text = re.sub(r"(?<=\d)[\u00a0\u202f ](?=\d{3}(?!\d))", "", text)
-    text = text.replace("−", "-").replace("٫", ".").replace("٬", ",")
+    text = re.sub(r"(?<![\w.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)", lambda match: "".join(match[0].split()), text)
+    text = re.sub(r"(?<![\w.,])\d{1,3}(?:,\d{3})+\.\d+(?![.,\d])", lambda match: match[0].replace(",", ""), text)
+    text = re.sub(r"(?<![\w.,])\d{1,3}(?:\.\d{3})+,\d+(?![.,\d])", lambda match: match[0].replace(".", ""), text)
     return [s.replace(",", ".") for s in re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)*", text)]
 
 

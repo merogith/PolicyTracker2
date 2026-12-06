@@ -66,11 +66,26 @@ def batch_sections(questions, document, limit, one_page=False):
         yield group
 
 
+PAGE_REFERENCES = re.compile(r"\b(?:pages?|pp?\.)\s*(\d+(?:\s*(?:[,–—-]|\band\b)\s*\d+)*)", re.I)
+
+
+def referenced_pages(questions):
+    pages = set()
+    for q in questions:
+        if not q.get("previousReview"):
+            continue
+        for reference in PAGE_REFERENCES.findall(q["reason"] + " " + q["previousReview"]):
+            pages.update(int(n) for n in re.findall(r"\d+", reference))
+            for start, stop in re.findall(r"(\d+)\s*[-–—]\s*(\d+)", reference):
+                if 0 < int(stop) - int(start) <= 8:
+                    pages.update(range(int(start), int(stop) + 1))
+    return pages
+
+
 def batch_input(document, edition, questions, taxonomy):
     owned = {q["page"] for q in questions}
     context = {n for page in owned for n in (page - 1, page + 1) if 1 <= n <= len(document["pages"])} - owned
-    references = {int(n) for question in questions if question.get("previousReview")
-                  for n in re.findall(r"\bpage\s+(\d+)\b", question["reason"] + " " + question["previousReview"], re.I)}
+    references = referenced_pages(questions)
     if any(re.search(r"\bparagraph 1\b", q.get("previousReview", ""), re.I) for q in questions):
         references.update((1, 2))
     context.update(n for n in references if 1 <= n <= len(document["pages"]) and n not in owned)
@@ -206,7 +221,7 @@ def resolve_with_evidence(document, edition, questions, taxonomy, folder, images
         proposal_prompt += instruction
         review_prompt += instruction
     if any("tableLayout" in page for page in payload["pages"]):
-        instruction = " A page's tableLayout is an alternate exact rendering of the original text that retains relative column placement. Use it to disambiguate cells. You may quote exact contiguous spans from this layout, or quote the row and its labels as separate exact spans. Preserve the decimal separator used in the original number."
+        instruction = " A page's tableLayout is an alternate exact rendering of the original text that retains relative column placement. Use it to disambiguate cells. Quote exact contiguous spans from this layout, or quote the row and its labels as separate exact spans. Keep the source's separator in quotes. In the English finding, use a decimal point when the source establishes its comma is decimal, and keep the stated unit and scale."
         proposal_prompt += instruction
         review_prompt += instruction
     if images:

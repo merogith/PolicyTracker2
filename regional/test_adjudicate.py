@@ -1,9 +1,13 @@
 import unittest
 
-from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, remaining_questions
+from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, referenced_pages, remaining_questions
 
 
 class AdjudicationTest(unittest.TestCase):
+    def test_follow_up_can_retrieve_several_referenced_physical_pages(self):
+        questions = [{"reason": "Check PDF pp. 6–8 and 13.", "previousReview": "Physical pages 21 and 23 were missing."}]
+        self.assertEqual(referenced_pages(questions), {6, 7, 8, 13, 21, 23})
+
     def test_questions_only_include_public_flags_and_deduplicate(self):
         reports = [{"issues": [{"page": 1, "reason": "Check the baseline."}, {"page": 2, "reason": "Already resolved."},
                                {"page": 1, "reason": "Check the baseline."}]}]

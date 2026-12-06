@@ -20,6 +20,12 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numbers("Average gains were 0.5 per cent in 1995 -2018."), ["0.5", "1995", "2018"])
         self.assertEqual(numbers("Baseline 2021 -1480 kg; change −0.008."), ["2021", "-1480", "-0.008"])
 
+    def test_numeric_check_keeps_adjacent_decimal_cells_and_years_separate(self):
+        self.assertEqual(numbers("2025 299,595 971,247"), ["2025", "299.595", "971.247"])
+        self.assertEqual(numbers("1 977,65 577,06 1 400,59"), ["1977.65", "577.06", "1400.59"])
+        self.assertEqual(numbers("1,977.65 and 1.400,59"), ["1977.65", "1400.59"])
+        self.assertEqual(numbers("from 7,975 hectares in 2022 to10,775 ha"), ["7.975", "2022", "10.775"])
+
     def test_layout_disambiguates_collapsed_finance_columns(self):
         text = "Annual funding in lei\n160 000 320 000"
         doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": text}]}
