@@ -38,6 +38,19 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numbers("Change of up to 5.3°C (4.6 -6.0°C) by 2100"), ["5.3", "4.6", "6.0", "2100"])
         self.assertEqual(numbers("Temperatures (-7.0 -6.0°C)"), ["-7.0", "-6.0"])
 
+    def test_numeric_check_preserves_the_visible_superscript_degree(self):
+        self.assertEqual(numbers("(0,3-0,43 ⁰С за 10 лет), (0,10-0,14 ⁰С за 10 лет)"),
+                         ["0.3", "0.43", "10", "0.10", "0.14", "10"])
+        self.assertEqual(numbers("−34,2⁰С; 40 ⁰C (104⁰F); 0°C; 490C"), ["-34.2", "40", "104", "0", "490"])
+
+    def test_numeric_check_preserves_the_written_sign_of_a_temperature(self):
+        self.assertEqual(numbers("минус 34,2°С; minus 40 °F; 0°C; 10 minus 4"), ["-34.2", "-40", "0", "10", "4"])
+
+    def test_numeric_check_handles_inline_water_and_precipitation_ranges(self):
+        self.assertEqual(numbers("ресурсы сократятся на 7 -8 км3; до 300 -550 мм; up to 2.7 -3.0 m³"),
+                         ["7", "8", "300", "550", "2.7", "3.0"])
+        self.assertEqual(numbers("Temperature series 7 -8; relative elevation 7 -8 mm"), ["7", "-8", "7", "-8"])
+
     def test_numeric_check_ignores_ndc_edition_names_and_keeps_real_quantities(self):
         self.assertEqual(numbers("NDC3.0 says 1990"), ["1990"])
         self.assertEqual(numbers("The NDC 3.0 sets a 15% target"), ["15"])

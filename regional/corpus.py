@@ -92,12 +92,17 @@ def check_pages(expected, returned):
 
 
 def numbers(text):
+    # Some original PDFs use a superscript zero for the degree sign.
+    text = re.sub(r"(?<=\d)([ \t]*)⁰(?=[CFС](?!\w))", r"\1°", text)
     text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\b(?:minus|минус)\s+(?=\d+(?:[.,]\d+)?\s*°[CFС](?!\w))", "-", text, flags=re.I)
     text = re.sub(r"\bNDC\s*[1-9]\.0\b(?!\s*(?:[%°]|percent\b|per\s+cent\b|thousand\b|million\b|billion\b))", "NDC", text, flags=re.I)
     text = text.replace("−", "-").replace("٫", ".").replace("٬", ",")
     text = re.sub(r"\b(km|км)[ \t]([23])(?=[ \t]*[,.;)])", r"\1\2", text, flags=re.I)
     text = re.sub(r"\((\d+[.,]\d+)[ \t]*-[ \t]*(\d+[.,]\d+)(?=[ \t]*°[CFС])", r"(\1 to \2", text, flags=re.I)
     text = re.sub(r"\b(to|from|by|in)(?=[-+]?\d)", r"\1 ", text, flags=re.I)
+    text = re.sub(r"\b((?:to|by|на|до)\s+\d+(?:[.,]\d+)?)\s+-(?=\d+(?:[.,]\d+)?\s+(?:mm|мм|(?:km|км|m|м)3)\b)",
+                  r"\1 to ", text, flags=re.I)
     text = re.sub(r"(?<![\w.,+−-])([12]\d{3})\s*[-–—]\s*([12]\d{3})(?!\w|[.,]\d|[ \t]*(?:[%‰°]|(?:kg|g|ha|km|[kmg]?t|[kmg]?wh|ton(?:ne)?s?)\b))",
                   lambda match: f"{match[1]} to {match[2]}" if match[1] <= match[2] else match[0], text, flags=re.I)
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)", lambda match: "".join(match[0].split()), text)
