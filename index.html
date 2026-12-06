@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse national climate and disaster risk policies and trace evidence to the page in the original document.">
-  <meta name="theme-color" content="#142d38">
+  <meta name="theme-color" content="#ffffff">
   <title>Regional Policy Tracker</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./reader.css">
@@ -16,12 +16,10 @@
     <div class="wrap top-inner">
       <a class="brand" href="#region"><span class="brand-mark" aria-hidden="true"></span>Policy Tracker</a>
       <nav class="nav" aria-label="Main">
-        <a href="#region" data-nav="region">Overview</a>
+        <a href="#region" data-nav="region">Countries</a>
+        <a href="#evidence" data-nav="evidence">Evidence</a>
         <a href="#compare" data-nav="compare">Compare</a>
         <a href="#risk" data-nav="risk">Risks</a>
-        <a href="#evidence" data-nav="evidence">Evidence</a>
-        <a href="#method" data-nav="method">Methodology</a>
-        <a href="#intake" data-nav="intake">Add documents</a>
       </nav>
     </div>
   </header>
@@ -32,26 +30,22 @@
         <div class="wrap masthead-inner">
           <div>
             <h1 id="region-heading" tabindex="-1">Climate and disaster risk policy</h1>
-            <p>Explore national policy documents from Europe and Central Asia and trace each finding to its original page.</p>
-            <a class="button primary" href="#evidence">Search evidence</a>
+            <p>Europe and Central Asia</p>
           </div>
           <dl id="region-counts" class="metrics" hidden></dl>
         </div>
       </div>
       <div class="wrap body-section">
-        <div id="regional-dashboard" class="dashboard-grid" hidden></div>
         <div class="section-heading">
-          <div>
-            <h2>Countries</h2>
-            <p>Choose a country to see its documents and evidence coverage.</p>
-          </div>
+          <h2>Country directory</h2>
           <label class="field country-search" id="country-search-label" hidden>
-            Find a country
-            <input id="country-search" type="search" placeholder="Country name or code" autocomplete="off" aria-controls="country-list">
+            <span class="visually-hidden">Find a country</span>
+            <input id="country-search" type="search" placeholder="Find a country" autocomplete="off" aria-controls="country-list">
           </label>
         </div>
         <div id="region-status" class="muted" role="status">Loading the country catalogue…</div>
         <ul id="country-list" class="country-grid" aria-label="Countries"></ul>
+        <div id="regional-dashboard" class="dashboard-grid" hidden></div>
         <noscript><p>Browse the <a href="./catalog.json">country and evidence catalogue</a> as JSON, or enable JavaScript to search and filter the reader.</p></noscript>
       </div>
     </section>
@@ -59,13 +53,14 @@
     <section id="country" data-screen class="wrap body-section" hidden></section>
 
     <section id="compare" data-screen class="wrap body-section" aria-labelledby="compare-heading" hidden>
-      <h1 id="compare-heading" tabindex="-1">Compare policy stages</h1>
-      <p class="lead">Compare documented commitments, plans, work underway and reported delivery by country and domain.</p>
-      <p class="view-switch"><a href="#outcomes">Compare emissions trends</a></p>
+      <div class="screen-heading">
+        <h1 id="compare-heading" tabindex="-1">Compare policy stages</h1>
+        <a class="button secondary" href="#outcomes">Emissions trends</a>
+      </div>
       <form id="compare-form" class="comparison-controls" aria-label="Compare policy stages">
         <label class="field">Domain <select name="domain"></select></label>
         <label class="field">Source set
-          <select name="scope"><option value="latest">Latest NDC</option><option value="all">All supplied PDFs</option></select>
+          <select name="scope"><option value="latest">Latest NDC</option><option value="all">All PDFs</option></select>
         </label>
         <label class="field">Order
           <select name="sort"><option value="country">Country name</option><option value="regional">Peer position</option><option value="stage">Reported implementation share</option></select>
@@ -83,19 +78,22 @@
     </section>
 
     <section id="risk" data-screen class="wrap body-section" aria-labelledby="risk-heading" hidden>
-      <h1 id="risk-heading" tabindex="-1">Climate risk evidence</h1>
-      <p class="lead">Trace documented hazards, impacts and vulnerabilities to the policies that describe them.</p>
-      <p class="view-switch"><a id="risk-index-link" href="#risk-index">View disaster risk indicators</a></p>
+      <div class="screen-heading">
+        <h1 id="risk-heading" tabindex="-1">Climate risk evidence</h1>
+        <a class="button secondary" id="risk-index-link" href="#risk-index">Disaster risk indicators</a>
+      </div>
       <form id="risk-form" class="comparison-controls" aria-label="Filter climate risk evidence">
         <label class="field">Country <select name="country"></select></label>
         <label class="field">Hazard <select name="hazard"></select></label>
         <label class="field">Claim type <select name="type"></select></label>
       </form>
-      <button id="jump-risk-results" class="button secondary risk-jump" type="button">Jump to findings</button>
-      <div id="risk-dashboard" class="dashboard-grid"></div>
+      <details class="risk-breakdown">
+        <summary>Findings by hazard and country</summary>
+        <div id="risk-dashboard" class="dashboard-grid"></div>
+      </details>
       <div class="results-toolbar">
         <p id="risk-status" class="result-count" role="status" tabindex="-1"></p>
-        <button id="download-risk" class="button secondary download" type="button" disabled>Download risk evidence</button>
+        <button id="download-risk" class="button secondary download" type="button" disabled>Download CSV</button>
       </div>
       <div id="risk-list" class="evidence-list"></div>
       <nav id="risk-pages" class="pagination" aria-label="Risk evidence pages" hidden></nav>
@@ -103,7 +101,6 @@
 
     <section id="indicators" data-screen class="wrap body-section" aria-labelledby="indicators-heading" hidden>
       <h1 id="indicators-heading" tabindex="-1">Regional indicators</h1>
-      <p id="indicator-description" class="lead"></p>
       <p class="view-switch"><a id="indicator-back" href="#compare">Compare policy stages</a></p>
       <form id="indicator-form" class="comparison-controls" aria-label="Filter regional indicators" hidden>
         <label class="field">Country <select name="country"></select></label>
@@ -116,25 +113,30 @@
     </section>
 
     <section id="evidence" data-screen class="wrap body-section" aria-labelledby="evidence-heading" hidden>
-      <h1 id="evidence-heading" tabindex="-1">Evidence explorer</h1>
-      <p class="lead">Find evidence by country, topic, or text.</p>
+      <h1 id="evidence-heading" tabindex="-1">Evidence</h1>
       <form id="evidence-form" class="filters" role="search" aria-label="Search evidence">
-        <label class="field evidence-search">Search text
-          <input name="q" type="search" placeholder="For example, flood risk" autocomplete="off" maxlength="200" aria-describedby="search-help">
+        <label class="field evidence-search"><span class="visually-hidden">Search text</span>
+          <input name="q" type="search" placeholder="Search findings and quotes" autocomplete="off" maxlength="200">
         </label>
-        <label class="field">Country <select name="country"></select></label>
-        <label class="field">Domain <select name="domain"></select></label>
-        <label class="field">Claim type <select name="type"></select></label>
-        <label class="field">Action stage <select name="stage"></select></label>
-        <label class="field" id="source-filter">Record type <select name="source"></select></label>
-        <p id="search-help" class="search-help">Search matches every word across statements, quoted text and source titles. Accents and case are ignored.</p>
+        <div class="evidence-filters">
+          <label class="field">Country <select name="country"></select></label>
+          <label class="field">Domain <select name="domain"></select></label>
+        </div>
+        <details id="advanced-filters">
+          <summary>More filters<span id="advanced-filter-count"></span></summary>
+          <div class="advanced-fields">
+            <label class="field">Claim type <select name="type"></select></label>
+            <label class="field">Action stage <select name="stage"></select></label>
+            <label class="field" id="source-filter">Record type <select name="source"></select></label>
+          </div>
+        </details>
         <button type="submit" class="button solid search-button">Search</button>
       </form>
       <div class="results-toolbar">
         <p id="evidence-status" role="status" class="result-count"></p>
-        <div id="evidence-scope" class="scope"></div>
         <a href="#evidence" id="clear-filters" hidden>Clear filters</a>
-        <button id="download-results" class="button secondary download" type="button" title="Download all matching results as CSV" disabled>Download results</button>
+        <button id="download-results" class="button secondary download" type="button" title="Download all matching results as CSV" disabled>Download CSV</button>
+        <div id="evidence-scope" class="scope"></div>
       </div>
       <div id="evidence-list" class="evidence-list"></div>
       <nav id="evidence-pages" class="pagination" aria-label="Evidence pages" hidden></nav>
@@ -144,9 +146,7 @@
 
     <section id="method" data-screen class="wrap body-section prose" aria-labelledby="method-heading">
       <h1 id="method-heading" tabindex="-1">Methodology</h1>
-      <p class="lead">The tracker lets readers inspect what each supplied document says about climate and disaster risk policy.</p>
-
-      <h2>What the catalogue contains</h2>
+      <h2>Catalogue</h2>
       <dl class="definitions">
         <dt>Policy documents</dt>
         <dd>Original PDFs in the current collection. A country can have several editions or different document types. Document notes identify joint submissions and other differences in scope where relevant.</dd>
@@ -182,20 +182,16 @@
       <h2>Independent indicators</h2>
       <p>The historical emissions view indexes estimates from the same Climate Watch sector series to 2015. The disaster risk view uses published INFORM scores and fixes the set of countries used in the regional trend. Missing values are displayed as gaps.</p>
       <p><a href="#outcomes">Compare emissions trends</a> · <a href="#risk-index">View disaster risk indicators</a></p>
-      <p><a href="#compare">Compare documented action stages by country and domain.</a></p>
       <p><a href="./catalog.json">View the catalogue as JSON</a></p>
     </section>
 
     <section id="intake" data-screen class="wrap body-section prose" aria-labelledby="intake-heading">
       <h1 id="intake-heading" tabindex="-1">Add documents</h1>
-      <p class="lead">Use the local intake to drop PDFs, choose a country and run source analysis on your own computer.</p>
-      <h2>Start the local intake</h2>
-      <p>On Windows, <a href="https://github.com/merogith/PolicyTracker2/archive/refs/heads/main.zip">download and extract the source ZIP</a>, then double-click <strong>Open regional workspace.cmd</strong>.</p>
-      <p>You can also run the command below from the project directory, then open the uploader in your browser.</p>
+      <p class="lead">Upload and analyse PDFs in your local workspace.</p>
+      <p>On Windows, <a href="https://github.com/merogith/PolicyTracker2/archive/refs/heads/main.zip">download the source ZIP</a>, extract it and run <strong>Open regional workspace.cmd</strong>. With the dependencies installed, you can also run this from the project directory:</p>
       <pre><code>python -m regional.intake</code></pre>
       <p><a class="button solid" href="http://127.0.0.1:8765/">Open local intake</a></p>
-      <p>Use the resulting local report to inspect the text, extracted claims and citations. The public catalogue is a published snapshot.</p>
-      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#local-document-intake">Open the local setup instructions</a> · <a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#private-browser-intake">Set up private browser intake</a></p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#local-document-intake">Local setup</a> · <a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#private-browser-intake">Private browser setup</a></p>
     </section>
 
     <section id="unavailable" data-screen class="wrap body-section prose" hidden></section>
@@ -203,9 +199,12 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Regional Policy Tracker</span>
       <span id="catalog-date"></span>
-      <a href="./snapshot.html">Open previous dashboard</a>
+      <nav aria-label="Resources">
+        <a href="#method" data-nav="method">Methodology</a>
+        <a href="#intake" data-nav="intake">Add documents</a>
+        <a href="./snapshot.html">Previous dashboard</a>
+      </nav>
     </div>
   </footer>
 </body>
