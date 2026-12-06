@@ -1,12 +1,49 @@
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
+from types import SimpleNamespace
 from unittest.mock import patch
 
-from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, referenced_pages, remaining_questions, resolve_batch
+from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, physical_layout, referenced_pages, remaining_questions, resolve_batch
 
 
 class AdjudicationTest(unittest.TestCase):
+    def test_layout_reads_serialize_access_to_a_shared_pdf_reader(self):
+        order = []
+        entered = Event()
+        second_requested = Event()
+        second_entered = Event()
+
+        def first_page(**_):
+            entered.set()
+            second_requested.wait(2)
+            second_entered.wait(.2)
+            order.append("first done")
+            return "first page"
+
+        def second_page(**_):
+            order.append("second entered")
+            second_entered.set()
+            return "second page"
+
+        def request_second():
+            second_requested.set()
+            return physical_layout(Path("shared-reader-fixture.pdf"), 2)
+
+        reader = SimpleNamespace(pages=[SimpleNamespace(extract_text=first_page), SimpleNamespace(extract_text=second_page)])
+        physical_layout.cache_clear()
+        try:
+            with patch("regional.adjudicate.open_original", return_value=reader), ThreadPoolExecutor(max_workers=2) as pool:
+                first = pool.submit(physical_layout, Path("shared-reader-fixture.pdf"), 1)
+                self.assertTrue(entered.wait(2))
+                second = pool.submit(request_second)
+                self.assertEqual([first.result(3), second.result(3)], ["first page", "second page"])
+            self.assertEqual(order, ["first done", "second entered"])
+        finally:
+            physical_layout.cache_clear()
+
     def test_follow_up_can_retrieve_several_referenced_physical_pages(self):
         questions = [{"reason": "Check PDF pp. 6–8 and 13.", "previousReview": "Physical pages 21 and 23 were missing."}]
         self.assertEqual(referenced_pages(questions), {6, 7, 8, 13, 21, 23})

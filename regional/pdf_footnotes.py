@@ -41,9 +41,9 @@ def numeric_footnotes(chars, reference_numbers):
 
 
 def original_number(token, glyphs, reference_numbers):
-    for length in range(1, min(4, len(token))):
+    for length in range(1, len(token)):
         suffix = token[-length:]
-        if suffix not in reference_numbers:
+        if not re.fullmatch(r"\d{1,3}(?:,\d{1,3})*", suffix) or not set(suffix.split(",")) <= reference_numbers:
             continue
         number, marker = glyphs[:-length], glyphs[-length:]
         size = median(g["size"] for g in number)

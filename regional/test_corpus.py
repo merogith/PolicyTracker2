@@ -33,6 +33,11 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numbers("1,977.65 and 1.400,59"), ["1977.65", "1400.59"])
         self.assertEqual(numbers("from 7,975 hectares in 2022 to10,775 ha"), ["7.975", "2022", "10.775"])
 
+    def test_numeric_check_distinguishes_detached_units_and_temperature_ranges(self):
+        self.assertEqual(numbers("448,9 тыс. км 2, всего 2 области"), ["448.9", "2"])
+        self.assertEqual(numbers("Change of up to 5.3°C (4.6 -6.0°C) by 2100"), ["5.3", "4.6", "6.0", "2100"])
+        self.assertEqual(numbers("Temperatures (-7.0 -6.0°C)"), ["-7.0", "-6.0"])
+
     def test_numeric_check_ignores_ndc_edition_names_and_keeps_real_quantities(self):
         self.assertEqual(numbers("NDC3.0 says 1990"), ["1990"])
         self.assertEqual(numbers("The NDC 3.0 sets a 15% target"), ["15"])
@@ -102,6 +107,16 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numeric_footnotes(marks, {"17", "18"}), {"444,99017": "444,990", "423,18118": "423,181"})
         self.assertEqual(numeric_footnotes(marks, {"18"}), {"423,18118": "423,181"})
 
+    def test_multiple_numeric_footnotes_require_all_raised_markers(self):
+        def glyphs(text, x, y, size):
+            return [{"text": ch, "x0": x + i * size / 2, "x1": x + (i + 1) * size / 2,
+                     "y0": y, "size": size} for i, ch in enumerate(text)]
+
+        marks = glyphs("1948.", 0, 20, 12) + glyphs("9,10", 30, 25, 7)
+        self.assertEqual(numeric_footnotes(marks, {"9", "10"}), {"1948.9,10": "1948"})
+        self.assertEqual(numeric_footnotes(marks, {"10"}), {})
+        self.assertEqual(numeric_footnotes(glyphs("1948.9,10", 0, 20, 12), {"9", "10"}), {})
+
     def test_scaled_translation_preserves_the_original_quantity(self):
         text = "Восстановление 10 тыс. га к 2030 году."
         doc = {"id": "edition", "language": "Russian", "pages": [{"page": 1, "text": text}]}
@@ -130,6 +145,20 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(layout[span["start"]:span["end"]], span["originalExcerpt"])
         claim["citations"][0]["quote"] = "Energy savings 20 42"
         with self.assertRaisesRegex(ValueError, "Quote differs"):
+            verified_claim(doc, {1}, labels, claim)
+
+    def test_exact_aligned_row_preserves_three_digit_cells(self):
+        plain, layout = "Energy sector 127,2 134 115 119", "Energy sector     127,2     134     115     119"
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": plain}], "pdfLayout": {1: layout}}
+        labels = {"domains": ["Energy"], "types": ["Projection"], "stages": []}
+        claim = {"type": "Projection", "domains": ["Energy"], "stage": "", "page": 1,
+                 "statement": "Energy-sector emissions are projected at 115 and 119.",
+                 "citations": [{"page": 1, "quote": layout, "english": ""}]}
+        span = verified_claim(doc, {1}, labels, claim)["evidence"][0]
+        self.assertEqual(span["textOrigin"], "PDF table layout")
+        self.assertEqual(layout[span["start"]:span["end"]], span["originalExcerpt"])
+        claim["statement"] = "Energy-sector emissions are projected at 115119."
+        with self.assertRaisesRegex(ValueError, "number"):
             verified_claim(doc, {1}, labels, claim)
 
     def test_source_can_span_pages_and_detects_changed_numbers(self):

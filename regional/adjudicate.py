@@ -13,6 +13,7 @@ from collections import defaultdict, deque
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
@@ -385,10 +386,15 @@ def open_original(pdf):
     return PdfReader(pdf)
 
 
+_layout_reader_lock = Lock()
+
+
 @lru_cache(maxsize=256)
 def physical_layout(pdf, page):
     try:
-        return open_original(pdf).pages[page - 1].extract_text(extraction_mode="layout") or ""
+        # Cached pages share the reader's seekable stream.
+        with _layout_reader_lock:
+            return open_original(pdf).pages[page - 1].extract_text(extraction_mode="layout") or ""
     except (OSError, PdfReadError, ValueError):
         return ""
 

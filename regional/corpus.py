@@ -95,6 +95,8 @@ def numbers(text):
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"\bNDC\s*[1-9]\.0\b(?!\s*(?:[%°]|percent\b|per\s+cent\b|thousand\b|million\b|billion\b))", "NDC", text, flags=re.I)
     text = text.replace("−", "-").replace("٫", ".").replace("٬", ",")
+    text = re.sub(r"\b(km|км)[ \t]([23])(?=[ \t]*[,.;)])", r"\1\2", text, flags=re.I)
+    text = re.sub(r"\((\d+[.,]\d+)[ \t]*-[ \t]*(\d+[.,]\d+)(?=[ \t]*°[CFС])", r"(\1 to \2", text, flags=re.I)
     text = re.sub(r"\b(to|from|by|in)(?=[-+]?\d)", r"\1 ", text, flags=re.I)
     text = re.sub(r"(?<![\w.,+−-])([12]\d{3})\s*[-–—]\s*([12]\d{3})(?!\w|[.,]\d|[ \t]*(?:[%‰°]|(?:kg|g|ha|km|[kmg]?t|[kmg]?wh|ton(?:ne)?s?)\b))",
                   lambda match: f"{match[1]} to {match[2]}" if match[1] <= match[2] else match[0], text, flags=re.I)
@@ -189,6 +191,9 @@ def verified_claim(document, owned, taxonomy, item):
     page = item["page"]
     if type(page) is not int or page not in owned or not item["citations"]:
         raise ValueError("Each finding needs an owned physical page and supporting citations")
+    statement = compact(item["statement"])
+    if not statement:
+        raise ValueError("Each finding needs a statement")
     if item["type"] not in taxonomy["types"] or item["stage"] not in ["", *taxonomy["stages"]]:
         raise ValueError("Unsupported information type or delivery stage")
     if not item["domains"] or not set(item["domains"]) <= set(taxonomy["domains"]):
@@ -220,14 +225,22 @@ def verified_claim(document, owned, taxonomy, item):
                     "englishExcerpt": cited_finding["english"], "start": 0, "end": len(quote), "visualDigest": digest}
         else:
             origin = source_page.get("textOrigin")
-            try:
-                row = anchor_claims(document, [cited_finding])[0]
-            except ValueError:
-                if physical_page not in layout:
-                    raise
-                row = anchor_claims({**document, "pages": [{"page": physical_page, "text": layout[physical_page]}]}, [cited_finding])[0]
+            quote = citation["quote"].strip()
+            page_layout = layout.get(physical_page, "")
+            if re.search(r"(?<=\S)[ \t]{2,}(?=\S)", quote) and quote in page_layout:
+                start = page_layout.index(quote)
+                span = {"documentId": document["id"], "page": physical_page, "originalExcerpt": quote,
+                        "englishExcerpt": cited_finding["english"], "start": start, "end": start + len(quote)}
                 origin = PDF_LAYOUT
-            span = row["evidence"][0]
+            else:
+                try:
+                    row = anchor_claims(document, [cited_finding])[0]
+                except ValueError:
+                    if physical_page not in layout:
+                        raise
+                    row = anchor_claims({**document, "pages": [{"page": physical_page, "text": page_layout}]}, [cited_finding])[0]
+                    origin = PDF_LAYOUT
+                span = row["evidence"][0]
         source_text = numbers_without_footnotes(span["originalExcerpt"], document.get("numericFootnotes", {}).get(physical_page, {}))
         has_scale = language == "russian" and bool(SCALED_QUANTITY.search(source_text) or SCALED_QUANTITY.search(english))
         comparable_text.append((source_text, has_scale))
@@ -245,7 +258,6 @@ def verified_claim(document, owned, taxonomy, item):
             span["textOrigin"] = origin
         evidence[citation_key(span)] = span
     evidence = list(evidence.values())
-    statement = compact(item["statement"])
     stated = quantity_numbers(statement, english=True) if used_scale else numbers(statement)
     if not set(stated) <= original_numbers:
         dated_statement = canonical_dates(english_grouping(statement))
