@@ -42,6 +42,7 @@ READER_ASSETS = {
     "/reader/reader.mjs": ("reader.mjs", "text/javascript; charset=utf-8"),
     "/reader/catalog-reader.mjs": ("catalog-reader.mjs", "text/javascript; charset=utf-8"),
     "/reader/action-scores.mjs": ("action-scores.mjs", "text/javascript; charset=utf-8"),
+    "/reader/dashboard-data.mjs": ("dashboard-data.mjs", "text/javascript; charset=utf-8"),
 }
 COUNTRY_ALIASES = {"KGZ": ("Kyrgyz Republic",), "MDA": ("Moldova", "Republic of Moldova"), "TUR": ("Turkey",)}
 POLICY_TITLES = {
@@ -375,6 +376,7 @@ class IntakeServer(ThreadingHTTPServer):
             **known, "id": job["documentId"], "countryId": job["country"], "title": job["title"], "kind": job["kind"],
             "sha256": digest, "pages": known.get("pages", len(pages)), "url": f"{prefix}/original.pdf",
             "sourceUrl": job.get("sourceUrl"), "language": job.get("language"), "submitted": job.get("issuedDate"),
+            "claims": [], "reviewRedirects": {},
         }
         projection = {key: self.reader_catalog[key] for key in ("domains", "types", "stages")}
         projection["countries"] = [{"documents": [document]}]

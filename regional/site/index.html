@@ -16,8 +16,9 @@
     <div class="wrap top-inner">
       <a class="brand" href="#region"><span class="brand-mark" aria-hidden="true"></span>Policy Tracker</a>
       <nav class="nav" aria-label="Main">
-        <a href="#region" data-nav="region">Region</a>
+        <a href="#region" data-nav="region">Overview</a>
         <a href="#compare" data-nav="compare">Compare</a>
+        <a href="#risk" data-nav="risk">Risks</a>
         <a href="#evidence" data-nav="evidence">Evidence</a>
         <a href="#method" data-nav="method">Methodology</a>
         <a href="#intake" data-nav="intake">Add documents</a>
@@ -38,6 +39,7 @@
         </div>
       </div>
       <div class="wrap body-section">
+        <div id="regional-dashboard" class="dashboard-grid" hidden></div>
         <div class="section-heading">
           <div>
             <h2>Countries</h2>
@@ -65,18 +67,36 @@
           <select name="scope"><option value="latest">Latest NDC</option><option value="all">All supplied PDFs</option></select>
         </label>
         <label class="field">Order
-          <select name="sort"><option value="country">Country name</option><option value="regional">Regional score</option><option value="stage">Average action stage</option></select>
+          <select name="sort"><option value="country">Country name</option><option value="regional">Peer position</option><option value="stage">Reported implementation share</option></select>
         </label>
       </form>
       <p class="comparison-summary" id="comparison-summary" role="status"></p>
       <div id="comparison-results"></div>
       <details class="taxonomy-guide comparison-method">
         <summary>How the scores work</summary>
-        <p>Commitment earns 25 points, planned action 50, underway 75 and reported delivery 100. A domain’s average uses each distinct documented action once. The all-domain score gives equal weight to domains with documented actions. The stage counts link to the cited evidence.</p>
-        <p>The regional score compares the average action stage with the mean and spread of the eligible countries in the same domain and source set. The mean maps to 50. Joint submissions appear with their own documentary scores. They sit outside the national reference.</p>
-        <p>These scores describe stages recorded in the supplied documents. An edition can still have editorial questions after all pages have been examined. The rows show those questions and the source set used.</p>
+        <p>Reported implementation share is the percentage of distinct staged findings classed as underway or delivered. The four counts link to the exact findings that contribute. Unstaged and conflicting records sit outside the denominator.</p>
+        <p>Peer position uses the same domain across the latest national NDCs in the collection. It requires five staged findings for a country and five eligible countries. It uses the percentage of peers below a country plus half the share tied with it. Joint submissions and partial page reviews are shown separately.</p>
+        <p>The range shows how much the share could move if one finding changed between the two stage groups. The share reflects the supplied documents. National progress needs separate indicators and measurements over time.</p>
         <p><a href="#method">Read the methodology</a></p>
       </details>
+    </section>
+
+    <section id="risk" data-screen class="wrap body-section" aria-labelledby="risk-heading" hidden>
+      <h1 id="risk-heading" tabindex="-1">Climate risk evidence</h1>
+      <p class="lead">Trace documented hazards, impacts and vulnerabilities to the policies that describe them.</p>
+      <form id="risk-form" class="comparison-controls" aria-label="Filter climate risk evidence">
+        <label class="field">Country <select name="country"></select></label>
+        <label class="field">Hazard <select name="hazard"></select></label>
+        <label class="field">Claim type <select name="type"></select></label>
+      </form>
+      <button id="jump-risk-results" class="button secondary risk-jump" type="button">Jump to findings</button>
+      <div id="risk-dashboard" class="dashboard-grid"></div>
+      <div class="results-toolbar">
+        <p id="risk-status" class="result-count" role="status" tabindex="-1"></p>
+        <button id="download-risk" class="button secondary download" type="button" disabled>Download risk evidence</button>
+      </div>
+      <div id="risk-list" class="evidence-list"></div>
+      <nav id="risk-pages" class="pagination" aria-label="Risk evidence pages" hidden></nav>
     </section>
 
     <section id="evidence" data-screen class="wrap body-section" aria-labelledby="evidence-heading" hidden>
@@ -136,6 +156,13 @@
       <h2>How to interpret coverage</h2>
       <p>Counts describe the supplied documents and current extraction. A missing document or an empty result may reflect the collection, available page text, or the search filters. Domains can overlap when several tags apply to one record.</p>
       <p>Reported stages reflect the policy document’s own language. Implementation and impact require independent verification. Source quotations use physical PDF pages, which may differ from printed page numbers.</p>
+      <h2>Comparing policy stages</h2>
+      <p>The reported implementation share measures how staged findings are distributed in a selected source set. It gives the same weight to each distinct staged finding. Reporting detail, publication dates and policy coverage affect the result. Progress against an NDC requires the indicator values and reference points reported through the UNFCCC transparency framework.</p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/regional/SCORING.md">Read the scoring audit and comparison rules</a></p>
+      <p><a href="https://unfccc.int/FAQ-moving-towards-the-ETF">UNFCCC guidance on NDC progress and transparency</a></p>
+      <h2>How risk evidence is grouped</h2>
+      <p>The risk view groups cited concerns and projections by hazard terms in their statements. One finding may describe multiple hazards. Evidence counts show what the supplied documents cover. Risk severity requires measurements of hazard, exposure and vulnerability.</p>
+      <p><a href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-1/">IPCC framing of climate risk</a></p>
       <p><a href="#compare">Compare documented action stages by country and domain.</a></p>
       <p><a href="./catalog.json">View the catalogue as JSON</a></p>
     </section>

@@ -5,6 +5,15 @@ from regional.pdf_footnotes import numeric_footnotes
 
 
 class CorpusTest(unittest.TestCase):
+    def test_rejects_a_delivery_stage_on_a_future_policy_intent(self):
+        text = "The ministry plans to restore the pasture."
+        document = {"id": "sample", "language": "English", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Agriculture"], "types": ["Policy intent"], "stages": ["Planned action", "Delivered"]}
+        candidate = {"type": "Policy intent", "domains": ["Agriculture"], "stage": "Delivered", "page": 1,
+                     "statement": text, "citations": [{"page": 1, "quote": text, "english": ""}]}
+        with self.assertRaisesRegex(ValueError, "stage"):
+            verified_claim(document, {1}, labels, candidate)
+
     def test_merge_keeps_distinct_visual_labels_with_equal_offsets(self):
         first = {"page": 1, "start": 0, "end": 4, "textOrigin": "visual transcription", "originalExcerpt": "2020"}
         second = {**first, "originalExcerpt": "2030"}

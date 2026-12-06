@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { dispositions, facetKinds, instructions, methodVersion, schemas, taxonomy } from "./regional-method.mjs";
 import { createRegionalProvider, RegionalExtractionError } from "./regional-provider.mjs";
+import { stageFitsInformationType } from "./site/action-scores.mjs";
 
 export { createRegionalProvider, RegionalExtractionError };
 
@@ -196,6 +197,7 @@ function ingest(response, batch) {
     requireValid(item.domains.includes("Other - specify") ? present(item.otherDomain) : item.otherDomain === null,
       "Supply a specific otherDomain only when using Other - specify.");
     requireValid(item.deliveryStage === null || taxonomy.stages.includes(item.deliveryStage), "Use a listed delivery stage or null.");
+    requireValid(stageFitsInformationType(item.informationType, item.deliveryStage), "Use a delivery stage consistent with the information type.");
     requireValid(Array.isArray(item.evidence) && item.evidence.length && item.evidence.some((entry) => entry?.segmentId === item.ownerSegmentId),
       "Each item needs evidence from its owned segment.");
     const evidence = item.evidence.map((entry) => {

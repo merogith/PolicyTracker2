@@ -66,6 +66,19 @@ function provider(extract = () => extraction(), review = () => ({ verdict: "pass
   };
 }
 
+test("repairs a delivery stage that conflicts with the information type", async () => {
+  let attempts = 0;
+  const fixture = provider(() => {
+    const { items, coverage } = extraction();
+    const draft = { items: items.slice(0, 2), coverage: coverage.slice(0, 1) };
+    if (++attempts === 1) draft.items[0].deliveryStage = "Delivered";
+    return draft;
+  });
+  const report = await extractRegionalEvidence({ documents: [{ ...doc, pages: [doc.pages[0]] }], provider: fixture });
+  assert.ok(attempts >= 2);
+  assert.ok(report.claims.every((item) => item.deliveryStage === "Planned action"));
+});
+
 test("combines a forest-belt restatement across domains and keeps the distinct shared-quote action", async () => {
   const report = await extractRegionalEvidence({ documents: [doc], provider: provider() });
   assert.equal(report.status, "complete");

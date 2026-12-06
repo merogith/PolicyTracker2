@@ -194,6 +194,14 @@ def citation_key(citation):
                                                     "visualDigest", "originalExcerpt"))
 
 
+def stage_fits_information_type(info, stage):
+    if not stage:
+        return True
+    if stage in {"Commitment", "Planned action"}:
+        return info in {"Target", "Policy intent"}
+    return stage in {"Underway", "Delivered"} and info == "Reported implementation"
+
+
 def verified_claim(document, owned, taxonomy, item):
     page = item["page"]
     if type(page) is not int or page not in owned or not item["citations"]:
@@ -203,6 +211,8 @@ def verified_claim(document, owned, taxonomy, item):
         raise ValueError("Each finding needs a statement")
     if item["type"] not in taxonomy["types"] or item["stage"] not in ["", *taxonomy["stages"]]:
         raise ValueError("Unsupported information type or delivery stage")
+    if not stage_fits_information_type(item["type"], item["stage"]):
+        raise ValueError("Delivery stage conflicts with the information type")
     if not item["domains"] or not set(item["domains"]) <= set(taxonomy["domains"]):
         raise ValueError("Unsupported policy domain")
     citations = sorted(item["citations"], key=lambda span: span["page"] != page)

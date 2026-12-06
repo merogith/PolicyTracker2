@@ -54,7 +54,7 @@ Include substantive sector information when the passage or supplied heading esta
 Information types:
 ${definitions("types")}
 
-Delivery stages: Commitment for an attributable undertaking with limited execution detail; Planned action for a specified future intervention or planned deliverable; Underway for explicit procurement, construction, operations or implementation progress; Delivered for an explicitly completed/adopted result or activity. Use null without explicit delivery-stage evidence. Recommendations, risks, context and projections generally have no stage. A planned deadline or budget approval alone is not delivery.
+Delivery stages: Commitment for an attributable undertaking with limited execution detail; Planned action for a specified future intervention or planned deliverable. Only Target and Policy intent can use those stages. Reserve Underway and Delivered for Reported implementation with explicit evidence of progress or completion, respectively. Use null without explicit delivery-stage evidence. Context, barriers, risks and projections use null. A planned deadline or budget approval alone is not delivery.
 
 Domains:
 ${definitions("domains")}

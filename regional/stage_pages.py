@@ -21,7 +21,7 @@ def stage(destination):
         if 'url=countries/' not in original.read_text(encoding="utf-8").lower():
             raise ValueError("Cannot identify the legacy redirect to preserve.")
         shutil.copyfile(original,legacy)
-    for name in ("catalog.json","index.html","reader.css","reader.mjs","catalog-reader.mjs","action-scores.mjs"):
+    for name in ("catalog.json","index.html","reader.css","reader.mjs","catalog-reader.mjs","action-scores.mjs","dashboard-data.mjs"):
         shutil.copyfile(HERE/"site"/name,destination/name)
     print(f"Staged reader and catalog in {destination}")
 

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import unicodedata
 from datetime import date
 from pathlib import Path
 
 from regional.catalog import HERE, anchor_claims, read, write
+from regional.corpus import merge_findings, stage_fits_information_type
 from regional.prepare import prepare
 
 
@@ -81,6 +83,8 @@ def verify_report(catalog, report, pages, target, *, status):
         if (info not in catalog["types"] or not domains or not set(domains) <= set(catalog["domains"])
                 or stage not in [None, *catalog["stages"]]):
             raise ValueError("Unsupported taxonomy value")
+        if not stage_fits_information_type(info, stage):
+            raise ValueError("Delivery stage conflicts with the information type")
         if claim["id"] in seen or claim["documentId"] != raw_id or not claim.get("evidence"):
             raise ValueError("Invalid claim identity or missing evidence")
         seen.add(claim["id"])
@@ -106,6 +110,11 @@ def verify_retained_review(catalog, report, pages, target):
     return len(verified), unresolved
 
 
+def publication_key(claim):
+    statement = " ".join(unicodedata.normalize("NFC", claim["statement"]).casefold().split()).rstrip(".!?")
+    return statement, claim["type"], claim.get("stage")
+
+
 def import_report(catalog, report, pages, digest):
     if report.get("status") != "complete" or len(report.get("documents",[])) != 1:
         raise ValueError("A completed single-document run is required")
@@ -116,12 +125,37 @@ def import_report(catalog, report, pages, digest):
         raise ValueError("The PDF fingerprint must identify exactly one registered edition")
     target=matches[0]
     verified, _ = verify_report(catalog, report, pages, target, status="complete")
-    method=report.get("method",{})
-    target.update(claims=verified,status="Full document extraction",analysis={
-        "method":method.get("version"),"model":method.get("model"),"reasoningEffort":method.get("reasoningEffort"),
-        "contract":method.get("contract"),"accepted":len(verified),
-        "offsets":"Unicode code points in extracted physical-page text, end exclusive",
-    })
+    existing = target["claims"]
+    canonical = {publication_key(c): c["id"] for c in reversed(existing) if c.get("sourceKind") == "anchored-claim"}
+    owners = {c["id"]: publication_key(c) for c in existing if c.get("sourceKind") == "anchored-claim"}
+    occupied = {c["id"] for c in existing}
+    redirects = dict(target.get("reviewRedirects", {}))
+    additions = []
+    for c in verified:
+        key = publication_key(c)
+        claim_id = c["id"]
+        if claim_id in occupied and owners.get(claim_id) != key:
+            raise ValueError("An imported finding ID already identifies a different published record")
+        keeper = canonical.setdefault(key, claim_id)
+        if claim_id != keeper and claim_id not in occupied:
+            if claim_id in redirects and redirects[claim_id] != keeper:
+                raise ValueError("An imported finding ID already redirects to a different record")
+            redirects[claim_id] = keeper
+        elif claim_id in redirects:
+            raise ValueError("An imported finding cannot reuse a redirected ID")
+        additions.append({**c, "id": keeper if claim_id not in occupied else claim_id})
+        occupied.add(claim_id)
+        owners[claim_id] = key
+    claims = merge_findings([*existing, *additions])
+    method = report.get("method", {})
+    analysis = {**target.get("analysis", {}), "reviewedPages": target["pages"], "remainingPages": [],
+                "accepted": sum(c.get("sourceKind") == "anchored-claim" and c.get("method") != "edition-highlights-v1" for c in claims),
+                "lastIntakeMethod": method, "offsets": "Unicode code points in extracted physical-page text, end exclusive"}
+    if not analysis.get("method"):
+        analysis["method"] = method.get("version")
+    status = ("Full document extraction with open review questions" if analysis.get("reviewIssuesPages")
+              else "Review complete with source limitations" if analysis.get("sourceLimitPages") else "Full document extraction")
+    target.update(claims=claims, reviewRedirects=redirects, status=status, analysis=analysis)
 
 
 if __name__=="__main__":

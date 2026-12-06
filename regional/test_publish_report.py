@@ -22,6 +22,20 @@ class PublishReportTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual([(e["documentId"],e["page"]) for e in rows[0]["evidence"]],[("edition-a",1),("edition-a",2)])
 
+    def test_rerun_preserves_public_record_ids_and_existing_editorial_questions(self):
+        document = self.catalog["countries"][0]["documents"][0]
+        import_report(self.catalog, self.report, self.pages, "a" * 64)
+        document["analysis"]["reviewIssuesPages"] = [2]
+        document["analysis"]["reviewRecheckedPages"] = [2]
+        old = document["claims"][0]["id"]
+        document["reviewRedirects"] = {"older": old}
+        self.report["claims"][0]["id"] = "regenerated-id"
+        import_report(self.catalog, self.report, self.pages, "a" * 64)
+        self.assertEqual([c["id"] for c in document["claims"]], [old])
+        self.assertEqual(document["reviewRedirects"], {"older": old, "regenerated-id": old})
+        self.assertEqual(document["analysis"]["reviewIssuesPages"], [2])
+        self.assertEqual(document["analysis"]["reviewedPages"], 2)
+
     def test_rejects_missing_qualification_without_replacing_existing_register(self):
         self.report["claims"][0]["evidence"][1]["originalExcerpt"]="Always funded."
         self.catalog["countries"][0]["documents"][0]["claims"]=[{"id":"prior"}]

@@ -1,6 +1,6 @@
-import { isScoredAction } from "./action-scores.mjs";
+import { isScoredAction, selectActionEvidence } from "./action-scores.mjs";
 
-const filterKeys = ["country", "document", "domain", "type", "stage", "source", "q", "page", "scope", "sort"];
+const filterKeys = ["country", "document", "domain", "type", "stage", "source", "q", "page", "scope", "sort", "hazard"];
 
 export const sourceLabels = {
   "source-passage": "Source passage",
@@ -69,7 +69,10 @@ export function findEvidence(index, params) {
   const domain = params.get("domain");
   const type = params.get("type");
   const stage = params.get("stage");
-  const scoredScope = params.get("scope") === "score";
+  const scope = params.get("scope");
+  const scoreScope = scope === "score-latest" ? "latest" : ["score", "score-all"].includes(scope) ? "all" : null;
+  const scored = scoreScope && new Set(index.countries.filter((c) => !countryId || c.id === countryId)
+    .flatMap((c) => selectActionEvidence(c, scoreScope, domain || "")));
   const sourceKind = params.get("source");
   return index.entries.filter(({ country, document, claim, domains, source, text }) => (
     (!countryId || country.id === countryId) &&
@@ -77,7 +80,7 @@ export function findEvidence(index, params) {
     (!domain || domains.includes(domain)) &&
     (!type || claim.type === type) &&
     (!stage || (claim.stage === stage && isScoredAction(claim))) &&
-    (!scoredScope || !document.localUpload) &&
+    (!scored || scored.has(claim)) &&
     (!sourceKind || source === sourceKind) &&
     words.every((word) => text.includes(word))
   ));
