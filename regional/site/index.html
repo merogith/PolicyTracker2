@@ -55,16 +55,21 @@
     <section id="compare" data-screen class="wrap body-section" aria-labelledby="compare-heading" hidden>
       <div class="screen-heading">
         <h1 id="compare-heading" tabindex="-1">Compare policy stages</h1>
-        <a class="button secondary" href="#outcomes">Emissions trends</a>
+        <a class="screen-link" href="#outcomes">Emissions trends</a>
       </div>
-      <form id="compare-form" class="comparison-controls" aria-label="Compare policy stages">
+      <form id="compare-form" class="comparison-controls compare-controls" aria-label="Compare policy stages">
         <label class="field">Domain <select name="domain"></select></label>
-        <label class="field">Source set
-          <select name="scope"><option value="latest">Latest NDC</option><option value="all">All PDFs</option></select>
-        </label>
-        <label class="field">Order
-          <select name="sort"><option value="country">Country name</option><option value="regional">Peer position</option><option value="stage">Reported implementation share</option></select>
-        </label>
+        <details id="compare-options" class="control-details">
+          <summary>Source and sort</summary>
+          <div class="detail-fields">
+            <label class="field">Sources
+              <select name="scope"><option value="latest">Latest NDCs</option><option value="all">All PDFs</option></select>
+            </label>
+            <label class="field">Sort by
+              <select name="sort"><option value="country">Country name</option><option value="stage">Underway or delivered</option><option value="regional">Peer position</option></select>
+            </label>
+          </div>
+        </details>
       </form>
       <p class="comparison-summary" id="comparison-summary" role="status"></p>
       <div id="comparison-results"></div>
@@ -80,19 +85,23 @@
     <section id="risk" data-screen class="wrap body-section" aria-labelledby="risk-heading" hidden>
       <div class="screen-heading">
         <h1 id="risk-heading" tabindex="-1">Climate risk evidence</h1>
-        <a class="button secondary" id="risk-index-link" href="#risk-index">Disaster risk indicators</a>
+        <a class="screen-link" id="risk-index-link" href="#risk-index">Disaster risk indicators</a>
       </div>
-      <form id="risk-form" class="comparison-controls" aria-label="Filter climate risk evidence">
+      <form id="risk-form" class="comparison-controls risk-controls" aria-label="Filter climate risk evidence">
         <label class="field">Country <select name="country"></select></label>
         <label class="field">Hazard <select name="hazard"></select></label>
-        <label class="field">Claim type <select name="type"></select></label>
+        <details id="risk-options" class="control-details">
+          <summary>More filters<span id="risk-filter-count"></span></summary>
+          <label class="field">Claim type <select name="type"></select></label>
+        </details>
+        <details class="risk-breakdown control-details">
+          <summary>Findings breakdown</summary>
+          <div id="risk-dashboard" class="dashboard-grid"></div>
+        </details>
       </form>
-      <details class="risk-breakdown">
-        <summary>Findings by hazard and country</summary>
-        <div id="risk-dashboard" class="dashboard-grid"></div>
-      </details>
       <div class="results-toolbar">
         <p id="risk-status" class="result-count" role="status" tabindex="-1"></p>
+        <a href="#risk" id="risk-reset" hidden>Clear filters</a>
         <button id="download-risk" class="button secondary download" type="button" disabled>Download CSV</button>
       </div>
       <div id="risk-list" class="evidence-list"></div>

@@ -88,7 +88,6 @@ p { max-width: 70ch; }
 .country-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
 #country > h2 { margin-top: 2rem; }
 .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3.8vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3.25rem); }
-.risk-breakdown { margin-top: .55rem; }
 #risk-dashboard { margin-block: .75rem 1rem; }
 .dashboard-panel { min-width: 0; border-top: 2px solid #aebfd3; padding-top: .85rem; }
 .dashboard-panel h2 { margin-bottom: .35rem; }
@@ -124,7 +123,7 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .7rem 1rem; margin-top: 1.1rem; padding: clamp(.8rem, 2vw, 1.15rem); border: 1px solid var(--rule); border-radius: .7rem; background: var(--surface); }
 .evidence-search, .evidence-filters { grid-column: 1/-1; }
 .evidence-filters, .advanced-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .6rem; }
-#advanced-filters > summary, .risk-breakdown > summary { width: fit-content; min-height: 2.75rem; padding-block: .6rem; cursor: pointer; color: var(--accent); font-size: .9rem; font-weight: 650; }
+#advanced-filters > summary, .control-details > summary { width: fit-content; min-height: 2.75rem; padding-block: .6rem; cursor: pointer; color: var(--accent); font-size: .9rem; font-weight: 650; }
 .advanced-fields { padding-bottom: .25rem; }
 .search-button { min-width: 6rem; }
 .results-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; min-height: 3.5rem; margin-block: .35rem; }
@@ -157,7 +156,17 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
 
 .country-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .comparison-controls { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: .85rem; margin-block: 1.35rem .7rem; }
-.comparison-summary { margin-block: .7rem 1rem; color: var(--muted); font-size: .9rem; }
+.screen-heading { row-gap: .15rem; }
+.screen-link { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .9rem; font-weight: 650; }
+.compare-controls { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: .35rem .85rem; margin-block: .8rem 0; }
+.risk-controls, .detail-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .65rem; }
+.risk-controls { margin-block: .8rem 0; }
+.detail-fields { display: grid; padding-bottom: .4rem; }
+.risk-breakdown[open] { grid-column: 1/-1; }
+#risk-options > .field { padding-bottom: .35rem; }
+#risk-reset { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .86rem; }
+.comparison-summary { margin-block: .55rem .7rem; color: var(--muted); font-size: .87rem; }
+.comparison-summary strong { display: block; color: var(--ink); }
 .comparison-table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
 .comparison-table thead { color: var(--ink); background: var(--accent-soft); font-size: .83rem; }
 .comparison-table th, .comparison-table td { border-bottom: 1px solid var(--rule); padding: .62rem .72rem; text-align: center; }
@@ -178,7 +187,7 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
 .comparison-source { display: block; margin-top: .16rem; color: var(--muted); font-size: .8rem; font-weight: 400; overflow-wrap: anywhere; }
 .comparison-regional { color: var(--accent-deep); background: var(--accent-soft); font-weight: 750; }
 .comparison-average { font-weight: 650; }
-.comparison-cell-label { display: none; }
+.compact-countries { display: none; }
 .comparison-method p { margin-top: .65rem; }
 
 .prose h2 { margin-top: 1.7rem; }
@@ -203,14 +212,28 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
 }
 
 @media (max-width: 760px) {
-  .comparison-table, .comparison-table tbody { display: block; }
-  .comparison-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; overflow-wrap: anywhere; }
-  .comparison-table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .comparison-table th, .comparison-table td { padding: .42rem .25rem; }
-  .comparison-table .comparison-country { grid-column: 1/-1; width: auto; max-width: none; padding: .7rem .75rem; }
-  .comparison-cell-label { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
-  .comparison-average, .comparison-regional { grid-column: span 2; }
-  .indicator-table tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare-controls { grid-template-columns: minmax(0, 1fr); }
+  #comparison-results .comparison-table { display: none; }
+  .compact-countries { display: block; list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: .7rem; background: var(--surface); }
+  .compact-countries li + li { border-top: 1px solid var(--rule); }
+  .compact-countries summary { display: grid; grid-template-columns: minmax(0, 1fr) auto .5rem; align-items: center; gap: .6rem; min-height: 3.75rem; padding: .55rem .8rem; cursor: pointer; }
+  .compact-countries summary::-webkit-details-marker { display: none; }
+  .compact-countries summary::after { content: ""; width: .44rem; height: .44rem; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); }
+  .compact-countries details[open] > summary::after { transform: rotate(225deg); }
+  .compact-countries summary:hover { background: var(--accent-soft); }
+  .compact-share { display: grid; justify-items: end; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+  .compact-share small, .compact-unavailable { color: var(--muted); font-size: .76rem; }
+  .compact-detail { padding: .45rem .8rem .85rem; }
+  .compact-detail > p:not(:empty) { margin-top: .45rem; }
+  .compact-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; padding: .5rem .3rem .1rem; border-radius: .35rem; background: var(--paper); text-align: center; }
+  .compact-stages dt { font-size: .73rem; }
+  .compact-stages dd { margin: 0; font-weight: 650; }
+  .compact-stages a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; }
+  .compact-source { margin-top: .45rem; font-size: .88rem; }
+  .indicator-table, .indicator-table tbody { display: block; }
+  .indicator-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .indicator-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .indicator-table th, .indicator-table td { padding: .42rem .25rem; }
   .indicator-table tbody th { grid-column: 1/-1; padding-inline: .65rem; }
   .indicator-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .72rem; }
 }
@@ -232,8 +255,7 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
   .country-grid { grid-template-columns: minmax(0, 1fr); }
   .country-search { width: 100%; }
   .country-tile a { padding-inline: .75rem; }
-  .comparison-controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
-  .comparison-controls .field:first-child { grid-column: 1/-1; }
+  .risk-controls .control-details > summary { font-size: .83rem; }
   #indicator-form .field { grid-column: 1/-1; }
   .indicator-trend { grid-auto-columns: minmax(0, 1fr); gap: .22rem; }
   .indicator-value, .indicator-year { font-size: .64rem; }
