@@ -23,3 +23,9 @@ The revised implementation uses comparable source sets, makes denominators visib
 - **Risk evidence.** The dashboard extracts hazard topics from cited concerns and projections and shows which countries and documents mention them. One finding can cover multiple hazards. Evidence volume measures documentation. Assessing risk severity also requires comparable exposure and vulnerability information. [IPCC risk framing](https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-1/)
 
 The same audit snapshot yielded 10 comparable countries for Water, 11 for Disaster management and 17 for Climate. Tourism and heritage had two eligible countries, so it received no peer positions. Country totals and all-PDF views show the four stage counts and implementation share without a regional league table.
+
+## Independent indicator series
+
+The emissions view shows Climate Watch’s eight selected sector series via Our World in Data from 2015 to 2023. The index divides each annual estimate by its positive 2015 value and multiplies by 100. The regional index uses summed estimates from countries with a complete series. The country table also shows actual estimates in Mt CO₂e. Emissions trends measure change in emissions under common sector definitions. Evaluating an NDC target requires its own reference period, sector and gas coverage, and accounting rules. [Climate Watch data](https://ourworldindata.org/grapher/ghg-emissions-by-sector) · [UNFCCC guidance](https://unfccc.int/FAQ-moving-towards-the-ETF)
+
+The risk view uses the Joint Research Centre’s 2017–2026 INFORM trend workbook and gives a separate Mid-2026 snapshot where available. The regional chart averages the same countries for every time point. The overall index includes natural and human hazards. Readers can select the natural hazards, drought and flood components. Country coverage is shown explicitly in both views. [INFORM release data](https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Risk/Results-and-data)

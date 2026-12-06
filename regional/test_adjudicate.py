@@ -86,6 +86,20 @@ class AdjudicationTest(unittest.TestCase):
         self.assertEqual([q["status"] for q in safe["questions"]], ["open", "resolved"])
         self.assertEqual([q["id"] for q in remaining_questions(questions, [safe])], ["Q1"])
 
+    def test_follow_up_retains_valid_link_and_quote_when_another_quote_fails(self):
+        text = "The ministry funds the plan."
+        question = {"id": "Q1", "page": 1, "reason": "Check the actor and budget."}
+        batch = {"questions": [question], "existing": {"E1": {"id": "actor"}},
+                 "document": {"id": "doc", "pages": [{"page": 1, "text": text}]}}
+        audit = {"decisions": [], "questions": [
+            {"id": "Q1", "status": "resolved", "reason": "The ministry funds the plan.",
+             "claims": [], "existing": ["E1"], "source": [{"page": 1, "quote": text}, {"page": 1, "quote": "5 million."}]},
+        ]}
+        result = check_decisions(batch, {}, follow_up_decisions(batch, {}, audit))["questions"][0]
+        self.assertEqual(result["status"], "open")
+        self.assertEqual(result["findings"], ["actor"])
+        self.assertEqual(result["source"], [{"page": 1, "quote": text}])
+
     def test_page_stays_flagged_until_all_original_questions_are_present(self):
         edition = {"id": "doc", "claims": [], "analysis": {"reviewIssuesPages": [1], "remainingPages": []}}
         expected = [{"id": "Q1", "page": 1}, {"id": "Q2", "page": 1}]
@@ -93,6 +107,15 @@ class AdjudicationTest(unittest.TestCase):
         apply_resolution(edition, [run], expected)
         self.assertEqual(edition["analysis"]["reviewIssuesPages"], [1])
         self.assertEqual(edition["analysis"]["reviewRecheckedPages"], [])
+
+    def test_follow_up_resolution_removes_the_stale_note_and_keeps_source_limit_status(self):
+        analysis = {"reviewIssuesPages": [1], "sourceLimitPages": [2], "remainingPages": [], "reviewNotes": [
+            {"id": "Q1", "page": 1, "status": "follow-up"}, {"id": "Q2", "page": 2, "status": "source-limit"},
+        ]}
+        edition = {"id": "doc", "claims": [], "analysis": analysis}
+        apply_resolution(edition, [{"questions": [{"id": "Q1", "page": 1, "status": "resolved"}], "claims": [], "supersedes": {}}])
+        self.assertEqual([note['id'] for note in analysis['reviewNotes']], ['Q2'])
+        self.assertEqual(edition['status'], 'Review complete with source limitations')
 
     def test_seeded_proposal_still_requires_independent_source_review(self):
         text = "Reduce greenhouse gas emissions by 15 per cent."

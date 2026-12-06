@@ -4,7 +4,7 @@ The [regional reader](https://merogith.github.io/PolicyTracker2/) covers all 18 
 
 The public catalog contains 43 fingerprinted PDFs. GPT-6.2 Sol with extra-high reasoning proposes findings and independently reviews them against quotations and surrounding text. The release builder rechecks each accepted quotation against the fingerprinted PDF. Each document shows whether it has received page-by-page review and identifies open review questions.
 
-The **Compare** view uses PolicyTracker2’s four reported action stages. Choose a domain and source set to see stage counts, the average action stage and its standardized regional score. Counts link back to the evidence.
+The **Compare** view shows the four documented action stages, the reported implementation share and eligible domain peer positions. Counts link back to the source records. The emissions view compares historical estimates on a common 2015 baseline. **Risks** links cited policy evidence to published INFORM disaster-risk trends, including hazard exposure, vulnerability and coping capacity. [Scoring audit](regional/SCORING.md)
 
 [Release plan and design decisions](regional/PLAN.md) · [Regional source registry](regional/sources.json) · [Taxonomy](regional/reader-taxonomy.json) · [Extraction rules](regional/regional-method.mjs) · [Edition selection prompt](regional/edition-highlights.md)
 
@@ -28,6 +28,10 @@ A run marked **Needs review** lists the physical pages with unresolved evidence.
 For scans, intake uses the registered edition’s language when known. For new editions it selects installed Tesseract models for the country, including additional scripts used in Serbia and Uzbekistan, with English available for English or bilingual pages. Turkmen uses Tesseract’s general Latin-script model. `REGIONAL_OCR_LANGUAGES` can select an explicit language or combination for a run. [Official Tesseract language models](https://github.com/tesseract-ocr/tessdata_fast)
 
 The provider defaults to Codex when an API key is absent. Set `REGIONAL_AI_PROVIDER=codex` to select the signed-in CLI explicitly, or configure `REGIONAL_AI_PROVIDER=openai` and `OPENAI_API_KEY` for direct API usage. Both default to `gpt-6.2-sol` and `xhigh`. Keep credentials on the processing machine.
+
+### Private browser intake
+
+Create a GitHub Codespace from the `main` branch and add an `OPENAI_API_KEY` Codespaces secret for this repository. Open **Private Policy Tracker intake** from the Codespace Ports tab. Keep port 8765 private so the GitHub session controls access. The workspace processes uploads inside that Codespace and keeps job files in its `output/regional-intake/` directory. Verified reports from registered original editions follow the same publication check described below.
 
 ### Rebuild the public evidence edition
 
@@ -54,6 +58,8 @@ The two middle commands make live model calls. The other steps run locally. Reus
 ```sh
 python -m regional.publish_report --pdf original.pdf --report report.json --out tmp/revised-catalog.json
 ```
+
+To prepare a public release candidate directly from a completed intake job, run `python -m regional.publish_report --job <PDF-fingerprint> --out tmp/revised-catalog.json` in the workspace. The command reopens the original PDF and checks the public edition’s registration and evidence.
 
 The release candidate preserves other editions. To stage the chosen `regional/site/catalog.json` and reader assets over the existing Pages tree, run `python -m regional.stage_pages path/to/gh-pages-worktree`, inspect the diff and publish that worktree to `gh-pages`. The legacy three-country dashboard and its saved citations remain available through [the snapshot](https://merogith.github.io/PolicyTracker2/snapshot.html).
 

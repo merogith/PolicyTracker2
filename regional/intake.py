@@ -43,6 +43,8 @@ READER_ASSETS = {
     "/reader/catalog-reader.mjs": ("catalog-reader.mjs", "text/javascript; charset=utf-8"),
     "/reader/action-scores.mjs": ("action-scores.mjs", "text/javascript; charset=utf-8"),
     "/reader/dashboard-data.mjs": ("dashboard-data.mjs", "text/javascript; charset=utf-8"),
+    "/reader/indicators.mjs": ("indicators.mjs", "text/javascript; charset=utf-8"),
+    "/reader/indicators.json": ("indicators.json", "application/json; charset=utf-8"),
 }
 COUNTRY_ALIASES = {"KGZ": ("Kyrgyz Republic",), "MDA": ("Moldova", "Republic of Moldova"), "TUR": ("Turkey",)}
 POLICY_TITLES = {
@@ -198,9 +200,27 @@ def read_pdf(source, notes, recover):
         return pages
 
 
+def trusted_intake_origin(value):
+    if not value:
+        return None
+    origin = urlsplit(value)
+    if (origin.scheme != "https" or not origin.hostname or origin.path not in {"", "/"}
+            or origin.query or origin.fragment or origin.username is not None
+            or not re.fullmatch(r"[a-zA-Z0-9.-]+(?::[0-9]+)?", origin.netloc)):
+        raise ValueError("The trusted intake origin must be one exact HTTPS address")
+    return f"https://{origin.netloc.lower()}"
+
+
+def intake_origin_allowed(host, origin, port, gateway):
+    local_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+    if host in local_hosts:
+        return origin in {None, *(f"http://{local}" for local in local_hosts), gateway}
+    return bool(gateway and host == urlsplit(gateway).netloc and origin in {None, gateway})
+
+
 class IntakeServer(ThreadingHTTPServer):
     def __init__(self, workspace, port, extractor_command, catalog=DEFAULT_CATALOG, *,
-                 page_review=DEFAULT_REVIEW, renderer=None, tesseract=None, ocr_languages=None):
+                 page_review=DEFAULT_REVIEW, renderer=None, tesseract=None, ocr_languages=None, trusted_origin=None):
         self.workspace = Path(workspace).resolve()
         self.workspace.mkdir(parents=True, exist_ok=True)
         self.extractor_command = extractor_command
@@ -208,6 +228,7 @@ class IntakeServer(ThreadingHTTPServer):
         self.renderer = shutil.which("pdftoppm") if renderer is None else renderer
         self.tesseract = shutil.which("tesseract") if tesseract is None else tesseract
         self.ocr_languages = ocr_languages
+        self.trusted_origin = trusted_intake_origin(trusted_origin)
         inventory = read_json(catalog)
         entries = inventory.get("countries", [])
         self.countries = {item["id"]: item["name"] for item in entries}
@@ -608,12 +629,9 @@ class IntakeHandler(BaseHTTPRequestHandler):
 
     def dispatch(self, method):
         try:
-            port = self.server.server_port
-            hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-            origin = self.headers.get("Origin")
-            if (self.headers.get("Host") not in hosts
-                    or origin not in {None, *(f"http://{host}" for host in hosts)}):
-                raise IntakeError("LOCAL_ORIGIN_REQUIRED", "Open intake at its local address.", 403)
+            if not intake_origin_allowed(self.headers.get("Host"), self.headers.get("Origin"),
+                                         self.server.server_port, self.server.trusted_origin):
+                raise IntakeError("LOCAL_ORIGIN_REQUIRED", "Open intake at its workspace address.", 403)
             route = urlsplit(self.path)
             if method == "GET" and route.path in ASSETS:
                 filename, mime = ASSETS[route.path]
@@ -760,6 +778,7 @@ def main():
     parser.add_argument("--renderer", default=os.environ.get("REGIONAL_PDF_RENDERER"))
     parser.add_argument("--tesseract", default=os.environ.get("REGIONAL_TESSERACT_PATH"))
     parser.add_argument("--ocr-languages", default=os.environ.get("REGIONAL_OCR_LANGUAGES"))
+    parser.add_argument("--trusted-origin", help="Exact HTTPS address of an authenticated workspace gateway.")
     parser.add_argument("--open", action="store_true", help="Open the loopback intake page in your browser.")
     args = parser.parse_args()
     if args.open and existing_intake(args.port, args.workspace):
@@ -772,6 +791,7 @@ def main():
         server = IntakeServer(
             args.workspace, args.port, [args.node, str(REGIONAL / "extractor.mjs")], args.catalog,
             renderer=args.renderer, tesseract=args.tesseract, ocr_languages=args.ocr_languages,
+            trusted_origin=args.trusted_origin,
         )
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.error(clean_error(str(error)))

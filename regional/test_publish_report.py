@@ -1,8 +1,28 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from regional.publish_report import import_report
+from regional.publish_report import import_report, intake_job_files
 
 class PublishReportTests(unittest.TestCase):
+    def test_publication_inputs_require_a_complete_intake_job(self):
+        with tempfile.TemporaryDirectory() as root:
+            workspace = Path(root)
+            job_id = 'a' * 64
+            sample = workspace / job_id
+            sample.mkdir()
+            for name in ('original.pdf', 'report.json'):
+                (sample / name).touch()
+            status = sample / 'job.json'
+            status.write_text(json.dumps({'id': job_id, 'status': 'needs_review'}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'completed'):
+                intake_job_files(workspace, job_id)
+            with self.assertRaisesRegex(ValueError, 'fingerprint'):
+                intake_job_files(workspace, '../outside')
+            status.write_text(json.dumps({'id': job_id, 'status': 'complete'}), encoding='utf-8')
+            self.assertEqual(intake_job_files(workspace, job_id), (sample / 'original.pdf', sample / 'report.json'))
+
     def setUp(self):
         self.catalog={"countries":[{"id":"ALB","name":"Albania","documents":[
             {"id":"edition-a","sha256":"a"*64,"pages":2,"claims":[],"url":"https://example.org/a.pdf"}]}],

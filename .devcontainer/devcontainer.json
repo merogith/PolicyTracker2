@@ -1,0 +1,13 @@
+{
+  "name": "Regional Policy Tracker intake",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": { "label": "Private Policy Tracker intake", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "python -m venv .venv-intake && .venv-intake/bin/python -m pip install -r regional/requirements-intake.txt",
+  "postStartCommand": "bash .devcontainer/start-intake.sh"
+}

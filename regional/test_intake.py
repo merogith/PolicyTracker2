@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
-from regional.intake import IntakeServer, existing_intake
+from regional.intake import IntakeServer, existing_intake, intake_origin_allowed, trusted_intake_origin
 
 
 EXTRACTOR = """
@@ -101,6 +101,17 @@ def fixture_pdf(quote="The policy establishes flood warnings."):
 
 
 class IntakeTest(unittest.TestCase):
+    def test_authenticated_https_gateway_origin_is_exact(self):
+        gateway = trusted_intake_origin("https://workspace-8765.app.github.dev")
+        self.assertTrue(intake_origin_allowed("workspace-8765.app.github.dev", gateway, 8765, gateway))
+        self.assertTrue(intake_origin_allowed("127.0.0.1:8765", gateway, 8765, gateway))
+        self.assertFalse(intake_origin_allowed("workspace-8765.app.github.dev", "https://elsewhere.test", 8765, gateway))
+        self.assertFalse(intake_origin_allowed("spoofed.test", gateway, 8765, gateway))
+        self.assertFalse(intake_origin_allowed("workspace-8765.app.github.dev", gateway, 8765, None))
+        for invalid in ("http://outside.test", "https://outside.test/path", "https://@outside.test", "https://*.test"):
+            with self.assertRaises(ValueError):
+                trusted_intake_origin(invalid)
+
     def test_reader_compression_is_negotiated(self):
         plain = self.request("/reader/catalog.json")[1]
         for encoding, expected in (("gzip, br", "gzip"), ("br, gzip;q=0", None)):

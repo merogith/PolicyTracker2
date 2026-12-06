@@ -1,6 +1,6 @@
 import { isScoredAction, selectActionEvidence } from "./action-scores.mjs";
 
-const filterKeys = ["country", "document", "domain", "type", "stage", "source", "q", "page", "scope", "sort", "hazard"];
+const filterKeys = ["country", "document", "domain", "type", "stage", "source", "q", "page", "scope", "sort", "hazard", "metric"];
 
 export const sourceLabels = {
   "source-passage": "Source passage",

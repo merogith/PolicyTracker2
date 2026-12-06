@@ -162,6 +162,8 @@ def follow_up_decisions(batch, candidates, raw):
     """Keep sound decisions when an individual answer still lacks a reproducible witness."""
     audit = {**raw, "questions": []}
     answers = exactly(raw["questions"], [q["id"] for q in batch["questions"]])
+    decisions = exactly(raw["decisions"], candidates)
+    available = batch["existing"].keys() - {d["replace"] for d in decisions.values() if d["replace"]}
     for query in batch["questions"]:
         row = answers[query["id"]]
         trial = {**raw, "questions": [row]}
@@ -170,8 +172,11 @@ def follow_up_decisions(batch, candidates, raw):
         except ValueError as error:
             if not str(error).startswith(("A question", "A resolved question")):
                 raise
+            allowed = batch.get("allowed", {query["page"]})
             row = {**row, "status": "open", "reason": compact(row["reason"]) + " The proposed resolution still needs a reproducible source witness.",
-                   "claims": [], "existing": [], "source": []}
+                   "claims": [key for key in row["claims"] if key in candidates and candidates[key]["question"] == query["id"] and decisions[key]["accept"]],
+                   "existing": [key for key in row["existing"] if key in available],
+                   "source": [proof for proof in row["source"] if proof["page"] in allowed and source_matches(batch["document"], proof)]}
         audit["questions"].append(row)
     return audit
 
@@ -217,6 +222,8 @@ def resolve_with_evidence(document, edition, questions, taxonomy, folder, images
     payload = batch["payload"]
     folder.mkdir(parents=True, exist_ok=True)
     proposal_prompt, review_prompt = PROPOSE, VERIFY
+    if any(q.get("previousReview") for q in questions):
+        review_prompt += " Use accepted candidate IDs and existing finding IDs as witnesses for the parts they establish. Include an extra source quote only for a material point not established by those records. Keep each such quote verbatim and confined to one continuous passage."
     if any("numericFootnotes" in page for page in payload["pages"]):
         instruction = " The numericFootnotes list maps a flattened token to its underlying number, confirmed by a raised marker and matching footnote in the original PDF. Copy the literal token in the original quote. Use the underlying number in the translation and finding."
         proposal_prompt += instruction
@@ -318,11 +325,14 @@ def apply_resolution(edition, runs, expected_questions=None):
     edition["analysis"]["resolvedReviewPages"] = sorted(set(analysis.get("resolvedReviewPages", [])) | resolved)
     edition["analysis"]["reviewIssuesPages"] = sorted(set(analysis["reviewIssuesPages"]) - resolved)
     edition["analysis"]["reviewRecheckedPages"] = sorted(set(analysis.get("reviewRecheckedPages", [])) | examined)
+    if "reviewNotes" in analysis:
+        answered = {(page, q["id"]) for page, rows in outcome_by_page.items() for q in rows if q["status"] == "resolved"}
+        analysis["reviewNotes"] = [note for note in analysis["reviewNotes"] if (note["page"], note["id"]) not in answered]
     claims = merge_findings(c for c in edition["claims"] + new if c["id"] not in redirects)
     edition.update(claims=claims, reviewRedirects=redirects)
     analysis.update(accepted=sum(c.get("method") == METHOD for c in claims), reviewResolutionMethod=VERSION)
     if not analysis["reviewIssuesPages"] and not analysis["remainingPages"]:
-        edition["status"] = "Page-by-page review complete"
+        edition["status"] = "Review complete with source limitations" if analysis.get("sourceLimitPages") else "Page-by-page review complete"
 
 
 def source_matches(document, proof, pdf=None):

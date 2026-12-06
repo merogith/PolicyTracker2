@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -158,22 +159,52 @@ def import_report(catalog, report, pages, digest):
     target.update(claims=claims, reviewRedirects=redirects, status=status, analysis=analysis)
 
 
+def intake_job_files(workspace, job_id):
+    if not re.fullmatch(r"[0-9a-f]{64}", job_id):
+        raise ValueError("An intake job ID must be the PDF fingerprint")
+    workspace = workspace.resolve()
+    folder = (workspace / job_id).resolve()
+    if folder.parent != workspace or folder.name != job_id:
+        raise ValueError("The intake job must be inside the workspace")
+    status = read(folder / "job.json")
+    if status.get("id") != job_id or status.get("status") != "complete":
+        raise ValueError("Publication requires a completed intake job")
+    files = folder / "original.pdf", folder / "report.json"
+    if any(not path.is_file() or path.resolve().parent != folder for path in files):
+        raise ValueError("The completed job is missing its original PDF or report")
+    return files
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf",required=True,type=Path)
-    parser.add_argument("--report",required=True,type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--pdf", type=Path)
+    inputs.add_argument("--job", help="Completed intake job fingerprint")
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--workspace", default=HERE.parent / "output/regional-intake", type=Path)
     parser.add_argument("--catalog",default=HERE/"site/catalog.json",type=Path)
     parser.add_argument("--out",required=True,type=Path,help="Write the revised release candidate here")
     parser.add_argument("--updated",default=date.today().isoformat())
     args=parser.parse_args()
-    digest=hashlib.sha256(args.pdf.read_bytes()).hexdigest()
+    if bool(args.pdf) != bool(args.report):
+        parser.error("Use --pdf with --report or supply --job.")
+    try:
+        pdf, report = intake_job_files(args.workspace, args.job) if args.job else (args.pdf, args.report)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
+    if args.job and digest != args.job:
+        parser.error("The saved original PDF differs from the intake fingerprint.")
     data=read(args.catalog)
     entry=next(((c,d) for c in data["countries"] for d in c["documents"] if d["sha256"]==digest),None)
     if entry is None:
         parser.error("Register this edition’s public publisher URL and PDF fingerprint first.")
     country,document=entry
     notes=read(HERE/"page-review.json").get(digest,{})
-    source=prepare(document,country["name"],{digest:args.pdf},False,notes)["documents"][0]
-    import_report(data,read(args.report),source["pages"],digest)
+    source=prepare(document,country["name"],{digest:pdf},False,notes)["documents"][0]
+    import_report(data,read(report),source["pages"],digest)
+    if "coverage" in data:
+        editions = [e for c in data["countries"] for e in c["documents"]]
+        data["coverage"]["reviewedFindings"] = sum(e.get("analysis", {}).get("accepted", 0) for e in editions)
     data["updated"]=args.updated
     write(args.out,data)
