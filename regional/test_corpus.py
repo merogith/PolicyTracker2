@@ -1,10 +1,17 @@
 import unittest
 
-from regional.corpus import METHOD, batches, check_pages, numbers, release_edition, verified_claim
+from regional.corpus import METHOD, batches, check_pages, merge_findings, numbers, release_edition, verified_claim
 from regional.pdf_footnotes import numeric_footnotes
 
 
 class CorpusTest(unittest.TestCase):
+    def test_merge_keeps_distinct_visual_labels_with_equal_offsets(self):
+        first = {"page": 1, "start": 0, "end": 4, "textOrigin": "visual transcription", "originalExcerpt": "2020"}
+        second = {**first, "originalExcerpt": "2030"}
+        base = {"id": "claim", "domains": ["Climate"], "evidence": [first]}
+        again = {**base, "evidence": [first, second, second]}
+        self.assertEqual(merge_findings([base, again])[0]["evidence"], [first, second])
+
     def test_batch_ownership_has_no_gaps_or_sampled_pages(self):
         pages = [{"page": p, "text": "abcdefghij"} for p in range(1, 6)]
         windows = list(batches(pages, max_chars=22))

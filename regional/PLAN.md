@@ -52,6 +52,8 @@ The focused review begins with the original question receipts, the flagged physi
 
 Follow-up reviews can cite exact PDF table layout where the standard text extraction loses column boundaries. Raised footnotes are checked against the glyph positions and their matching footnote entries. Graphic findings use verbatim visible labels with a separate check against the rendered original page. The release reproduces text offsets and verifies the fingerprint of each rendered page used for visual transcription. Charts with unlabelled values can support only what their labels or accompanying text establish.
 
+Each of the 1,866 initially flagged pages received a second source review. The review ledger records a disposition for each of the 2,329 original questions. Review coverage counts pages with a recorded disposition for every question, including pages that still have an open question. The evidence explorer publishes the supported findings from those pages as soon as they pass review.
+
 ## Comparing documented policy stages
 
 The comparison adapts PolicyTracker2's earlier average-action-stage rubric to this reader's 15 domains. A distinct commitment earns 25 points, a plan 50, work underway 75 and reported delivery 100. Only source-anchored targets, policy intentions and implementation reports with an explicit stage count. The domain average uses the distinct actions in that domain. The overall average weights domains with documented actions equally because this catalog uses domain labels. Identical finding statements with the same type and stage count once in a source set. Related but independently reported stages can appear in separate findings.

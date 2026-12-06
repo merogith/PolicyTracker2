@@ -176,6 +176,11 @@ def layout_number_runs(layout):
     return joined
 
 
+def citation_key(citation):
+    return tuple(citation.get(field) for field in ("documentId", "page", "start", "end", "textOrigin",
+                                                    "visualDigest", "originalExcerpt"))
+
+
 def verified_claim(document, owned, taxonomy, item):
     page = item["page"]
     if type(page) is not int or page not in owned or not item["citations"]:
@@ -232,7 +237,7 @@ def verified_claim(document, owned, taxonomy, item):
             original_numbers.update(runs.get(number) or (number,))
         if origin:
             span["textOrigin"] = origin
-        evidence[(span["page"], origin, span["start"], span["end"], span["originalExcerpt"])] = span
+        evidence[citation_key(span)] = span
     evidence = list(evidence.values())
     statement = compact(item["statement"])
     stated = quantity_numbers(statement, english=True) if used_scale else numbers(statement)
@@ -293,8 +298,12 @@ def merge_findings(rows):
         if previous is None:
             claims[row["id"]] = {**row, "evidence": list(row["evidence"])}
             continue
-        seen = {(c["page"], c["start"], c["end"]) for c in previous["evidence"]}
-        previous["evidence"].extend(c for c in row["evidence"] if (c["page"], c["start"], c["end"]) not in seen)
+        seen = {citation_key(c) for c in previous["evidence"]}
+        for citation in row["evidence"]:
+            key = citation_key(citation)
+            if key not in seen:
+                previous["evidence"].append(citation)
+                seen.add(key)
         previous["domains"] = list(dict.fromkeys(previous["domains"] + row["domains"]))
     return list(claims.values())
 
