@@ -56314,6 +56314,41 @@
                   "textOrigin": "visual transcription"
                 }
               ]
+            },
+            {
+              "id": "9dcf6285464b5d9d7e9d",
+              "statement": "Albania’s national adaptation plan cites the Third National Communication’s projected annual warming in coastal Albania relative to 1961–90 of 1.7°C (1.3 to 2.2°C) by 2030, 2.8°C (2.0 to 3.5°C) by 2050, and 3.2°C (2.4 to 4.1°C) by 2100.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 17,
+              "quote": "According to the TNC, the changes in annual temperatures in the Albanian Costal Area are likely to reach values of 1.7 °C (1.3 to 2.2), 2.8 °C (2.0 to 3.5) and 3.2 °C (2.4 to 4.1) respectively by 2030, 2050, and 2100",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 17,
+                  "originalExcerpt": "According to the TNC, the changes in annual temperatures in the Albanian Costal Area are likely \nto reach values of 1.7 °C (1.3 to 2.2), 2.8 °C (2.0 to 3.5) and 3.2 °C (2.4 to 4.1) respectively by \n2030, 2050, and 2100",
+                  "englishExcerpt": "",
+                  "start": 713,
+                  "end": 931
+                },
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 17,
+                  "originalExcerpt": "1961-90",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "45acfd7edd568d1521598dd54483acc1a45b51c4b466dab70b3ebbcb1a8561f0",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -56322,12 +56357,11 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 131,
             "reviewIssuesPages": [
-              17,
               44,
               107
             ],
             "remainingPages": [],
-            "accepted": 1785,
+            "accepted": 1786,
             "highlights": 5,
             "batchReceipts": [
               "070492a69236aae25813a625e3dbb832ec2dbc7c1a2dff86f30e585d52b80c58",
@@ -56348,6 +56382,7 @@
               14,
               15,
               16,
+              17,
               18,
               19,
               21,
@@ -56545,15 +56580,6 @@
             "reviewResolutionMethod": "regional-review-resolution-v1",
             "reviewNotes": [
               {
-                "id": "Q0014",
-                "page": 17,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the Third National Communication’s projected annual warming for Albania’s coastal area relative to 1961–1990. The likely changes are 1.7°C (1.3–2.2°C) by 2030, 2.8°C (2.0–3.5°C) by 2050 and 3.2°C (2.4–4.1°C) by 2100. Read the trailing 7 in the extracted baseline as the footnote marker.",
-                "note": "The page 17 extract supports a missing finding on the Third National Communication’s projected annual warming for Albania’s coastal area relative to 1961–1990. The likely increases are 1.7°C (1.3–2.2°C) by 2030, 2.8°C (2.0–3.5°C) by 2050 and 3.2°C (2.4–4.1°C) by 2100. The separate footnote 7 indicates how to read the trailing digit. Its superscript placement still needs visual verification.",
-                "proof": []
-              },
-              {
                 "id": "Q0054",
                 "page": 42,
                 "status": "source-limit",
@@ -56607,8 +56633,12 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Replace Figure 8’s unassigned percentage series with action-to-share pairs supported by an intact legend or explicitly calculated from Table 4. The table supports an approximately 45% share for PA 9.",
-                "note": "Table 4 supports the missing replacement shares for all 15 actions. PA 9 accounts for 44.63% of the total, consistent with Figure 8’s 45% label. The visible legend ends at PA11, and the chart’s 10% for PA8 remains unexplained given the table-derived 9.46%.",
+                "note": "Table 4 on pages 42–43 supplies the totals needed to publish calculated shares for all 15 actions. PA9 calculates to 44.63%, consistent with Figure 8’s 45%. PA8 calculates to 9.46%, which rounds to 9%, and the basis for Figure 8’s 10% remains unexplained. The original legend ends at PA11, leaving PA12–PA15 without legend entries.",
                 "proof": [
+                  {
+                    "page": 43,
+                    "quote": "1,044,500.00"
+                  },
                   {
                     "page": 43,
                     "quote": "4,925,000.00"
@@ -56620,6 +56650,18 @@
                   {
                     "page": 44,
                     "quote": "Figure 8– Budget division according to Priority Actions"
+                  },
+                  {
+                    "page": 44,
+                    "quote": "10%"
+                  },
+                  {
+                    "page": 44,
+                    "quote": "PA8"
+                  },
+                  {
+                    "page": 44,
+                    "quote": "PA11"
                   }
                 ]
               },
@@ -56629,8 +56671,25 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add WBIF and the Adaptation Fund's regional window as examples of prospective regional funding opportunities. Preserve the separate point that fundraising should recognize proposal capacity-building as a priority. The general need for capacity to compete for grants is already covered.",
-                "note": "The page 107 extract names WBIF and the Adaptation Fund’s regional window as prospective funding opportunities and separately says fundraising should prioritize capacity to develop high-quality proposals. Both claims are already recorded. Their exact wording still needs verification against the physical page.",
-                "proof": []
+                "note": "The current findings already cover WBIF and the Adaptation Fund’s regional window as prospective funding options and separately cover the recommendation to prioritize proposal capacity-building in fundraising. The page 107 extract supplies anchors for both. Visual verification of the exact printed wording remains pending.",
+                "proof": [
+                  {
+                    "page": 107,
+                    "quote": "Western Balkans Investment Framework (WBIF)"
+                  },
+                  {
+                    "page": 107,
+                    "quote": "window of the Adaptation Fund."
+                  },
+                  {
+                    "page": 107,
+                    "quote": "Quality of Project Proposals - Building Capacity to Develop High-Quality Proposals"
+                  },
+                  {
+                    "page": 107,
+                    "quote": "will need to recognise this focus"
+                  }
+                ]
               },
               {
                 "id": "Q0172",
@@ -108370,19 +108429,15 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the FOLU row from Table 1 with explicit table attribution. It gives 1,722 Gg CO₂e in BAU and 549 Gg CO₂e in the NDC scenario for 2030, with a reported reduction of 1,174 Gg CO₂e or 68%. The FOLU narrative on context page 29 gives 1,772 kt CO₂e for BAU in 2030, so the two figures require reconciliation before either is presented as an unqualified sector total.",
-                "note": "Original Table 1 confirms the already recorded 2030 FOLU row of 1,722 Gg CO₂e under BAU and 549 under the NDC, with a reported reduction of 1,174 Gg CO₂e or 68%. The 1,772 kt CO₂e BAU value appears in the page 29 transcription. The original page 29 is needed to verify the apparent 50 kt CO₂e discrepancy and check for a reconciliation.",
+                "note": "The original Table 1 confirms the published 2030 FOLU row of 1,722 Gg CO₂e under BAU and 549 under the NDC, with a reported reduction of 1,174 Gg CO₂e (68%). The page 29 transcription gives 1,772 kt CO₂e for 2030 BAU, an apparent difference of 50 kt CO₂e. The original narrative value and any explanation for the difference still need verification.",
                 "proof": [
-                  {
-                    "page": 13,
-                    "quote": "Table 1. Summary of the mitigation reduction in 2030 (NDC compared to BAU scenario)"
-                  },
                   {
                     "page": 13,
                     "quote": "FOLU 1 722 549"
                   },
                   {
-                    "page": 13,
-                    "quote": "-1 174 -68%"
+                    "page": 29,
+                    "quote": "1,772 kt CO2e in 2030, which represents an evolution of +34.3%."
                   }
                 ]
               },
@@ -108392,15 +108447,15 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify whether the oil, hydro plus net electricity imports, and wood percentages belong to energy supply or final energy consumption. The paragraph mixes those labels, and page 15 provides separate captions for the two series.",
-                "note": "Figure 10 groups hydro and net electricity imports in an energy-supply chart measured in ktoe. The paragraph introduces the percentages with final-consumption wording. The original Figure 11 and 12 graphics are needed to verify the series attribution for all three categories, especially the combined hydro and import shares.",
+                "note": "The current findings attribute the oil and biomass shares to Figure 11’s energy-supply series. Original Figure 10 groups hydro and net electricity imports in its supply chart, while the paragraph introduces the percentages as final consumption. The original Figures 11 and 12 are needed to verify which series supports the combined shares of 26.69% in 2009 and 28.53% in 2016.",
                 "proof": [
                   {
                     "page": 14,
-                    "quote": "Figure 10. Energy supply (ktoe) by energy source for the period 2009-2016"
+                    "quote": "Final Energy Consumption by energy source for the year 2009 (%) and 2016 (%)"
                   },
                   {
                     "page": 14,
-                    "quote": "Final Energy Consumption by energy source for the year 2009 (%) and 2016 (%)"
+                    "quote": "Figure 10. Energy supply (ktoe) by energy source for the period 2009-2016"
                   }
                 ]
               },
@@ -108410,7 +108465,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the geographic cross-references for climatic Zones A and B before mapping them to the coastal spatial belts on pages 33–34. The climate paragraph and the spatial plan describe those letters in different geographic contexts.",
-                "note": "The original climate overview explicitly links Zone A to Map 1 and Zone B to Map 2. The map graphics are absent from the packet, so correspondence between the climatic areas and the coastal planning belts remains unverified.",
+                "note": "The original climate overview confirms Zone A’s reference to Map 1 and Zone B’s reference to Map 2. The current findings already record both references and Map 1’s planning-belt labels. What Map 2 depicts and whether either climatic area matches the boundaries of the same-letter planning belt remain unverified.",
                 "proof": [
                   {
                     "page": 32,
@@ -108474,19 +108529,15 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add L4 with its BAU reference of no reduction in harvesting losses. The modelled reduction progresses from 0.25% in 2021 to 3% in 2030, based on conservative expert judgment described on page 118.",
-                "note": "Add the L4 finding. Table 36 shows no reduction in fuelwood harvesting losses under BAU and models a progressive reduction under the NDC from 0.25% in 2021 to 3% in 2030. The supplied page 118 text attributes the projection to conservative expert judgment. The percentage denominator is unspecified.",
+                "note": "The L4 finding is still missing. Table 36 gives no reduction in fuelwood harvesting losses under BAU and models a progressive reduction under the NDC, from −0.25% in 2021 to −3% in 2030. The page 118 excerpt attributes the projection to conservative expert judgment. The percentage denominator is unspecified in these passages.",
                 "proof": [
-                  {
-                    "page": 116,
-                    "quote": "Improving efficiency of fuelwood harvest"
-                  },
                   {
                     "page": 116,
                     "quote": "No reduction of losses"
                   },
                   {
                     "page": 116,
-                    "quote": "reduction of the losses increases\nprogressively from -0.25% in 2021 to -\n3% in 2030."
+                    "quote": "progressively from -0.25% in 2021 to -\n3% in 2030."
                   }
                 ]
               },
@@ -108496,7 +108547,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the evidence on annual temperature anomalies, the 2040–2059 Warm Spell Duration Index, and the map of average maximum temperatures by 2050 comparing baseline, RCP 2.6 and RCP 8.5. The supplied text gives captions and scenarios but omits the plotted values.",
-                "note": "Add the spatial comparison from Map 4’s panels on page 122. The warmest colors cover more of western Albania under RCP 2.6 than in the baseline and extend farthest under RCP 8.5. The map leaves its baseline years and exact local temperatures unspecified. Figures 64 and 66 leave exact annual anomalies and box-plot statistics unlabelled.",
+                "note": "Map 4’s spatial comparison is still missing. The warmest colors cover more of western Albania under RCP 2.6 than in the baseline and extend farthest under RCP 8.5. The map leaves baseline years and exact local temperatures unlabelled. The current findings cover the Figure 64 trend and Figure 66 scenario comparisons. Those figures leave exact annual anomalies and exact box-plot statistics unlabelled.",
                 "proof": [
                   {
                     "page": 121,
@@ -108518,7 +108569,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the average minimum-temperature map by 2050 under the baseline, RCP 2.6 and RCP 8.5, and the historical Vlorë precipitation series for 1931–2007.",
-                "note": "Add the spatial comparison from Map 5. Warmer minimum-temperature colors spread across the western lowlands from the baseline through RCP 2.6 to RCP 8.5, while cooler colors persist in the northern and eastern interior. The map leaves its baseline years and exact local values unspecified. The Vlorë precipitation series is already recorded, and its individual annual amounts are unlabelled.",
+                "note": "Map 5’s spatial comparison is still missing. Warmer minimum-temperature colors spread across the western lowlands from baseline through RCP 2.6 to RCP 8.5, while cooler colors persist in the northern and eastern interior. The map leaves baseline years and exact local temperatures unlabelled. The Vlorë precipitation series is already recorded, and Figure 67 leaves exact annual amounts unlabelled.",
                 "proof": [
                   {
                     "page": 122,
@@ -138475,7 +138526,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Paragraph 31 on page 18 refers to a diagram linking the NAP components. The supplied text contains no diagram labels or connections, so those relationships could not be checked.",
-                "note": "Figure 4 uses four plus signs and an equals sign to show five components jointly informing priority investments in adaptation. The existing findings cover that relationship and all six rows. The loops beneath the information baseline, web portal, and priority investment rows have no labels or arrowheads, leaving their specific connections and direction unresolved.",
+                "note": "Figure 4 shows five components jointly informing priority adaptation investments, and the current findings cover all six rows. The loops beneath the information baseline, web portal, and priority investments rows lack labels and arrowheads, leaving which items they connect and in what direction unresolved.",
                 "proof": []
               }
             ],
@@ -245686,6 +245737,100 @@
                   "end": 1784
                 }
               ]
+            },
+            {
+              "id": "be9f9ae8453cc2f9ca8a",
+              "statement": "The joint EU NDC says the EU Methane Regulation and FF55 will work toward quantifying and eliminating methane emissions that occur outside the EU and are linked to EU fossil fuel consumption.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Energy"
+              ],
+              "stage": "Planned action",
+              "page": 10,
+              "quote": "the EU Methane Regulation combined with the FF55 will also directly work towards the quantification and elimination of the significantly larger methane emissions linked to EU fossil fuel consumption but occurring outside of the EU",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 10,
+                  "originalExcerpt": "the EU Methane Regulation combined with the FF55 will also directly work \ntowards the quantification and elimination of the significantly larger methane emissions \nlinked to EU fossil fuel consumption but occurring outside of the EU",
+                  "englishExcerpt": "",
+                  "start": 1257,
+                  "end": 1489
+                }
+              ]
+            },
+            {
+              "id": "901c4e415708fd74ac94",
+              "statement": "The joint EU NDC reports that the FF55 package improves monitoring in the land-use, land-use change and forestry sector through techniques such as remote sensing.",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Underway",
+              "page": 13,
+              "quote": "The FF55 reinforced the Land Use, Land Use Change and Forestry (LULUCF) sector",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 13,
+                  "originalExcerpt": "The FF55 reinforced the Land Use, Land Use Change and Forestry (LULUCF) sector",
+                  "englishExcerpt": "",
+                  "start": 993,
+                  "end": 1071
+                },
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 13,
+                  "originalExcerpt": "It also improves the monitoring, through \ntechniques such as remote sensing",
+                  "englishExcerpt": "",
+                  "start": 1315,
+                  "end": 1390
+                }
+              ]
+            },
+            {
+              "id": "3992b74c14ddba58e056",
+              "statement": "The joint EU NDC says FF55 calls for assessing how policy for land use and forestry can support efforts to halt and reverse biodiversity loss.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 13,
+              "quote": "The FF55 reinforced the Land Use, Land Use Change and Forestry (LULUCF) sector",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 13,
+                  "originalExcerpt": "The FF55 reinforced the Land Use, Land Use Change and Forestry (LULUCF) sector",
+                  "englishExcerpt": "",
+                  "start": 993,
+                  "end": 1071
+                },
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 13,
+                  "originalExcerpt": "calls for assessing synergies with halting and \nreversing biodiversity loss",
+                  "englishExcerpt": "",
+                  "start": 1396,
+                  "end": 1471
+                }
+              ]
             }
           ],
           "analysis": {
@@ -245693,12 +245838,9 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 47,
-            "reviewIssuesPages": [
-              10,
-              13
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
-            "accepted": 430,
+            "accepted": 433,
             "highlights": 4,
             "batchReceipts": [
               "8dab25edd18dbba9e22d72ed9bf61c09e87c738b2f869ff7367588b85ad9c1b8",
@@ -245713,8 +245855,10 @@
               7,
               8,
               9,
+              10,
               11,
               12,
+              13,
               15,
               17,
               18,
@@ -245772,43 +245916,10 @@
               44
             ],
             "reviewResolutionMethod": "regional-review-resolution-v1",
-            "reviewNotes": [
-              {
-                "id": "Q0014",
-                "page": 10,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the stated aim of the EU Methane Regulation and Fit for 55 to work toward quantifying and eliminating the larger methane emissions occurring outside the EU that are linked to EU fossil fuel consumption. Retain the uncertainty about their scale and the reductions.",
-                "note": "The missing finding is that the EU Methane Regulation and Fit for 55 will work toward quantifying and eliminating methane emissions that occur outside the EU and are linked to EU fossil fuel consumption. Existing findings already flag uncertainty about the scale and estimated reductions. Paragraph 51 leaves the comparator for “significantly larger” implicit.",
-                "proof": [
-                  {
-                    "page": 10,
-                    "quote": "In addition, the EU Methane Regulation combined with the FF55 will also directly work towards the quantification and elimination of the significantly larger methane emissions linked to EU fossil fuel consumption but occurring outside of the EU."
-                  },
-                  {
-                    "page": 10,
-                    "quote": "Neither the scale of these emissions nor the emissions reductions associated with this action are known with any certainty,"
-                  }
-                ]
-              },
-              {
-                "id": "Q0020",
-                "page": 13,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the strengthened LULUCF monitoring, including remote sensing, and the call to assess synergies with halting and reversing biodiversity loss.",
-                "note": "Paragraph 65 says Fit for 55 improves LULUCF monitoring, gives remote sensing as an example, and calls for assessing synergies with halting and reversing biodiversity loss. The monitoring improvement and the assessment call both still need findings.",
-                "proof": [
-                  {
-                    "page": 13,
-                    "quote": "It also improves the monitoring, through techniques such as remote sensing, and calls for assessing synergies with halting and reversing biodiversity loss."
-                  }
-                ]
-              }
-            ],
+            "reviewNotes": [],
             "sourceLimitPages": []
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Page-by-page review complete",
           "earlierHighlights": [
             {
               "id": "5995ad37cf8ea77d0604",
@@ -252518,9 +252629,7 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 23,
-            "reviewIssuesPages": [
-              18
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
             "accepted": 197,
             "highlights": 7,
@@ -252566,16 +252675,23 @@
               {
                 "id": "Q0013",
                 "page": 18,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "detail-not-reported",
                 "question": "Identify the metric as 100-year global warming potential under the IPCC Fifth Assessment Report. The supplied text renders the time horizon as “100 timescale.”",
-                "note": "The page 18 transcription identifies Global Warming Potential under the IPCC’s Fifth Assessment Report and reads “100 timescale,” which the existing finding already records. The packet supplies no original page image to verify whether the printed text specifies years.",
-                "proof": []
+                "note": "The current finding captures the Global Warming Potential metric and its IPCC Fifth Assessment Report basis. The original leaves the unit of “100” unstated, so the requested 100-year horizon remains unverified.",
+                "proof": [
+                  {
+                    "page": 18,
+                    "quote": "Global Warming Potential on a 100 timescale"
+                  }
+                ]
               }
             ],
-            "sourceLimitPages": []
+            "sourceLimitPages": [
+              18
+            ]
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Review complete with source limitations",
           "earlierHighlights": [
             {
               "id": "400e5c233201bb8da4a2",
@@ -268642,7 +268758,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the EAEU electricity market launch as a prospective development anticipated from 2025 in the 2023 NDC, with the market described as lacking GHG regulation. Classify the country’s geography and climate as national context. Quote the full passage establishing the science, education, technology-transfer and research portfolio needs. Across the page 11 continuation, distinguish the financing measures’ link to demonopolization from the broader call for market, regulatory and economic reforms.",
-                "note": "Page 10 confirms the anticipated EAEU market launch from 2025, the absence of greenhouse gas regulation, and Kazakhstan’s geography and climate as national context. It also supplies the full passage on science, education, technology transfer and research. The page 11 transcription links the financing measures to demonopolization and separately calls for broader reforms. That continuation still needs checking against the physical page, and the 2023 NDC submission year still needs an original citation.",
+                "note": "The original page 10 confirms the anticipated EAEU electricity market launch starting in 2025, the market’s lack of greenhouse gas regulation, and Kazakhstan’s geography and climate as national context. The current findings cover these points and the research needs, and distinguish the financing measures linked to demonopolization from the broader reforms. The financing and reform wording still needs verification on the original page 11, and a printed anchor for the NDC’s 2023 submission year remains unverified.",
                 "proof": [
                   {
                     "page": 10,
@@ -289514,15 +289630,11 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Flag the conflicting reported energy-sector shares. Page 14 gives 70.8% and page 24 gives 79.8%, with both giving 278.5 MtCO₂e for 2023. Preserve the section attribution, verify the denominators, and use the reconciled figure for any unqualified inventory claim. The 79.8% figure is consistent with the reported total of about 349.2 MtCO₂e.",
-                "note": "The original page 14 prints 278.5 MtCO₂e (70.8%) for energy and 349,22 MtCO₂e for total net emissions in 2023. The 79.8% figure appears in the supplied transcription of page 24. The original pages 24 and 25 are needed to verify the second share and check whether the edition explains the denominators or reconciles the figures.",
+                "note": "The current findings already record both shares with their section attributions. The original page 14 confirms 70.8%. The page 24 transcription reads “contributing 79.8% (278.5 MtCO₂e) of the total in 2023”. The original page 24 is needed to verify that wording and check for the denominators used for the two shares and any explanation of the discrepancy.",
                 "proof": [
                   {
                     "page": 14,
-                    "quote": "The energy sector remained the dominant source at 278.5\nMtCO₂e (70.8%) in 2023"
-                  },
-                  {
-                    "page": 14,
-                    "quote": "total net GHG emissions were 349,22 MtCO₂e in 2023"
+                    "quote": "The energy sector remained the dominant source at 278.5 MtCO₂e (70.8%) in 2023"
                   }
                 ]
               }
@@ -320492,9 +320604,7 @@
             "reviewedPages": 108,
             "reviewIssuesPages": [
               15,
-              22,
-              51,
-              56
+              22
             ],
             "remainingPages": [],
             "accepted": 1024,
@@ -320648,7 +320758,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Clarify how the EU funding total of more than EUR 370 million relates to the two stated sector amounts, which sum to EUR 370 million. Retain the source’s reported precision pending clarification.",
-                "note": "The transcription reports a total above EUR 370 million and two allocations that sum to EUR 370 million. Physical page 15 is missing from the packet, so the original wording and any explanation for the difference remain unverified.",
+                "note": "The page 15 transcription reports more than EUR 370 million in total funding and two allocations that sum to EUR 370 million. The current findings preserve both figures. The original page is needed to verify the wording and whether the passage gives an exact total or explains the difference.",
                 "proof": []
               },
               {
@@ -320657,7 +320767,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Preserve attribution and flag the 2021 sector-share discrepancy. The listed 3%, 7% and 4% sum to 14%, while the narrative states a 13% non-energy remainder. Check the inventory basis before combining the 87% energy share with the separately reported demand and supply totals on pages 22–23.",
-                "note": "Correct the timing in the existing attribution. The original gives 2021 as the emissions year and cites a KEPA report dated 2022. The listed non-energy shares sum to 14%, against a stated 13%, and the pages leave the inventory basis for comparing the 87% energy share with the demand and supply totals unresolved.",
+                "note": "Correct the attribution to identify 2021 as the emissions year and 2022 as the date of the cited KEPA report. Flag that the three printed non-energy shares sum to 14% against the stated 13%. A common inventory basis for the 87% share and the 8.962 MtCO₂eq demand and supply subtotal remains unverified.",
                 "proof": [
                   {
                     "page": 22,
@@ -320780,20 +320890,38 @@
               {
                 "id": "Q0040",
                 "page": 51,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "detail-not-reported",
                 "question": "Record lower livestock numbers as an NDC scenario assumption and identify improved manure management as a measure. Give the 2030 horizon and BAU comparator for the 307 ktCO₂eq enteric fermentation and 29 ktCO₂eq manure management reductions, and retain the NDC qualifier for the organic farming projection. Link the integrated waste facilities to the single 30 ktCO₂eq waste abatement finding on page 53.",
-                "note": "Page 51 confirms the livestock assumption, manure measures, BAU comparator, organic farming projection and link between integrated waste facilities and the 30 ktCO₂eq estimate for 2030. The sentence reporting the 307 and 29 ktCO₂eq reductions gives no year, and Figure 24 supplies no exact 2030 values for those reductions.",
-                "proof": []
+                "note": "The current findings capture the livestock assumption, manure measures, organic farming projection and the facilities behind the 30 ktCO₂eq waste estimate. Page 51 gives 307 and 29 ktCO₂eq relative to BAU without stating their projection year. Figure 24 marks 2030 but gives no exact 2030 reduction against BAU for either subsector.",
+                "proof": [
+                  {
+                    "page": 51,
+                    "quote": "Avoided vs. BAU"
+                  }
+                ]
               },
               {
                 "id": "Q0044",
                 "page": 56,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "contradictory-source",
                 "question": "Verify the internal renewable water volume against the referenced water strategy. The printed ‘3.3 billion BCM annually’ is internally inconsistent because BCM already means billion cubic metres. The supplied text does not establish a corrected value.",
-                "note": "The transcription reads “3.3 billion BCM annually,” which repeats the billion multiplier. The packet lacks the original page 56 image and the cited water strategy, so the printed wording and intended annual volume remain unverified.",
-                "proof": []
+                "note": "The page 56 transcription gives the internal volume as “3.3 billion BCM annually,” and page 7 defines BCM as billion cubic metres. The doubled multiplier conflicts with the scale implied by the external volume and its stated 10% share. The intended annual internal volume remains unresolved.",
+                "proof": [
+                  {
+                    "page": 7,
+                    "quote": "BCM Billion Cubic Meters"
+                  },
+                  {
+                    "page": 56,
+                    "quote": "0.3 billion cubic meters (BCM) per year, constituting a mere 10% of the nation’s total water reserves."
+                  },
+                  {
+                    "page": 56,
+                    "quote": "Internally, Kosovo has renewable water resources totalling 3.3 billion BCM annually."
+                  }
+                ]
               },
               {
                 "id": "Q0046",
@@ -320909,6 +321037,8 @@
               24,
               25,
               32,
+              51,
+              56,
               59,
               60,
               69,
@@ -365369,8 +365499,6 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 94,
             "reviewIssuesPages": [
-              36,
-              39,
               40,
               48
             ],
@@ -365415,6 +365543,7 @@
               35,
               37,
               38,
+              39,
               42,
               43,
               45,
@@ -365527,15 +365656,11 @@
               {
                 "id": "Q0031",
                 "page": 36,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "unclear-scope",
                 "question": "Add all four unconditional Table 5 actions and their 2030 and 2035 reduction estimates. They are the 300 MW Toru-Aygyr solar plant in 2026, 171 MW Toktogul and Uch-Kurgan modernisation in 2027, continued Gazprom KR household gasification covering 60% of households, and energy-saving lighting in Bishkek and Osh. Preserve the dates as printed and verify the lighting overlap with the separate conditional Osh measure on page 37 before treating the estimates as independent effects.",
-                "note": "All four unconditional actions and their estimates are already recorded. Page 36 gives Bishkek and Osh a joint estimate of 1,914.70 kt CO₂e in each target year and leaves the 2030 estimate unexplained for a measure dated 2035. The conditional Osh row is available only as supplied text, so the overlap and independence of the estimates remain unverified against the original pages.",
+                "note": "The current findings cover all four unconditional actions and record that the conditional lighting row also covers Osh. Page 36 gives a joint Bishkek and Osh reduction of 1,914.70 kt CO₂e in each target year for the action dated 2035. The row gives no Osh-only allocation or project boundaries to establish whether the conditional Osh reductions are additional, and gives no basis for the 2030 estimate.",
                 "proof": [
-                  {
-                    "page": 36,
-                    "quote": "GHG Emission Reductions,\nkt CO₂e"
-                  },
                   {
                     "page": 36,
                     "quote": "1,914.70"
@@ -365543,21 +365668,12 @@
                 ]
               },
               {
-                "id": "Q0035",
-                "page": 39,
-                "status": "follow-up",
-                "category": "",
-                "question": "Recover the unconditional CNG measure of 1,000 additional vehicles per year and its cumulative reductions of 6.06 and 11.11 kt CO₂e. Recover the four conditional activity indicators for EVs, micromobility, cycling and ATMS, including the micromobility endpoint counts. Preserve each Table 6 reduction estimate and the WM, conditional and combined subtotals of 67.01, 158.48 and 225.49 kt CO₂e respectively in each year. Scope the separate cumulative projections for those four conditional measures to the WAM activity levels and international-support condition.",
-                "note": "Table 6 supplies the missing conditional micromobility indicator: 2,000 additional e-scooters and unicycles annually, reaching 15,000 by 2030 and 16,000 by 2035. The row leaves the starting count and the years of annual additions unspecified.",
-                "proof": []
-              },
-              {
                 "id": "Q0037",
                 "page": 40,
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the Figure 4 Energy inventory reference of 10,653.38 kt CO₂e for 2023. Reconcile Figure 4’s labelled 2035 WAM value of 7,251.80 kt CO₂e with Tables 11 and 12. Subtracting the international-support contribution from the figure’s BAU gives 11,197.05 kt CO₂e, and subtracting the combined contribution gives 8,341.69 kt CO₂e.",
-                "note": "Figure 4 confirms the recorded 2023 inventory reference of 10,653.38 kt CO₂e and labels 2035 BAU at 19,625.34 and WAM at 7,251.80 kt CO₂e. Subtracting the reductions in the supplied table text from BAU gives 11,197.05 with international support alone or 8,341.69 combined. The physical pages for Tables 11 and 12 are absent, so the figures and their comparability still need verification.",
+                "note": "Figure 4 confirms the published 2023 Energy inventory reference of 10,653.38 kt CO₂e and labels 2035 BAU at 19,625.34 and WAM at 7,251.80 kt CO₂e. The stated subtractions give 11,197.05 and 8,341.69 kt CO₂e. The physical pages for Tables 11 and 12 are needed to verify the printed 2035 Energy reduction entries, their accounting scope, and any explanation of the discrepancy.",
                 "proof": [
                   {
                     "page": 40,
@@ -365583,24 +365699,22 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the missing IPPU contribution row. The domestic contribution is zero in both years, and the internationally supported and combined contributions are 1.24% of BAU net emissions or 219.63 kt CO₂e in 2030, and 1.74% or 415.99 kt CO₂e in 2035. Keep the table’s internationally supported and combined columns distinct when linking them to Figure 3 and the section 4 benchmarks.",
-                "note": "Table 11 confirms the IPPU finding already in existing. Domestic reductions are zero in both years. The separate international-support and combined columns each report 1.24% of BAU net emissions (219.63 kt CO₂e) in 2030 and 1.74% (415.99 kt CO₂e) in 2035. The national domestic and international-support totals round to the targets transcribed on page 13. The original Figure 3 and the section 4 numerical benchmark passage are still needed to verify the requested linkage.",
+                "note": "The published IPPU finding matches Table 11. Domestic reductions are zero in both years, and the separate international-support and combined columns each report 1.24% (219.63 kt CO₂e) in 2030 and 1.74% (415.99 kt CO₂e) in 2035. The requested cross-references to Figure 3 and the section 4 numerical benchmarks still need verification against their original pages.",
                 "proof": [
                   {
                     "page": 48,
+                    "quote": "Table 11. Summary of NDC3.0 Indicators by Sector for 2030 and 2035."
+                  },
+                  {
+                    "page": 48,
                     "quote": "Contribution with International Support"
-                  },
-                  {
-                    "page": 48,
-                    "quote": "IPPU 0.00% 0.00% 0 0 1.24% 1.74% 219.63 415.99 1.24% 1.74% 219.63 415.99"
-                  },
-                  {
-                    "page": 48,
-                    "quote": "Total 18.44% 16.32% 3,277.45 3,907.81 29.66% 38.56% 5,273.31 9,234.83 48.10% 54.87% 8,550.77 13,142.63"
                   }
                 ]
               }
             ],
-            "sourceLimitPages": []
+            "sourceLimitPages": [
+              36
+            ]
           },
           "status": "Page-by-page review with open questions",
           "earlierHighlights": [
@@ -407241,7 +407355,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add paragraph 14’s quality-of-life objective covering access to safe water, energy, sewerage, roads and information technologies. Preserve the direct or indirect contribution of key-sector adaptation measures to SDG targets 1.5, 5.5, 5.a, 6.4, 6.6, 9.1, 9.4, 11.2, 13.1, 13.2, 13.3, 15.2, 15.3, 15.5 and 15.9.",
-                "note": "The quality-of-life objective and all five access areas are already covered. Paragraph 14 also says that achieving the objective depends largely on resilience measures in key economic sectors and that those measures contribute directly or indirectly to 15 SDG targets. That linkage and the full target list still need a finding.",
+                "note": "The existing finding covers the quality-of-life objective and all five access areas. The remaining finding is that achieving the objective depends largely on planned resilience measures in key economic sectors, which collectively contribute directly or indirectly to the 15 SDG targets listed in paragraph 14.",
                 "proof": [
                   {
                     "page": 4,
@@ -467135,7 +467249,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "For C0268, retain the seven towns and Japanese support and cite page 66 for the aggregate report that approximately 20 supported municipalities had developed plans with detailed actions. The text gives no town-by-town completion status. Verify the intended meaning of the printed phrase “floss control measures” before normalizing it to flood control. Also capture the recommendation for active engagement of women and marginalized groups in the inspectorate’s wider disaster risk management collaborations.",
-                "note": "The page 63 and 66 transcriptions support the existing findings on the seven Japan-supported towns, the roughly 20 supported municipalities that developed plans with detailed actions, and the recommendation to engage women and marginalized groups in the Inspectorate’s wider collaborations. The packet contains no physical page images, so the intended meaning of “floss control measures” and whether this edition reports completion for each town remain unverified.",
+                "note": "Current findings already cover the seven Japan-supported towns, the aggregate report of about 20 municipalities with detailed action plans, and the recommendation to engage women and marginalized groups in the Inspectorate’s wider collaborations. The packet contains transcriptions but no physical page images. The intended meaning of “floss control measures” and which of the seven towns completed their plans remain unverified against the original.",
                 "proof": []
               }
             ],
@@ -509607,7 +509721,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Keep the cross-sectoral 31% share tied to Figure 3.4-5. Its implied disbursement amount differs materially from the EUR 63.3 million reported on page 50. Figure 3.4-7 on page 51 also gives different sums in its annual and donor panels. Preserve the reported figures with their respective panel or paragraph scopes.",
-                "note": "Figure 3.4-5 verifies the 31% cross-sectoral share of 2014–2019 disbursements and gives no euro denominator. The printed amounts in Figure 3.4-4 sum to EUR 356.41 million, which would imply about EUR 110.49 million if that sum were the denominator. The page 50 text reports EUR 63.3 million disbursed against about EUR 190.4 million committed. The supplied Figure 3.4-7 labels sum to EUR 63.29 million in annual panel A and EUR 112.22 million in donor panel B. The original pages 50 and 51 are needed to verify those scopes and check for a reconciliation.",
+                "note": "Figure 3.4-5 gives cross-sectoral action 31% of 2014–2019 disbursements and leaves the euro denominator unprinted. The labels in Figure 3.4-4 sum to EUR 356.41 million, which would imply about EUR 110.49 million only if that sum were the denominator. The original pages 50 and 51 are needed to verify the scope of the reported EUR 63.3 million, the periods and coverage of both Figure 3.4-7 panels, and whether the edition reconciles the figures.",
                 "proof": [
                   {
                     "page": 49,
@@ -509619,7 +509733,7 @@
                   },
                   {
                     "page": 49,
-                    "quote": "Figure 3.4-4: Actual disbursements of donor countries and agencies for targeted adaptation projects and projects with adaptation co-benefits (M EUR)."
+                    "quote": "Actual disbursements of donor countries and agencies for targeted adaptation projects and projects with adaptation co-benefits (M EUR)."
                   }
                 ]
               }
@@ -598313,12 +598427,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "The supplied text includes captions for the water and tourism vulnerability summary diagrams but omits their contents. The underlying findings require the diagrams for verification.",
-                "note": "The water panel is on page 8. The tourism caption is on page 8, but the panel and both percentages are on page 9, which corrects the page attribution of the existing tourism findings. The panel leaves both reference years and the precise workforce denominator for 42.5% unspecified. It is unclear whether 9.3% covers all tourism businesses or only accommodation and restaurant businesses.",
+                "note": "The water panel is on physical page 8. Correct the page-8 citations for the published tourism panel findings, including both percentages, to physical page 9. The tourism caption is on page 8. The panel leaves both reference years, the precise workforce denominator for 42.5%, and the business population covered by 9.3% unspecified.",
                 "proof": [
-                  {
-                    "page": 8,
-                    "quote": "Figure 2.2: Water Summary Diagram"
-                  },
                   {
                     "page": 8,
                     "quote": "Figure 2.3: Tourism summary diagram"
@@ -598331,12 +598441,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "The supplied text includes captions for the health and cross-cutting vulnerability summary diagrams but omits their contents. The underlying findings require the diagrams for verification.",
-                "note": "Page 9 contains the health panel and ends with the cross-cutting caption. The cross-cutting panel and any separate cross-cutting vulnerability findings remain unverified because the original continuation page was not supplied.",
+                "note": "The health panel on physical page 9 confirms the published health findings. Page 9 ends with the cross-cutting caption. The original continuation page is needed to verify the citations for the published cross-cutting objectives and measures and to check whether the panel contains separate vulnerability findings.",
                 "proof": [
-                  {
-                    "page": 9,
-                    "quote": "Figure 2.4: Health summary diagram"
-                  },
                   {
                     "page": 9,
                     "quote": "Figure 2.5: Cross cutting summary diagram"
@@ -598349,12 +598455,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Limit the zero 2023 baseline to the basic water-sector CCAP implementation indicators. The individual flood indicator passports have separate baseline entries.",
-                "note": "Page 189 confirms the zero 2023 baseline for the basic water-sector CCAP implementation indicators covering analyses, training, technological solutions, and plans, policies or strategies. The separate W1, W2 and H2 baseline entries still require verification on their original passport pages.",
+                "note": "The page 189 excerpt places the zero 2023 baseline in the basic water-sector implementation table, consistent with the published finding. The separate W1, W2 and H2 initial-data entries still need verification on their passport pages. The W1 excerpt ends at the calculation formula heading, and the page 210 TBC entry belongs to the ski-day indicator.",
                 "proof": [
-                  {
-                    "page": 189,
-                    "quote": "Initial data (2023)"
-                  },
                   {
                     "page": 189,
                     "quote": "the baseline indicator values are set at zero."
@@ -611080,12 +611182,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Qualify the continuity and notation claims. Distinguish the existing inventory from target coverage using pages 1, 2 and 11. Attribute the NO list to the page 3 narrative and preserve the annex's year- and gas-specific codes. Annex I records mineral-products emissions in 1990, 2005 and 2010, and gives prescribed savannah burning an NE aggregate with NO for CH4 and N2O.",
-                "note": "Page 3 reports continuity for sources, sinks and activities in the previous NDC and GHG inventory. Its narrative lists mineral industry and prescribed savannah burning as ‘not occurring’ (NO). Existing findings already distinguish LULUCF inventory coverage from its exclusion from the 1990 reference point and reduction target. The relevant Annex I rows and headers are absent from the packet. The mineral-products emissions and codes for 1990, 2005 and 2010 and the 2018 savannah-burning codes for the aggregate, CH₄ and N₂O still need verification.",
+                "note": "Page 3 lists mineral industry and prescribed savannah burning as ‘not occurring’ (NO). Current findings already capture that attribution and distinguish inventory continuity from the exclusion of LULUCF from the reference point and target. The original Annex I rows and column headings are needed to verify the mineral-products emissions and any associated codes for 1990, 2005 and 2010, and the reported 2018 savannah-burning codes of NE for the aggregate and NO for CH₄ and N₂O.",
                 "proof": [
-                  {
-                    "page": 3,
-                    "quote": "All sources, sinks and activities included in the previous NDC and GHG inventory continue to be included."
-                  },
                   {
                     "page": 3,
                     "quote": "The notation key ‘not occurring’ (NO) has been used for the following categories"
@@ -679975,7 +680073,6 @@
             "reviewedPages": 180,
             "reviewIssuesPages": [
               26,
-              38,
               39,
               47
             ],
@@ -680237,26 +680334,43 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the unit of the drought-year frequency changes against Appendix A1.3.3. An additive reading of the printed +30% and +40% would mean increases of 30 and 40 percentage points from the 10% baseline, giving shares of 40% and 50%. The supplied page leaves the percent notation ambiguous.",
-                "note": "The original prints a 10% baseline and changes of +30% and +40%. Appendix A1.3.3 is referenced but absent from the packet. Whether the changes are percentage-point increases yielding shares of 40% and 50% remains open.",
+                "note": "The current finding captures Table 1’s 10% baseline and the printed +30% and +40% changes. Appendix A1.3.3 is needed to verify whether those changes are percentage-point increases yielding drought-year shares of 40% and 50%.",
                 "proof": [
                   {
                     "page": 26,
                     "quote": "increased by +30% in 2001-2020 (+40% in 2011-2020) compared to 1961-1990. In 1961-1990 the frequency was 10%."
-                  },
-                  {
-                    "page": 26,
-                    "quote": "(Appendix A1.3.3.)"
                   }
                 ]
               },
               {
                 "id": "Q0044",
                 "page": 38,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "detail-not-reported",
                 "question": "Cite the storm and hail row’s own implementation and beneficiary cells for anti-hail nets, windbreak belts, wind-resilient planting choices, subsidies and risk education. The same subsidy and education wording also appears in the frost row, where it describes storm and hail protection. The supplied text leaves the frost subsidy method unclear.",
-                "note": "The existing findings cover the storm and hail recommendations, priority beneficiaries, repeated wording in the frost row, and planned frost subsidy increases. The original table cells still need checking for exact citations. The intended frost implementation method and subsidy eligibility for fogging, heating and air mixing remain unverified.",
-                "proof": []
+                "note": "The current findings capture the storm and hail recommendations, their priority beneficiaries, and the repeated wording in the frost row. Table 7 gives no frost-specific implementation instructions in that cell. Measure 10 and activity 4.3.2 specify planned frost subsidy increases and leave eligibility for fogging, heating and air mixing unspecified.",
+                "proof": [
+                  {
+                    "page": 38,
+                    "quote": "Protect plantations against frost in growing season"
+                  },
+                  {
+                    "page": 38,
+                    "quote": "Increasing the capacity to implement storm and hail protection by providing subsidies to agricultural producers for its implementation, and by educating about risks."
+                  },
+                  {
+                    "page": 38,
+                    "quote": "Fruit growing and viticulture"
+                  },
+                  {
+                    "page": 55,
+                    "quote": "subsidies for frost protection systems"
+                  },
+                  {
+                    "page": 103,
+                    "quote": "4.3.2 Increasing total subsidy amount for frost protection for perennial plantations and mother plantations"
+                  }
+                ]
               },
               {
                 "id": "Q0045",
@@ -680264,7 +680378,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "The forestry table repeats the agriculture table’s entire consequences column, including damage to agricultural infrastructure. Preserve the wording as a literal table attribution and verify the underlying forestry applicability before treating those entries as independently established forest impacts.",
-                "note": "The original Table 8 has one Consequences cell spanning all four hazard groups, and the existing findings preserve its entries as table attributions. The agriculture impacts table is absent from the packet. The alleged duplication and independent evidence that the entries apply to forestry remain unverified.",
+                "note": "The original Table 8 places all five consequences in one cell spanning the four hazard groups. The current findings attribute those entries to Table 8. Verification still requires the agriculture impacts table for the duplication claim and separate evidence that the listed consequences apply to forestry.",
                 "proof": [
                   {
                     "page": 39,
@@ -680300,7 +680414,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "The English text says Serbia 'still has implemented' an accessible integrated biodiversity system, then presents limited monitoring as the consequence and calls for public database access. Verify the apparent missing negation before stating the system's implementation status. Classify the heavy-rainfall and root-rot finding under Climate and Biodiversity, Land Use, Forestry, and Ecosystems.",
-                "note": "The existing heavier-precipitation and root-rot finding belongs under Climate and Biodiversity, Land Use, Forestry, and Ecosystems. The supplied transcription gives “still has implemented” and recommends online INISB access. The original wording, possible omitted negation, and implementation and access status remain unverified.",
+                "note": "The existing root-rot finding matches Table 12 on biodiversity. The page 47 transcription reads “still has implemented” and recommends making INISB available online. The packet supplies no physical page image to verify the printed wording or determine whether the edition resolves the possible missing negation and the system’s implementation and access status.",
                 "proof": []
               },
               {
@@ -680345,6 +680459,7 @@
               }
             ],
             "sourceLimitPages": [
+              38,
               40,
               137,
               164
@@ -740497,7 +740612,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Identify the 36%, 23%, 22%, 13% and 6% shares as the Figure 8 breakdown and flag its denominator. Page 26 calls them shares of total emissions, but the national sector totals on page 25 and the national shares on page 29 point toward a breakdown within energy.",
-                "note": "The original page 26 confirms all five Figure 8 shares, and the accompanying prose describes them as shares of total GHG emissions. The caption gives no denominator. Pages 25 and 29 are supplied only as text, so the reported discrepancy and the proposed energy-sector denominator remain unverified against the originals.",
+                "note": "The current finding records all five shares. Page 26 describes them as shares of total GHG emissions, and Figure 8 itself gives no denominator. The original pages 25 and 29 are needed to verify the apparent discrepancy and assess whether Figure 8 uses an energy-sector denominator.",
                 "proof": [
                   {
                     "page": 26,
@@ -773020,6 +773135,56 @@
                   "end": 463
                 }
               ]
+            },
+            {
+              "id": "99daf51a17a2cd283f47",
+              "statement": "Citing its first biennial transparency report, Uzbekistan’s NDC reports that GDP carbon intensity in 2022 was around 35–40 percent lower than in 2010 and says the reduction needs to be maintained through the 2030 target year.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": null,
+              "page": 13,
+              "quote": "The progress in fulfilling the NDC 2.0 commitments to date is presented in the First Biennial Transparency Report (BTR1).",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-cf8fc8e1c801c35a",
+                  "page": 13,
+                  "originalExcerpt": "The progress  in fulfilling the NDC 2.0 commitments to date is presented in the First Biennial \nTransparency Report (BTR1).",
+                  "englishExcerpt": "",
+                  "start": 1945,
+                  "end": 2068
+                },
+                {
+                  "documentId": "doc-cf8fc8e1c801c35a",
+                  "page": 13,
+                  "originalExcerpt": "According to the report, as of 2022, the reduction in GDP carbon \nintensity was approximately 35 -40 percent compared to the 2010 level.",
+                  "englishExcerpt": "",
+                  "start": 2070,
+                  "end": 2206
+                },
+                {
+                  "documentId": "doc-cf8fc8e1c801c35a",
+                  "page": 13,
+                  "originalExcerpt": "40 percent compared to the 2010 level",
+                  "englishExcerpt": "",
+                  "start": 2168,
+                  "end": 2205
+                },
+                {
+                  "documentId": "doc-cf8fc8e1c801c35a",
+                  "page": 13,
+                  "originalExcerpt": "the target year is 2030, \nand the achieved level of reduction must be maintained until the specified date.",
+                  "englishExcerpt": "",
+                  "start": 2300,
+                  "end": 2406
+                }
+              ]
             }
           ],
           "analysis": {
@@ -773028,11 +773193,10 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 60,
             "reviewIssuesPages": [
-              13,
               60
             ],
             "remainingPages": [],
-            "accepted": 832,
+            "accepted": 833,
             "highlights": 7,
             "batchReceipts": [
               "2bc13240ffdac884b3fc9be9d657ce6f8a1536825aa741200732472e7cbd20f0",
@@ -773051,6 +773215,7 @@
               10,
               11,
               12,
+              13,
               14,
               15,
               16,
@@ -773152,21 +773317,12 @@
             "reviewResolutionMethod": "regional-review-resolution-v1",
             "reviewNotes": [
               {
-                "id": "Q0013",
-                "page": 13,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the 2010–2022 net emissions increase of 16.7 percent, or 28.8 million tons CO₂ equivalent, and place the 5.94 tons CO₂ equivalent per person figure in the 2022 inventory context. The 35–40 percent decrease in GDP carbon intensity in 2022 was interim progress and the source requires sustaining the reduction through the 2030 target year. Describe continued reduction as assessed potential and cite the antecedent identifying the intensity trends when reporting the source’s assessment of measure effectiveness.",
-                "note": "The missing finding is that the NDC, citing BTR1, reports an interim GDP carbon intensity reduction of approximately 35–40 percent in 2022 compared with 2010. The original page says the reduction must be maintained through the 2030 target year. The supplied page 29 figures imply a decline of about 43 percent, and the difference remains unreconciled.",
-                "proof": []
-              },
-              {
                 "id": "Q0076",
                 "page": 60,
                 "status": "follow-up",
                 "category": "",
                 "question": "Qualify the reported November 2024 Cabinet approval of the National Transparency System concept as the narrative’s account. Footnote 167 repeats Presidential Resolution No. RP-213 of June 5, 2024. The Cabinet instrument and its date need corroboration.",
-                "note": "The supplied page 60 text reports Cabinet approval in November 2024 and gives Presidential Resolution No. RP-213 of June 5, 2024 in footnote 167. Both points are already recorded. The packet lacks the original page 60 image, so the exact footnote and any corroboration within this edition of the Cabinet decree’s identity and approval date remain unverified.",
+                "note": "The current findings already attribute the reported November 2024 Cabinet approval to the monitoring narrative and record that footnote 167 cites Presidential Resolution No. RP-213 of June 5, 2024. The packet supplies page 60 as extracted text. The Cabinet decree’s identity and corroboration of its reported November approval date remain unverified against the original.",
                 "proof": []
               }
             ],
@@ -785771,7 +785927,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Qualify the reported 34% non-energy share for 2017. The same page gives Energy as 76.3%, and agriculture, IPPU and waste sum to 23.7% on the gross-emissions basis. Table 2.2.1 supports approximately 18% for 2010 and 24% for 2017 on that basis. Page 19 gives no denominator that reconciles 34%.",
-                "note": "The missing finding is page 19’s reported rise in the non-energy share from around 18% in 2010 to 34% in 2017, with a qualification. The three printed non-energy sector shares sum to 23.7% in 2017, consistent with Table 2.2.1 on a gross basis excluding FOLU. The denominator for 34% remains unspecified.",
+                "note": "The findings still need the reported rise in the non-energy share from around 18% in 2010 to 34% in 2017. Flag that the three printed non-energy sector shares sum to 23.7% in 2017, consistent with Table 2.2.1 on a gross basis excluding FOLU. Page 19 gives no denominator for the 34% figure.",
                 "proof": [
                   {
                     "page": 19,
@@ -785780,6 +785936,14 @@
                   {
                     "page": 19,
                     "quote": "\"Agriculture\" accounts for 17.8%, \"Industrial Processes and Product Use\" – 4.5% and \"Waste\" – 1.4%."
+                  },
+                  {
+                    "page": 20,
+                    "quote": "Total for sector 163,380.91 144,407.83"
+                  },
+                  {
+                    "page": 20,
+                    "quote": "Amount without FOLU 200,065.79 189,207.60"
                   }
                 ]
               },
@@ -785789,27 +785953,23 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add Industry and mining to natural gas extraction and processing. Identify category shares as the table’s reported shares and flag the 2017 oil production and refining share of 1.7% as internally inconsistent with the printed amount of 1,872.12 Gg CO2-eq on the basis implied by neighboring rows. The table gives no reconciliation.",
-                "note": "The missing finding is the oil production and refining row. It reports 2,732.12 Gg CO₂-eq and a 1.2% share in 2010, and 1,872.12 Gg CO₂-eq and a 1.7% share in 2017. The nearby transport rows imply about 0.9% for the 2017 oil amount. The table leaves that discrepancy unexplained. The natural gas amounts and printed shares are already captured. The table lists that row under Energy, and the proposed Industry and mining tag remains unverified.",
+                "note": "The oil production and refining finding is still missing. Table 2.2.1 prints 2,732.12 Gg CO₂-eq and 1.2% for 2010, and 1,872.12 Gg CO₂-eq and 1.7% for 2017. The neighboring transport rows imply about 0.9% for the 2017 oil amount on their apparent common basis. The table gives no reconciliation. The natural gas finding already identifies its shares as printed, and the proposed Industry and mining tag is an editorial classification for a row the table places under Energy.",
                 "proof": [
                   {
                     "page": 20,
-                    "quote": "Oil production and refining"
+                    "quote": "Oil production and refining 2,732.12 1.2 1,872.12 1.7"
                   },
                   {
                     "page": 20,
-                    "quote": "1,872.12"
+                    "quote": "Road transport 7,465.28 3.2 11,900.08 5.7"
                   },
                   {
                     "page": 20,
-                    "quote": "1.7"
+                    "quote": "Other means of transport 5,375.21 2.3 3,781.49 1.8"
                   },
                   {
                     "page": 20,
                     "quote": "Column D – this category's contribution to total emissions, %, in 2017."
-                  },
-                  {
-                    "page": 20,
-                    "quote": "Extraction, processing, transportation of natural gas"
                   }
                 ]
               }
@@ -818043,7 +818203,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the policy basis for developing the regional and sectoral plans. Include the 2019–2030 green economy strategy, national SDGs through 2030, the 2020–2030 water-sector concept and agriculture strategy, the 2017–2021 Aral Sea region programme, the environmental concept through 2030, national adaptation policy, adopted state, regional and sectoral strategies, envisaged action plans, the Third National Communication, BUR1 and NDC2. Preserve those titles, dates and identifiers in translation.",
-                "note": "The policy-basis finding is missing. Page 16 lists the Strategy for the Transition of the Republic of Uzbekistan to a Green Economy for 2019–2030, the National Sustainable Development Goals and Targets through 2030, the Concept for the Development of the Water Sector of the Republic of Uzbekistan for 2020–2030, the State Programme for the Development of the Aral Sea Region for 2017–2021, the Agriculture Development Strategy for 2020–2030, and the Concept for Environmental Protection of the Republic of Uzbekistan through 2030. It also names national climate adaptation policy, adopted state, regional and sectoral strategies, envisaged action plans, and three UNFCCC submissions by Uzbekistan. These are the Third National Communication, the First Biennial Update Report (BUR1, described as a progress report on page 16), and the nationally determined contribution current when the plan was written (NDC2). The page evidence in this packet is supplied as text transcriptions.",
+                "note": "The packet contains page transcriptions only. Page 16 supplies the policy basis, which is still missing from the current findings. It lists the Strategy for the Transition of the Republic of Uzbekistan to a Green Economy for 2019–2030, the National Sustainable Development Goals and Targets through 2030, the Concept for the Development of the Water Sector of the Republic of Uzbekistan for 2020–2030, the State Programme for the Development of the Aral Sea Region for 2017–2021, the Agriculture Development Strategy for 2020–2030, and the Concept for Environmental Protection of the Republic of Uzbekistan through 2030. It also names national climate adaptation policy, adopted state, regional and sectoral strategies, envisaged action plans, and Uzbekistan’s Third National Communication, First Biennial Update Report (BUR1) and nationally determined contribution current at the time (NDC2).",
                 "proof": [
                   {
                     "page": 16,
@@ -818052,10 +818212,6 @@
                   {
                     "page": 16,
                     "quote": "первом двухгодичном отчете о прогрессе (BUR1)"
-                  },
-                  {
-                    "page": 16,
-                    "quote": "текущем ОНУВ ( NDC2)"
                   },
                   {
                     "page": 8,
@@ -818069,7 +818225,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "State the plans' intended contribution as building institutional and technical capacity for interactive adaptation plan development and for integration into national and subnational planning and budgeting. Classify the observed drought, heat, dust storm and flood trends as climate concerns or context, adding affected sectors where supported.",
-                "note": "Add the missing climate concern that periods of extreme heat became more frequent and summer temperatures regularly reach 40 °C (104 °F) or higher. Existing findings cover the intended capacity-building contribution, drought, dust storms and floods. Pages 16–17 describe effects on people, crop yields and water availability for the extreme events collectively, leaving heat-specific sector impacts unspecified.",
+                "note": "Add the missing climate concern from page 16. Periods of extreme heat have become more frequent, and summer temperatures regularly reach 40 °C (104 °F) or higher. The current findings cover the capacity-building intent, drought, dust storms and floods. Pages 16–17 describe effects on people, crop yields and water availability for the extreme events collectively.",
                 "proof": [
                   {
                     "page": 16,
@@ -818077,7 +818233,7 @@
                   },
                   {
                     "page": 16,
-                    "quote": "регулярно достигает 40 0C (104 0F) и выше."
+                    "quote": "Все эти экстремальные погодные явления"
                   }
                 ]
               },
@@ -818087,7 +818243,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Identify the indicators for tracking progress and the proposed mechanisms for stakeholder involvement in that tracking. Describe filling participating stakeholders' own adaptation-capacity gaps as an expected benefit. Record that the 2017 environmental and legal reforms created favourable conditions for adaptation planning.",
-                "note": "Add the plan’s assessment that the reform efforts described on page 17 created favourable conditions for implementing climate adaptation plans. Existing findings cover the purpose of progress tracking, proposed stakeholder involvement and the expected benefit of closing stakeholders’ own capacity gaps. Page 15 points to the action plan for indicators. The individual indicators and specific participation mechanisms remain unverified in the supplied pages.",
+                "note": "Add the plan’s assessment that the reform efforts created favourable conditions for implementing climate adaptation plans. The current findings already cover the 2017 legal opening, the tracking purpose, proposed stakeholder involvement and the expected benefit for participants’ own adaptation capacity. The specific progress indicators and stakeholder participation mechanisms remain unidentified. Page 15 points to the Action Plan for indicators, and page 17 says the document proposes participation mechanisms.",
                 "proof": [
                   {
                     "page": 17,
@@ -818105,7 +818261,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Describe the 56 reservoirs as serving mainly irrigation and energy purposes. Record approval in 2013 of a financing plan equivalent to US$1.3 billion, with local reservoirs, water intakes with desalination and protective planting listed in that plan. Keep the 2015–2018 programme date and attribute the implementation wording to the source, which leaves current status and the immediate actor reference unresolved.",
-                "note": "Two findings are missing. Page 20 reports 56 artificial reservoirs in operation in Uzbekistan, mainly for irrigation and energy. It also reports approval in 2013 of a financing plan equivalent to US$1.3 billion that listed small local reservoirs in the Amu Darya delta, water intakes with desalination facilities, and protective forest planting on the dried Aral Sea bed. The existing finding preserves the plan’s account that the 2015–2018 programme had been adopted and was being implemented. The passage leaves the immediate referent of «Страна» and the programme’s present status unresolved.",
+                "note": "Two findings still need to be added. Uzbekistan operated 56 artificial reservoirs mainly for irrigation and energy. The financing plan approved in 2013, equivalent to US$1.3 billion, listed small reservoirs in the Amu Darya delta, water intakes with desalination facilities, and protective forest planting on the dried Aral Sea bed. The existing finding preserves the plan’s account that the 2015–2018 programme was adopted and was being implemented. The passage leaves the referent of «Страна» and the programme’s current status unresolved.",
                 "proof": [
                   {
                     "page": 20,
@@ -818113,15 +818269,11 @@
                   },
                   {
                     "page": 20,
-                    "quote": "В 2013 году был утвержден план финансирования проектов и мероприятий в регионе Аральского моря"
+                    "quote": "В 2013 году был утвержден план финансирования проектов и мероприятий в регионе Аральского моря на общую сумму, эквивалентную 1,3 млрд долларов США"
                   },
                   {
                     "page": 20,
-                    "quote": "эквивалентную 1,3 млрд долларов США"
-                  },
-                  {
-                    "page": 20,
-                    "quote": "строительство водозаборных сооружений с опреснительными установками, создание защитных лесных насаждений на осушенном дне Аральского моря"
+                    "quote": "(Малый Арал). Страна прилагает значительные усилия"
                   }
                 ]
               },
@@ -818131,15 +818283,11 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the national mean warming rate of 0.27 °C per decade for 1950–2013 and the source's comparison that it exceeded twice the global warming rate.",
-                "note": "The national finding is missing. Page 21 reports that Uzbekistan warmed by an average of 0.27 °C per decade over 1950–2013, more than twice the global warming rate.",
+                "note": "The national finding is still missing. Uzbekistan warmed by an average of 0.27 °C per decade from 1950 to 2013, more than twice the global warming rate according to the plan.",
                 "proof": [
                   {
                     "page": 21,
                     "quote": "темпы потепления за период 1950-2013 годы составили 0,27"
-                  },
-                  {
-                    "page": 21,
-                    "quote": "за 10 лет"
                   },
                   {
                     "page": 21,
@@ -818193,7 +818341,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add that the plan describes the pandemic's overall economic effect as relatively small while remittance income fell substantially, and that part of the optimism in reported economic trends reflects a low prior base. Attribute the 238,818 cases and 0.69% fatality figure to the plan's July 2025 figures and leave monthly incidence unresolved.",
-                "note": "Add the plan’s July 2025 figures of 238,818 recorded COVID-19 cases and 0.69% fatality. The period covered by the case count is unspecified, so July-only incidence remains unresolved. The economic effects and low prior baseline are already covered.",
+                "note": "The economic effect, drop in remittance income, and low prior baseline are already covered. The plan’s July 2025 figures of 238,818 recorded COVID-19 cases and 0.69% fatality still need to be added. The passage leaves the case-count period unspecified, so the number of new cases in July alone remains unresolved.",
                 "proof": [
                   {
                     "page": 27,
@@ -818265,7 +818413,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Recover the named 2021 crop areas from the figure that continues onto page 33. It shows 1,240,490 ha of wheat, 1,022,448 ha of unginned seed cotton, 111,575 ha of apples, 109,585 ha of grapes, 98,169 ha of potatoes, 76,835 ha of barley, 65,027 ha of maize, 60,545 ha of tomatoes, 48,883 ha of rice, 44,927 ha of carrots and turnips, 36,208 ha of apricots and 35,744 ha of millet.",
-                "note": "The chart’s slice labels and legend establish all twelve requested 2021 crop areas. The continuation caption confirms hectares. The individual areas, including 1,240,490 ha for wheat and 1,022,448 ha for unginned seed cotton, still need findings.",
+                "note": "Figure 11’s slice labels and legend confirm all 12 requested 2021 crop areas, including 1,240,490 ha for wheat and 1,022,448 ha for unginned seed cotton. The caption on page 33 confirms hectares. The current findings cover the national context and still lack the 12 crop-area pairs.",
                 "proof": [
                   {
                     "page": 32,
@@ -818291,11 +818439,15 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the figure's sown-area shares. Wheat accounts for about 37.01%, unginned seed cotton 30.51%, apples 3.33%, grapes 3.27%, potatoes 2.93%, barley 2.29%, maize 1.94%, tomatoes 1.81%, rice 1.46%, carrots and turnips 1.34%, apricots 1.08%, millet 1.07%, watermelons 1.03%, and dry onions and shallots excluding dehydrated products 1.00% when rounded. The last share is slightly above 1% at the displayed precision. The figure contains fourteen crops and totals about 90.06%, while the prose refers to eleven crops.",
-                "note": "Figure 12 shows fourteen crop shares that sum to 90.06% when rounded. Dry onions and shallots are slightly above 1% at the displayed precision. The individual shares and calculated total still need findings, with the adjacent prose’s count of eleven documented as a discrepancy.",
+                "note": "Figure 12 displays 14 crop shares that sum to 90.06% when rounded. Dry onions and shallots are at 1.002492208%, which exceeds 1% and rounds to 1.00%. The individual shares and calculated total still need publication. The adjacent prose refers to eleven crops.",
                 "proof": [
                   {
                     "page": 33,
                     "quote": "Рисунок 12 Посевная площадь (процент)"
+                  },
+                  {
+                    "page": 33,
+                    "quote": "Wheat\nSeed cotton, unginned\nApples\nGrapes\nPotatoes\nBarley\nMaize (corn)\nTomatoes\nRice\nCarrots and turnips\nApricots\nMillet\nWatermelons\nOnions and shallots, dry (excluding\ndehydrated)"
                   },
                   {
                     "page": 33,
@@ -818335,7 +818487,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Present high-quality cotton seed as important for successful cultivation and describe the desired seed qualities as guidance. Verify the printed cotton yield unit with page 48 and the underlying FAOSTAT series. At face value, 25,000 centners per hectare equals 2,500 tonnes per hectare.",
-                "note": "Page 47 confirms the published guidance to use clean, healthy, well-developed seed and prints about 25,000 ц/га for seed cotton, equivalent to 2,500 tonnes per hectare if read literally. The packet supplies page 48 only as text. The original chart label and the underlying FAOSTAT commodity, unit, and scale remain to be verified.",
+                "note": "Page 47 confirms the published seed guidance and prints a seed cotton yield of about 25,000 ц/га, equivalent to 2,500 tonnes per hectare if read literally. The current findings already record Figure 32’s reported wording. Page 48 is supplied only as extracted text, so the original chart label and the underlying FAOSTAT commodity, unit, and scale still need verification.",
                 "proof": [
                   {
                     "page": 47,
@@ -818353,7 +818505,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Keep the post-independence shift toward food self-sufficiency and verify the cotton area decline before using 45% as an established figure. The 1.7 million ha starting figure and the 1,022,448 ha shown for 2021 on page 32 imply about 40%. For the threefold regional production comparison, preserve the source's wording on decline in production and its 2008 citation.",
-                "note": "The original reports a decline of nearly 45% alongside rounded endpoints. The extracted 1,022,448 ha would imply about 39.9% if comparable with the 1992 baseline. The original charts on pages 32 and 49 are needed to verify the value-to-label match and whether the area measures are comparable.",
+                "note": "The original page 48 reports a decline of nearly 45% and gives rounded endpoints. The published findings cover those endpoints, the shift toward food self-sufficiency, and the threefold comparison as worded and attributed to the 2008 IMF report. The 1,022,448 ha figure would imply about a 40% decline if comparable with the 1992 baseline. The physical figures on pages 32 and 49 are needed to verify the crop label for that value, the harvested-area endpoints, and whether the area measures are comparable.",
                 "proof": [
                   {
                     "page": 48,
@@ -818385,7 +818537,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add that degraded and saline soils are highly erosion-prone and most agricultural land is threatened. Capture the serious threat to cotton from noctuid moths and the other significant pests listed. Use possible loss of farmland when describing erosion impacts.",
-                "note": "Possible farmland loss is already recorded. The page 66 extract supplies two unpublished findings for original-page verification. Degraded and saline soils are highly erosion-prone, and most farmland is threatened. Noctuid moths pose a serious threat to cotton, and the extract also lists red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs. The original page 66 image was not supplied.",
+                "note": "The published findings already describe farmland loss as a possible consequence of erosion. The page 66 transcription supplies two unpublished findings for verification against the physical page. Soils often suffer from degradation and salinization and are highly prone to erosion, which threatens most agricultural land. Noctuid moths pose a serious threat to cotton, and the other significant pests listed are red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs.",
                 "proof": []
               },
               {
@@ -818394,7 +818546,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the significant regional damage caused by wheat nematodes spread through seed and irrigation systems. Pair the 1960s expectation with the reported outcome that the Colorado potato beetle, the principal potato pest, crossed the quarantine barrier, established itself in 1978–1980, expanded its range and damaged potato crops.",
-                "note": "The page 67 transcription reports that wheat nematodes spread through seed material and irrigation systems and cause significant regional damage. That finding is missing. Existing findings cover the 1960s expectation and the Colorado potato beetle’s reported quarantine crossing, establishment in 1978–1980, range expansion and crop damage.",
+                "note": "The published findings cover the 1960s expectation and the Colorado potato beetle’s reported quarantine crossing, establishment in 1978–1980, range expansion and crop damage. The page 67 transcription supplies the remaining unpublished finding for verification against the physical page. Wheat nematodes spread through seed material and irrigation systems and cause significant regional damage.",
                 "proof": []
               },
               {
@@ -818403,11 +818555,27 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the possible 4–58 percent crop damage from Fusarium, the identification of Bemisia tabaci as the most dangerous vegetable pest, and the economic damage usually caused by migrating adults to wheat, barley, melon, vegetable and other crops. Cite the preceding collaboration sentence for the scope of FAO training and support. Keep the life-cycle account as agricultural and ecological context and preserve the source conflict between late-summer egg laying and its May wording. The urgent-treatment sentence runs onto page 69 and literally refers to people. Use the subsequent anti-locust passage to clarify the intended response to swarms.",
-                "note": "Add the reported possibility of 4–58 percent crop damage from Fusarium, with the denominator unspecified, and the significant economic damage that migrating adult locusts usually cause to wheat, barley, melon crops, vegetables and other crops. Existing findings cover FAO’s role and preserve both egg-laying dates. The image prints «представителем овощей» in the whitefly sentence and «Этим людям требуется срочное лечение» in the swarm passage. The page 69 transcription then specifies targeted early-stage locust treatment.",
+                "note": "Page 68 confirms two unpublished findings. Fusarium can cause 4–58 percent crop damage, with the denominator unspecified in the passage. Migrating adult locusts seeking food usually cause significant economic damage to wheat, barley, melon crops, vegetables and other crops. The current findings cover whitefly, FAO support and training, both unreconciled egg-laying dates, and the targeted early-stage locust treatment described in the page 69 transcription. Page 68 literally says “these people” need urgent treatment, leaving the intended referent unclear in that sentence.",
                 "proof": [
                   {
                     "page": 68,
-                    "quote": "Этим людям требуется срочное лечение,"
+                    "quote": "Ущерб, наносимый сельскохозяйственным культурам фузариозом, может составлять от 4 процентов до 58 процентов"
+                  },
+                  {
+                    "page": 68,
+                    "quote": "Взрослые особи начинают искать пищу и мигрировать. Как правило, это наносит значительный экономический ущерб пшенице, ячменю, бахчевым, овощам и другим культурам"
+                  },
+                  {
+                    "page": 68,
+                    "quote": "Откладка яиц происходит в конце лета (в августе и сентябре)."
+                  },
+                  {
+                    "page": 68,
+                    "quote": "Яйца проходят диапаузу в течение зимы и откладываются весной следующего года в мае."
+                  },
+                  {
+                    "page": 68,
+                    "quote": "Этим людям требуется срочное лечение"
                   }
                 ]
               },
@@ -818417,7 +818585,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the full list of barriers encountered during agricultural reform, the fertility loss associated with sowing wheat after cotton, and the links from Soviet-era water mismanagement to raised water levels and land salinization and from fertilizer overuse to chemical pollution. Describe limited service access as a reason fragmentation proved inefficient, alongside unrealized economies of scale.",
-                "note": "The page 71 transcription supports adding all seven reform barriers: financial, organizational, individual, legislative, systemic, informational and administrative. It attributes fragmentation’s inefficiency to unrealized economies of scale and limited access to mechanization, information, marketing and credit. It also links wheat after cotton to soil fertility loss, Soviet-era water mismanagement to rising groundwater and surface water levels and land salinization, and fertilizer overuse to chemical pollution.",
+                "note": "Page 71 is supplied only as a transcription. It supports adding the seven reform barriers (financial, organizational, individual, legislative, systemic, informational and administrative) and both reasons fragmentation proved inefficient (unrealized economies of scale and limited access to mechanization, information, marketing and credit). It also supports adding soil fertility loss from sowing wheat after cotton, rising groundwater and surface-water levels and land salinization from Soviet-era water mismanagement, and chemical pollution from fertilizer overuse. These findings are absent from the current set, and the printed wording remains to be verified.",
                 "proof": []
               },
               {
@@ -818426,15 +818594,19 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add that short-term analysis allows crop yields to rise or fall depending on local conditions, while long-term projections indicate adverse outcomes as warming reduces water availability and worsens soil fertility loss, salinization and degradation. Keep the survey's 2 percent information-barrier figure alongside the 1 percent summary figure on page 74. Record the 2 percent annual population growth figure as agricultural development context based on 2021 data.",
-                "note": "Add the long-term projection that warming reduces water availability and worsens soil fertility loss, salinization and degradation. Existing findings cover short-term yield variation, 2 percent annual population growth based on 2021 data, and both survey figures. The image confirms that 2 percent mentioned information barriers, and the page 74 transcription gives the 1 percent summary figure.",
+                "note": "Page 75 confirms the unpublished long-term projection that warming reduces water availability and thereby worsens soil fertility loss, salinization and degradation. The current findings already cover short-term yield variation, 2 percent annual population growth based on 2021 data, and both information-barrier figures. The page 74 transcription gives 1 percent in the summary, while the page 75 image says 2 percent mentioned the barriers. The supplied passages leave the relationship between the figures unresolved.",
                 "proof": [
                   {
-                    "page": 75,
-                    "quote": "долгосрочные прогнозы предполагают отрицательные результаты с повышением температуры, приводящим к снижению доступности воды, что еще больше усугубляет проблемы, связанные со снижением плодородия почв, засолением почв и деградацией"
+                    "page": 74,
+                    "quote": "информационные и административные барьеры были наименее важными (по 1 проценту респондентов)."
                   },
                   {
                     "page": 75,
                     "quote": "Два процента респондентов упомянули информационные барьеры"
+                  },
+                  {
+                    "page": 75,
+                    "quote": "долгосрочные прогнозы предполагают отрицательные результаты с повышением температуры, приводящим к снижению доступности воды, что еще больше усугубляет проблемы, связанные со снижением плодородия почв, засолением почв и деградацией"
                   }
                 ]
               },
@@ -818444,39 +818616,27 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Cite row 4.1 for the dates and the agriculture and water ministries in the local rainwater reservoir measure. Use page 99 for the rest of the action and the remaining participating bodies.",
-                "note": "The existing finding covers the rainwater volume target and annual monitoring in 2025–2030. The dates and the agriculture and water ministries appear in row 4.1 on page 98. The planned design and construction of small local reservoirs for collecting and storing rainwater still needs a finding that names all five bodies, including the Farmers’ Council, the Special Water Resources Management Services, and the Ministry of Investment, Industry and Trade on page 99.",
+                "note": "The rainwater target and annual monitoring are already published. The missing finding is row 4.1’s plan to design and build small local reservoirs to collect and store rainwater. Page 98 gives the 2025–2030 schedule and lists the Ministries of Agriculture and Water Management. Page 99 completes the action and lists the Farmers’ Council, the Special Water Resources Management Services, and the Ministry of Investment, Industry and Trade.",
                 "proof": [
                   {
                     "page": 98,
-                    "quote": "4.1 Разработка и строительство системы небольших местных водохранилищ для хранения"
+                    "quote": "4.1 Разработка и\nстроительство системы\nнебольших местных\nводохранилищ для хранения"
                   },
                   {
                     "page": 98,
-                    "quote": "2025-2030 годы, ежегодный мониторинг"
+                    "quote": "2025-2030 годы,\nежегодный\nмониторинг"
                   },
                   {
                     "page": 98,
-                    "quote": "Министерство сельского хозяйства Республики Узбекистан"
-                  },
-                  {
-                    "page": 98,
-                    "quote": "Министерство водного хозяйства"
+                    "quote": "Министерство сельского\nхозяйства Республики\nУзбекистан\nМинистерство водного\nхозяйства"
                   },
                   {
                     "page": 99,
-                    "quote": "сбора и хранения дождевой воды"
+                    "quote": "сбора и хранения дождевой\nводы"
                   },
                   {
                     "page": 99,
-                    "quote": "Совет фермеров"
-                  },
-                  {
-                    "page": 99,
-                    "quote": "Специальные службы управления водными ресурсами"
-                  },
-                  {
-                    "page": 99,
-                    "quote": "Министерство инвестиций, промышленности и торговли"
+                    "quote": "Совет фермеров143\nСпециальные службы\nуправления водными\nресурсами144\nМинистерство\nинвестиций,\nпромышленности и\nторговли"
                   }
                 ]
               },
@@ -854388,8 +854548,13 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the foundations for regional and sectoral adaptation planning, including national adaptation policy and the relevant strategies and action plans, the 2019–2030 green economy strategy, the 2030 national SDGs, the 2020–2030 water management concept, the 2017–2021 Aral Sea region programme and the environmental protection concept through 2030. Include the Third National Communication, first Biennial Update Report and second NDC submitted to the UNFCCC. Translate the urgent need as adaptation strategies and efforts to lessen climate impacts. Use climate and relevant sector domains for the drought, dust-storm and flood trends. Keep the 2017 reforms claim at the level of environmental legal reform stated here.",
-                "note": "The page 11 transcription identifies two missing findings. Regional and sectoral adaptation planning drew on national adaptation policy, national, regional and sectoral strategies and action plans, the 2019–2030 green economy strategy, the 2030 national SDGs, the 2020–2030 water management concept, the 2017–2021 Aral Sea region programme and the environmental protection concept through 2030. It also drew on Uzbekistan’s Third National Communication, first Biennial Update Report and second NDC submitted to the UNFCCC. The original wording remains unverified because the packet contains only a transcription of page 11.",
-                "proof": []
+                "note": "The page 11 transcription identifies a missing finding on the basis for regional and sectoral adaptation planning. It lists national adaptation policy, national, regional and sectoral strategies and planned actions, the 2019–2030 green economy strategy, the national SDGs through 2030, the 2020–2030 water management concept, the 2017–2021 Aral Sea region programme and the environmental protection concept through 2030. The three UNFCCC submissions, urgent adaptation language, hazard trends and 2017 legal reforms are already covered. The climate and sector domain tags still need an editorial check.",
+                "proof": [
+                  {
+                    "page": 11,
+                    "quote": "При разработке региональных и отраслевых планов адаптации (АП) к изменению климата"
+                  }
+                ]
               },
               {
                 "id": "Q0007",
@@ -854397,8 +854562,17 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the reported establishment of forests on more than 1.7 thousand hectares of the dried Aral Sea bed and surrounding region from autumn 2018 through 2023, under the 2017–2021 regional programme and a government resolution. The NDC 2.0 passage states eight priorities and supplies seven comma-delimited groupings. Preserve its named themes and attribute the count to the plan.",
-                "note": "The missing finding is the reported completion of forest establishment work on more than 1.7 thousand hectares of the dried Aral Sea bed and surrounding region from autumn 2018 through 2023 under the 2017–2021 state programme and a government resolution. The existing NDC 2.0 finding attributes the count of eight to the plan and preserves the seven named groupings. The forest passage is available only in transcription.",
-                "proof": []
+                "note": "The page 14 transcription reports forest establishment work on more than 1.7 thousand hectares of the dried Aral Sea bed and surrounding region from autumn 2018 through 2023 under the 2017–2021 state programme and a government resolution. That finding is still missing. The current NDC 2.0 finding already preserves the plan’s stated count of eight and all seven listed groupings.",
+                "proof": [
+                  {
+                    "page": 14,
+                    "quote": "в Приаралье выполнены работы по созданию лесов на площади более 1,7 тыс. га."
+                  },
+                  {
+                    "page": 14,
+                    "quote": "включает восемь приоритетных направлений: водное хозяйство, сельское хозяйство, инфраструктура, биоразнообразие и экосистемы, леса, здоровье, и управление рисками бедствий."
+                  }
+                ]
               },
               {
                 "id": "Q0009",
@@ -854406,7 +854580,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Classify the reported sunshine duration as a climate baseline. State that high warm-season solar radiation creates conditions conducive to extensive areas of heat, especially over the Karakum and Kyzylkum deserts. Preserve the reported desert summer maxima of 45–49 °C and higher.",
-                "note": "The page 16 transcription reports absolute summer air temperature maxima of 45–49 °C and higher in desert areas. This climate baseline still needs a finding. The sunshine duration and solar radiation findings are already present. The original temperature notation remains unverified.",
+                "note": "The sunshine baseline and warm-season solar radiation findings are already published. Page 16’s transcribed report of absolute summer air temperature maxima of 45–49 °C and higher in desert areas still needs a climate baseline finding. The packet supplies no page image to verify the exact printed temperature notation.",
                 "proof": []
               },
               {
@@ -854415,7 +854589,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the unit behind the printed 2024 population figure of 36,361.86 million. The surrounding figures suggest roughly 36.36 million. The same paragraph’s reported ten-year increase of more than 10 million and average growth of 2 percent per year also require reconciliation before use as a single baseline.",
-                "note": "Page 18 explicitly reports 2 percent annual growth for 2024, a standalone finding still missing. The intended unit behind the printed population and the basis for reconciling the reported ten-year gain of more than 10 million with the stated annual average of 2 percent remain unresolved. The chart endpoints are visually unverified.",
+                "note": "The original prints 36,361.86 million for 2024 and describes an increase to over 37.8 million by July 2025. Both dated growth rates are already covered. The intended 2024 unit and the exact endpoints and averaging method for the ten-year claim remain unverified. The physical page containing Figures 4 and 5 was not supplied.",
                 "proof": [
                   {
                     "page": 18,
@@ -854423,7 +854597,7 @@
                   },
                   {
                     "page": 18,
-                    "quote": "годовой прирос населения составил 2 процента"
+                    "quote": "На 1 июля 2025 года она увеличилась до свыше 37,8 млн человек"
                   },
                   {
                     "page": 18,
@@ -854437,7 +854611,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the reported mahalla scale of roughly 10,000–12,000 communities, 150–1,500 households each and about 2,000 people on average, with the first range interpreted from the abbreviated source notation. Specify the state functions that mahallas largely take over as social functions. Keep the 40 percent in 1995 and 24 percent in 2019 agricultural figures tied to the women referenced in the labour-force passage and indicate that the denominator is implicit.",
-                "note": "The mahalla scale finding is missing. Page 20 prints «10–12000», read as approximately 10,000–12,000 mahallas, with 150–1,500 households each and about 2,000 people on average. The existing findings identify the functions as social and retain the implicit denominator for the women’s agricultural shares.",
+                "note": "The mahalla scale finding is still missing. The original prints «10–12000», read as roughly 10,000–12,000 mahallas, with 150–1,500 households each and about 2,000 people on average. Current findings already cover the state’s social functions and tie the agricultural shares to the women discussed, with the denominator left implicit.",
                 "proof": [
                   {
                     "page": 20,
@@ -854473,7 +854647,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the Groundswell Part II projection of 2050 internal climate migration hotspots around the Fergana Valley and along the Amu Darya in southern Uzbekistan due to projected declines in water availability and crop yields. Cite the passage naming the report when recording its further projection for the Fergana Valley and the Tashkent area. Treat both as migration projections under Climate and Society and inclusion and leave migration direction and scenario unspecified. Keep the agency’s figure of more than 2.3 million workers abroad distinct from the dated 2024–2025 series unless their definitions and reference dates can be matched.",
-                "note": "Add both Groundswell Part II projections for 2050 internal climate migration hotspots. The first identifies areas around the Fergana Valley and along the Amu Darya in southern Uzbekistan because of projected declines in water availability and crop yields. The second identifies the Fergana Valley and the area around Tashkent. Direction and scenario are unspecified. The agency estimate of more than 2.3 million workers abroad has no stated reference date or matching definition for comparison with the 2024–2025 series.",
+                "note": "Both Groundswell Part II projections are still missing. The plan projects 2050 internal climate migration hotspots around the Fergana Valley and along the Amu Darya in southern Uzbekistan due to declining water availability and crop yields. It also names the Fergana Valley and the area around Tashkent. The passage gives no migration direction or scenario. Current findings keep the agency’s estimate of more than 2.3 million workers abroad separate from the dated series. The agency estimate has no stated reference date or matching counting definition.",
                 "proof": [
                   {
                     "page": 22,
@@ -854481,7 +854655,7 @@
                   },
                   {
                     "page": 22,
-                    "quote": "были определены регионы, окружающие Ферганскую долину и южный Узбекистан, вдоль реки Амударья в Узбекистане, которые станут очагами внутренней климатической миграции к 2050 году из-за прогнозируемого снижения доступности воды и урожайности сельскохозяйственных культур."
+                    "quote": "регионы, окружающие Ферганскую долину и южный Узбекистан, вдоль реки Амударья в Узбекистане, которые станут очагами внутренней климатической миграции к 2050 году из-за прогнозируемого снижения доступности воды и урожайности сельскохозяйственных культур."
                   },
                   {
                     "page": 22,
@@ -854495,7 +854669,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the reported post-2000 annual real growth of 5–7 percent following the GDP decline of the 1990s, the qualification about the low starting base and the reported nominal growth slowdown in 2015–2019. Give 238,818 recorded COVID cases and 0.69 percent case fatality as figures cited in July 2025 and verify the accumulation period before using them as monthly incidence. Use total labour force as the denominator for the 2020 unemployment indicator, as specified by the figure caption, and flag the body text’s conflicting reference to the working-age population.",
-                "note": "Add the July 2025 figures of 238,818 recorded COVID cases and 0.69 percent case fatality. The accumulation period is unspecified, so monthly incidence remains unverified. Figure 7 specifies the total labour force as the denominator, and the body gives the working-age population for the same 5.3 percent estimate. The existing growth finding covers the reported rate and qualifications.",
+                "note": "The growth finding already covers the rate, low baseline, and nominal slowdown. Add the July 2025 citation of 238,818 recorded COVID-19 cases and 0.69 percent case fatality. Page 23 gives no case accumulation period, so monthly incidence remains unverified. The current unemployment finding uses Figure 7’s total labour force denominator. Flag that the body gives the working-age population for the same 2020 estimate of 5.3 percent.",
                 "proof": [
                   {
                     "page": 23,
@@ -854507,7 +854681,7 @@
                   },
                   {
                     "page": 23,
-                    "quote": "безработица в процентах от общего числа трудоспособного населения (национальная оценка) составила 5,3 процента"
+                    "quote": "в 2020 году безработица в процентах от общего числа трудоспособного населения (национальная оценка) составила 5,3 процента"
                   }
                 ]
               },
@@ -854517,13 +854691,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Describe the social protection increase as linked to broader family benefit coverage and one-off assistance. Describe the FDI passage as a conditional opportunity for well-designed policy to encourage investment that supports environmentally sustainable growth.",
-                "note": "Add the plan’s explanation that social protection spending rose as more families received social benefits and one-off financial assistance was paid to people needing social protection. The existing FDI finding captures the conditional policy opportunity.",
-                "proof": [
-                  {
-                    "page": 24,
-                    "quote": "Увеличение расходов на социальную защиту связано с увеличением количества семей, получивших социальные пособия, и выплатой единовременной материальной помощи нуждающимся в социальной защите"
-                  }
-                ]
+                "note": "The spending increase and the conditional FDI opportunity are already covered. The page 24 excerpt supplies the missing explanation. The plan links the increase to more families receiving social benefits and to one-off financial assistance for people needing social protection.",
+                "proof": []
               },
               {
                 "id": "Q0019",
@@ -854597,7 +854766,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the traditional desert-house description for Khorezm and Bukhara, where the source cites summer temperatures reaching 50 °C. Include the compact enclosed form, thick walls, small windows and orientation by season and time of use. Carry the regional antecedent into the summer cooling, winter solar heating and street enclosure citations, and keep the southwest-window guidance tied to those traditional summer sections.",
-                "note": "The seasonal design and street-enclosure findings already carry the Khorezm and Bukhara scope. Add the opening description of these desert areas, where the plan says summer temperatures reach 50 °C. Traditional houses were compact and enclosed, with thick walls and small windows, and their design accounted for cardinal orientation and the season and time of day when rooms were most used.",
+                "note": "The current findings already retain the Khorezm and Bukhara scope for summer cooling, southwest-window guidance, winter solar heating, and street enclosure. Add the opening description from the page 34 excerpt. Summer temperatures reach 50 °C, and traditional houses were compact and enclosed, with thick walls and small windows. Their design accounted for cardinal orientation and the season and time of day when rooms were most used.",
                 "proof": [
                   {
                     "page": 34,
@@ -854637,7 +854806,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Describe the general scope for green-infrastructure improvements as context and retain the specific recommendations on territorial planning and settlement resilience. Verify the omitted area unit for the park indicator before using its numerical values. The reported decline from 2016 to 2021 can be retained.",
-                "note": "The green-infrastructure context, planning and resilience recommendations, and reported 2016–2021 decline are already recorded. The page 40 transcription gives 1.14 and 0.71 per person without an area unit. No physical image of page 40 is supplied to verify the omission, and page 44’s square-metre figures describe a differently worded indicator for 2011–2020.",
+                "note": "The current findings cover the green-infrastructure context, the territorial planning and settlement resilience recommendations, and the reported 2016–2021 decline. The area unit for 1.14 and 0.71 still needs verification on original PDF page 40, which was supplied only as a transcription. The square metres in the page 44 excerpt apply to the separately worded 2011–2020 indicator.",
                 "proof": []
               },
               {
@@ -854646,11 +854815,11 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the law’s list of public buildings and places where smoking is prohibited. The paragraph gives an adoption date of 4 October 2018 and identifies Law No. ЗРУ-844 dated 24 May 2023. Preserve the discrepancy or verify the date before assigning an adoption date.",
-                "note": "Page 41 supports an unpublished finding that the plan identifies Law No. ЗРУ-844 as containing a list of public buildings and places where smoking is prohibited. The page gives 4 October 2018 for adoption and 24 May 2023 in the law citation. The list entries and an explanation for the two dates are absent from the passage.",
+                "note": "Add the unpublished finding that the plan identifies Law No. ЗРУ-844 as containing a list of public buildings and public places where smoking is prohibited. Preserve both printed dates. The paragraph gives 4 October 2018 as the adoption date and cites the law as dated 24 May 2023. It leaves the discrepancy unresolved and the individual list entries unspecified.",
                 "proof": [
                   {
                     "page": 41,
-                    "quote": "4 октября 2018 года был"
+                    "quote": "4 октября 2018 года был принят Закон Республики Узбекистан"
                   },
                   {
                     "page": 41,
@@ -880018,7 +880187,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the baseline, period and annual rate behind the reported ten-year population increase. Growth averaging 2 percent annually to a population of about 37.8 million would imply an increase of roughly 6.8 million, below the stated increase of more than 10 million. The source separately describes approximately equal gender shares.",
-                "note": "The missing finding is that the plan reports a population gain of more than 10 million over the preceding ten years and average growth of 2 percent per year. The exact dates, starting population and averaging method remain unverified.",
+                "note": "The original reports a gain of more than 10 million over the preceding ten years and average growth of 2 percent per year. Both claims are missing from the current findings. The exact dates, starting population and averaging method remain unverified.",
                 "proof": [
                   {
                     "page": 15,
@@ -880032,15 +880201,15 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Clarify the abbreviated mahalla count, apparently about 10,000–12,000. The separate figures of 150–1,500 households and about 2,000 people per mahalla are clear.",
-                "note": "The missing finding is the reported average of about 2,000 people per mahalla. The national range is printed as «10–12000», leaving the proposed lower endpoint of 10,000 unverified.",
+                "note": "The original gives an average of about 2,000 people per mahalla, which is missing from the current findings. The national count is printed as «10–12000», leaving 10,000 as the intended lower endpoint unverified.",
                 "proof": [
                   {
                     "page": 16,
-                    "quote": "В Узбекистане насчитывается около 10–12000 махаллей"
+                    "quote": "В Узбекистане насчитывается около 10–12000"
                   },
                   {
                     "page": 16,
-                    "quote": "что в среднем составляет около 2000 человек."
+                    "quote": "около 2000 человек."
                   }
                 ]
               },
@@ -880050,8 +880219,13 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the 2022 remittance unit before comparing years. The plan prints about US$16.9 million for 2022 and US$11.4 billion for 2023 across pages 17 and 18. Preserve the plan's attribution while resolving the large difference in scale.",
-                "note": "The supplied transcript gives about US$16.9 million for 2022 and attributes it to the Central Bank of Uzbekistan's 2023 data. It gives US$11.4 billion for 2023. The original pages 17–18 are absent from the packet, leaving the printed unit and attribution unverified.",
-                "proof": []
+                "note": "Page 17 confirms that the plan prints about US$16.9 million for 2022 and attributes it to the Central Bank of Uzbekistan’s 2023 data. Both annual amounts are already in the findings. The original page 18 continuation for the US$11.4 billion figure and any clarification of the intended 2022 scale remain unverified.",
+                "proof": [
+                  {
+                    "page": 17,
+                    "quote": "По данным Центрального банка Узбекистана (2023 г.), в 2022 году приток денежных переводов в Узбекистан составил около 16,9 миллионов долл. США."
+                  }
+                ]
               },
               {
                 "id": "Q0023",
@@ -880059,7 +880233,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Identify 238,818 as the recorded COVID-19 case count cited in July 2025, with a reported case fatality rate of 0.69 percent. Verify the reporting interval before describing the count as either new monthly cases or a cumulative total.",
-                "note": "The missing finding is that the plan cites 238,818 recorded COVID-19 cases and a case fatality rate of 0.69 percent in July 2025. The passage leaves unclear whether the count covers new cases that month or a cumulative total.",
+                "note": "The original cites 238,818 recorded COVID-19 cases and a 0.69% case fatality rate with July 2025 as the reporting reference. Both figures are missing from the findings. The passage leaves open whether the count covers new cases in July or cumulative cases through July.",
                 "proof": [
                   {
                     "page": 19,
@@ -880073,7 +880247,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Retain the lack of centralized internal-migration registration and probable undercount of mobility and demographic diversity as a general migration data barrier.",
-                "note": "The missing finding is that Uzbekistan lacks centralized registration of internal movements and that administrative records likely understate both the volume and demographic diversity of internal mobility.",
+                "note": "The original confirms a missing general migration data barrier. Uzbekistan lacks centralized registration of internal movements, and administrative records likely understate both the volume and demographic diversity of internal mobility.",
                 "proof": [
                   {
                     "page": 19,
@@ -880081,7 +880255,7 @@
                   },
                   {
                     "page": 19,
-                    "quote": "В результате статистика внутренней миграции, полученная из административных записей, вероятно, занижает фактический объем и демографическое разнообразие внутренней мобильности"
+                    "quote": "вероятно, занижает фактический объем и демографическое разнообразие внутренней мобильности"
                   }
                 ]
               },
@@ -880091,21 +880265,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the actual 2022 social protection spending of 19,397.1 billion soums, up 78.3 percent or 8,516.8 billion soums from 2021. Record 18,067 billion soums as planned for 2023 and the social policy shares of more than 50 percent in the 2024 planned state budget and an expected 52 percent in 2025.",
-                "note": "Two findings are missing. Actual 2022 social protection spending was 19,397.1 billion soums, up 78.3% or 8,516.8 billion soums from 2021. Planned 2023 spending was 18,067 billion soums. The 2024 and 2025 social policy shares are already recorded.",
-                "proof": [
-                  {
-                    "page": 20,
-                    "quote": "в 2022 году расходы на социальную защиту составили 19 397,1 млрд сум."
-                  },
-                  {
-                    "page": 20,
-                    "quote": "что на 78,3 %, или 8 516,8 млрд сум. больше по сравнению с 2021 годом"
-                  },
-                  {
-                    "page": 20,
-                    "quote": "расходы на 2023 года планировались в размере 18 067 млрд сум"
-                  }
-                ]
+                "note": "The current findings cover the 2024 and 2025 social policy shares. The page 20 excerpt reports two missing findings: actual 2022 social protection spending of 19,397.1 billion soums, up 78.3% (8,516.8 billion soums) from 2021, and planned 2023 spending of 18,067 billion soums. The original image of page 20 was not supplied, so both spending figures still need visual verification.",
+                "proof": []
               },
               {
                 "id": "Q0027",
@@ -880131,7 +880292,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Verify the scale of the printed 2024 current-dollar GDP total. The per-capita figure of US$3,161.70 and a population of about 36.36 million imply roughly US$115 billion. Retain the separately supported per-capita value.",
-                "note": "The missing finding is 2024 GDP per capita of US$3,161.70 in current dollars. The prose prints the current-dollar total as 114,965.29 billion US dollars. Figure 7 uses constant 2015 dollars, leaving the intended scale of the current-dollar total unverified.",
+                "note": "The original gives 2024 GDP per capita as US$3,161.70 in current dollars. That finding is still missing. The prose prints total GDP as 114,965.29 billion current US dollars. Figure 7 uses constant 2015 dollars, so the intended scale and exact current-dollar total remain unresolved.",
                 "proof": [
                   {
                     "page": 21,
@@ -880139,7 +880300,7 @@
                   },
                   {
                     "page": 21,
-                    "quote": "ВВП (в текущих ценах доллар США, 2024) составил 114,965.29 млрд долл. США"
+                    "quote": "114,965.29 млрд долл. США"
                   },
                   {
                     "page": 21,
@@ -880153,11 +880314,11 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the reported 2012–2019 environmental protection expenditure averages of 0.06 percent of total public spending excluding extrabudgetary funds and about 0.02 percent of GDP. Separately reconcile the 2022 environmental spending figures carried onto page 23. About US$260 million divided by a US$15.5 billion budget is about 1.68 percent.",
-                "note": "The 2012–2019 averages are already recorded. Physical page 22 prints less than 1.21% and about US$260 million for 2022. The budget denominator continues onto page 23, which is supplied only as text. If its US$15.5 billion figure is confirmed in the original, the amount implies about 1.68%.",
+                "note": "The 2012–2019 averages are already recorded. Original page 22 prints less than 1.21% and about US$260 million for 2022. The supplied page 23 text gives a US$15.5 billion budget, which would imply about 1.68%. The original page 23 denominator still needs verification before the discrepancy can be attributed to this edition.",
                 "proof": [
                   {
                     "page": 22,
-                    "quote": "составили менее 1,21 процента в 2022 году, (около 260 миллионов долларов США) от общего государственного"
+                    "quote": "составили менее 1,21 процента в 2022 году, (около 260 миллионов долларов США)"
                   }
                 ]
               },
@@ -880185,7 +880346,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore Goal 2 using both pages 69 and 70. It calls for enhanced real-time satellite imagery monitoring by 2026, enabling early detection of 70% of dust storms, and 95% early detection by 2030. For Goals 1 and 2, record the indicators and 2025–2030 annual monitoring separately from the identification of the Ministry of Emergency Situations and Uzhydromet as responsible or involved bodies.",
-                "note": "The table text points to two missing Goal 1 indicators, the count of operational stations capable of online satellite imagery monitoring and the percentage of emergencies with early warnings. For Goal 2, recover the planned real-time monitoring upgrade and 70% early detection by 2026, the 95% target by 2030, the full-functionality indicator, and the 2025–2030 annual monitoring schedule and listing of the Ministry of Emergency Situations and Uzhydromet. Goal 1’s schedule and bodies and Goal 2’s annual detection percentage are already recorded. The missing entries need verification against the original pages 69–70.",
+                "note": "The current findings cover Goal 1 and both Goal 2 indicators. The table extract supplies the remaining Goal 2 findings: enhanced real-time satellite monitoring by 2026 to enable 70% early detection of dust storms, 95% early detection by 2030, annual monitoring in 2025–2030, and the Ministry of Emergency Situations and Uzhydromet as responsible or involved bodies. The exact table passages still need verification against original pages 69–70.",
                 "proof": []
               },
               {
@@ -880194,8 +880355,13 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "For Goal 5, record the annual schedule, operational independence and damage resilience of the system, and the share of State Emergency System units using it for independent data transmission. Give the agency list as responsibility or involvement in the measure. For Goal 6, cite its own schedule and Ministry entry at the bottom of page 73, with the agency and indicator continuation on page 74. Preserve the distinction between the goal’s emergency medical service units and the indicator and implementation text’s State Emergency System units.",
-                "note": "Goal 5’s schedule is already recorded. The table text supplies its missing indicators for an operational, independent and damage-resilient communications system and the annual share of State Emergency System units using it for independent data transmission. The body lists for both goals and Goal 6’s own 2025–2030 annual monitoring schedule still need verification against the original pages 73–74. Existing findings preserve emergency medical service units in Goal 6’s adoption goal and State Emergency System units in its adoption indicator and implementation text.",
-                "proof": []
+                "note": "The current findings cover Goal 5 and preserve Goal 6’s distinction between emergency medical service units in the adoption goal and State Emergency System units in the indicator and implementation text. Goal 6’s schedule and body list still need to be recorded. The page 73 transcription places the 2025–2030 implementation period, annual monitoring and the Ministry of Emergency Situations of the Republic of Uzbekistan in Goal 6’s own row. The original page 74 confirms the continuation listing responsible ministries and agencies.",
+                "proof": [
+                  {
+                    "page": 74,
+                    "quote": "Ответственные министерства и ведомства"
+                  }
+                ]
               },
               {
                 "id": "Q0086",
@@ -880203,8 +880369,17 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "For Goal 6, retain the annual count trained and percentage ready after SOP training and drills. For Goal 7, record system introduction and operation, the existence and annual delivery of training for State Emergency System units, and the gender-disaggregated count of emergency medical service staff trained on that system, completed on page 75. Give each row’s annual schedule and agency list without inferring which bodies perform monitoring.",
-                "note": "Goal 6’s annual training count and post-training and drill readiness percentage are already recorded. The table text supplies three missing Goal 7 indicators covering system introduction and operation, the existence and annual delivery of training for State Emergency System units, and the count of emergency medical service staff trained on the system by gender. The extract gives no reporting interval for that count. Verify these indicators and both rows’ 2025–2030 annual monitoring schedules and body lists against the original pages 73–75.",
-                "proof": []
+                "note": "The current findings cover Goal 6’s annual training and readiness indicators and Goal 7’s indicators, schedule and listed bodies. Goal 6’s own 2025–2030 schedule with annual monitoring and its responsible or involved bodies still need to be recorded from pages 73–74. The supplied wording gives no separate reporting interval for Goal 7’s count of emergency medical service staff trained, broken down by gender.",
+                "proof": [
+                  {
+                    "page": 74,
+                    "quote": "Ответственные министерства и ведомства"
+                  },
+                  {
+                    "page": 74,
+                    "quote": "Количество сотрудников СМП (мужчин/женщин), прошедших обучение"
+                  }
+                ]
               }
             ],
             "sourceLimitPages": [
@@ -906601,7 +906776,6 @@
               25,
               30,
               34,
-              35,
               38,
               39,
               40,
@@ -906761,8 +906935,17 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the conditional projection that climate-related disease cases could increase by 20 percent by 2030 if the health system takes no adaptation measures. Add the source’s identification of women, children, older people and people with pre-existing health conditions as especially affected.",
-                "note": "The original page supports two missing findings. Climate-related disease cases could rise by 20 percent by 2030 if the health system takes no adaptation measures. Women, children, older people and people with coexisting health conditions are especially affected.",
-                "proof": []
+                "note": "Page 7 projects that climate-related disease cases could rise by 20 percent by 2030 if the health system takes no adaptation measures. It identifies women, children, older people and people with coexisting health conditions as especially affected. Both findings are missing from the current record.",
+                "proof": [
+                  {
+                    "page": 7,
+                    "quote": "По прогнозам, к 2030 году число случаев заболеваний, вызванных климатическими изменениями, может увеличиться на 20 процентов, если не будут приняты меры по адаптации системы здравоохранения"
+                  },
+                  {
+                    "page": 7,
+                    "quote": "Влияние климата на здоровье особенно ощущают на себе наиболее уязвимые слои населения – женщины, дети, пожилые лица, люди с сопутствующими нарушениями здоровья"
+                  }
+                ]
               },
               {
                 "id": "Q0003",
@@ -906770,8 +906953,12 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the summary’s annual precipitation ranges of 80–200 mm on the plains and up to 600–800 mm in the mountains with those geographic qualifiers. Render recurring summer heat as 40°C (104°F) or higher. Cross-check the summary’s reference to southern districts against page 17, which locates the Ustyurt Plateau record in northern Uzbekistan.",
-                "note": "The original page supports two missing findings. Annual precipitation is 80–200 mm on the plains and up to 600–800 mm in the mountains, and summer temperatures regularly reach 40°C (104°F) or higher. Page 7 mentions southern districts and gives the Ustyurt Plateau in parentheses. The supplied page 17 text places the 2006 Ustyurt record of −34.2°C in northern Uzbekistan, as already recorded. A separate southern observation remains unverified.",
+                "note": "Two page 7 findings remain to be added: annual precipitation of 80–200 mm on the plains and up to 600–800 mm in the mountains, and summer temperatures regularly reaching 40°C (104°F) or higher. Page 7 mentions southern districts and names Ustyurt for the −34.2°C minimum. The supplied page 17 passage locates that record in northern Uzbekistan in 2006, as the current finding records. A separate southern reading remains unverified.",
                 "proof": [
+                  {
+                    "page": 7,
+                    "quote": "Годовая сумма осадков на равнинной территории – в пределах 80-200 мм, в горных районах до 600-800 мм"
+                  },
                   {
                     "page": 17,
                     "quote": "В северной части Узбекистана зафиксирован абсолютный минимум температуры воздуха минус 34,2°С (плато Устюрт, 2006 г.)."
@@ -906784,7 +906971,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Join pages 7 and 8 to capture the full conditional health-system projection. Without effective management, associated investment and adaptive capacity, health problems from dust storms, desertification, heat stress and extreme weather are expected to increase alongside waterborne disease, adding pressure on services and affecting vulnerable groups first. Add the plan’s report of the World Bank Group’s active health-project portfolio.",
-                "note": "Page 7 supplies the condition for the projection, and the supplied page 8 text continues it. The increases in disease and pressure on health services are already recorded. Two findings remain missing. The most vulnerable groups would be affected first, and the plan reports that the World Bank Group had an active health-project portfolio in Uzbekistan.",
+                "note": "The current findings cover the conditional increase in waterborne disease and other health problems and the resulting pressure on health services. Two claims in the supplied page 8 text remain to be added. The most vulnerable groups would be affected first, and the plan reports that the World Bank Group had an active health-project portfolio in Uzbekistan.",
                 "proof": [
                   {
                     "page": 7,
@@ -906806,25 +906993,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the plan’s stated policy and reporting foundations, including the Aral Sea development programme, the environmental protection concept and the UNFCCC submissions. Include the full lead-up to ‘they are intended to strengthen’ when attributing the planning and public-budgeting objective, and preserve the source’s ambiguity about the precise antecedent.",
-                "note": "The supplied page 16 text supports recording the plan’s policy and reporting foundations, including the 2017–2021 Aral Sea region development programme, the environmental protection concept through 2030 and Uzbekistan’s UNFCCC submissions. The objective of strengthening institutional and technical capacity to integrate adaptation into national and subnational planning and public budgeting also remains unrecorded. Retain the preceding list with the objective because the precise antecedent of «Они» is unclear.",
-                "proof": [
-                  {
-                    "page": 16,
-                    "quote": "При разработке секторального адаптационного плана (САП) к изменению климата исходили из"
-                  },
-                  {
-                    "page": 16,
-                    "quote": "Государственной программы по развитию региона Приаралья"
-                  },
-                  {
-                    "page": 16,
-                    "quote": "Концепции охраны окружающей среды"
-                  },
-                  {
-                    "page": 16,
-                    "quote": "представленных Узбекистаном в РКИК ООН. Они должны усилить институциональный и технический потенциал для интерактивной разработки планов и интеграции адаптации к изменению климата в национальные и субнациональные процессы планирования и государственного бюджетирования в Узбекистане."
-                  }
-                ]
+                "note": "The page 16 transcription identifies additional foundations still missing from the findings, including the 2017–2021 Aral Sea region development programme, the environmental protection concept through 2030, and five UNFCCC submissions. It also gives an objective of strengthening institutional and technical capacity for interactive plan development and integrating adaptation into national and subnational planning and public budgeting. Verify the passage against the physical page and retain the full preceding list with the objective so that the referent of «Они» remains open.",
+                "proof": []
               },
               {
                 "id": "Q0014",
@@ -906832,21 +907002,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add that the reforms launched in 2017 and the Mirziyoyev administration’s pursuit of a more resilient economy, reduced environmental pressure, climate adaptation and incorporation of the SDGs into legislation opened the way for adopting adaptation plans.",
-                "note": "The supplied page 18 text links the 2017 reforms and the Mirziyoyev administration’s efforts to build a more resilient economy, reduce environmental pressure, adapt to climate change and incorporate the UN Sustainable Development Goals into legislation to the opportunity to adopt adaptation plans. That link remains unrecorded.",
-                "proof": [
-                  {
-                    "page": 18,
-                    "quote": "Масштабные реформы 2017 года открыли Узбекистану путь"
-                  },
-                  {
-                    "page": 18,
-                    "quote": "для создания более процветающей и устойчивой экономики, смягчения нагрузки на окружающую среду, адаптации к изменению климата и включения Целей устойчивого развития ООН в законодательство"
-                  },
-                  {
-                    "page": 18,
-                    "quote": "Эти усилия создали возможности для принятия планов адаптации к изменению климата."
-                  }
-                ]
+                "note": "The page 18 transcription links the 2017 reforms and the Mirziyoyev administration’s efforts to build a more resilient economy, reduce environmental pressure, adapt to climate change, and incorporate the SDGs into law with the opportunity to adopt adaptation plans. That link still needs a finding and verification against the physical page.",
+                "proof": []
               },
               {
                 "id": "Q0017",
@@ -906854,16 +907011,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the reported forest establishment work from autumn 2018 through 2023 on more than 1.7 thousand hectares, as printed, across the dried Aral Sea bed and the surrounding region under the 2017–2021 programme and a government resolution. Cite that geographic context for the separate expected benefits of the plantings for airborne salt and dust and soil salinity.",
-                "note": "The missing finding is that the plan reports forest establishment work on more than 1.7 thousand hectares from autumn 2018 through 2023 under the 2017–2021 state programme and a government resolution. The passage places the work on the dried Aral Sea bed and in the surrounding Aral Sea region, anchoring the geographic scope of the expected salt, dust and soil salinity benefits already recorded.",
+                "note": "Page 20 reports forest establishment work on more than 1.7 thousand hectares from autumn 2018 through 2023 on the dried Aral Sea bed and in the surrounding region under the 2017–2021 state programme and a government resolution. Add that finding and cite the same passage for the geographic scope of the already recorded expected effects on airborne salt and dust and soil salinity.",
                 "proof": [
-                  {
-                    "page": 20,
-                    "quote": "В соответствие с Государственной программой по развитию региона Приаралья на 2017-2021гг."
-                  },
-                  {
-                    "page": 20,
-                    "quote": "и Постановлением Правительства"
-                  },
                   {
                     "page": 20,
                     "quote": "начиная с осени 2018 года по 2023 год на осушенном дне Аральского моря и в Приаралье выполнены работы по созданию лесов на площади более 1,7 тыс. га."
@@ -906876,17 +907025,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Record the Karakalpakstan programme approval as socioeconomic development. Attribute the stated count of eight NDC 2.0 priorities to the plan and reproduce the listed themes while acknowledging the unclear enumeration. Record the GCF and GEF project delivery item as a 2030 strategy target.",
-                "note": "The missing finding is the approval of Karakalpakstan’s 2020–2023 comprehensive socioeconomic development programme. Existing findings cover the GCF and GEF project target for 2030 and the plan’s stated eight NDC 2.0 adaptation priorities. The original leaves it unclear whether biodiversity and ecosystems count separately.",
-                "proof": [
-                  {
-                    "page": 20,
-                    "quote": "Кроме того, была утверждена Программа комплексного социально-экономического развития Каракалпакстана на 2020-2023 годы"
-                  },
-                  {
-                    "page": 20,
-                    "quote": "восемь приоритетных направлений: водное хозяйство, сельское хозяйство, инфраструктура, биоразнообразие и экосистемы, леса, здоровье, и управление рисками бедствий."
-                  }
-                ]
+                "note": "The page 20 transcription reports approval of Karakalpakstan’s 2020–2023 comprehensive socioeconomic development programme. That approval still needs a finding. Current findings cover the 2030 GCF and GEF target and the plan’s stated eight NDC 2.0 priorities. The transcription leaves it unclear whether biodiversity and ecosystems count separately.",
+                "proof": []
               },
               {
                 "id": "Q0022",
@@ -906916,7 +907056,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore 2024 life expectancy at birth of 77.3 years for women and 72.9 years for men. Restore the mahalla count that begins here and continues on page 26.",
-                "note": "The supplied transcription identifies a missing 2024 life expectancy finding of 77.3 years for women and 72.9 years for men. It also carries an apparent mahalla count of 10–12000 across pages 25–26. The original images for those pages were not supplied, so the exact passages and the intended lower endpoint remain unverified.",
+                "note": "The page 25 transcription gives 2024 life expectancy at birth as 77.3 years for women and 72.9 years for men. That finding is still missing. The current findings record the mahalla count as “10–12000,” and its intended lower endpoint remains unverified.",
                 "proof": []
               },
               {
@@ -906943,7 +907083,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the reported business-climate improvement since the reforms and verify whether the malformed 2020 Doing Business passage gives a score of 69.9. Describe well-designed policy support for sustainable foreign investment as a possibility. Verify the printed scale of 114,965.29 billion US dollars against the cited GDP series before using the 2024 total.",
-                "note": "The missing finding is the printed Doing Business figure of 69.9. Superscript 120 points to the score series despite the garbled sentence. The business-climate improvement and the possibility of sustainable foreign investment are already recorded. The printed GDP scale remains unverified because footnote 121 gives only a link to the current-dollar series and Figure 8 shows constant-price GDP with an unlabelled 2024 endpoint.",
+                "note": "Page 30 prints 69.9 in the malformed 2020 Doing Business sentence, and footnote 120 points to the score series. The score still needs a finding. Footnote 121 links to the current-dollar GDP series without reproducing its 2024 observation. Figure 8 uses constant 2015 dollars, so the scale of the printed current-dollar total remains unverified.",
                 "proof": [
                   {
                     "page": 30,
@@ -906987,17 +907127,39 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Present the agricultural workers' infection risk as the plan's tentative inference about using water affected by drought and warming. Render the maximum-temperature increment as 1–2°C and the associated increase in acute intestinal infections as 10–13 percent. Keep the early-2023 piped-water baseline distinct from the 2024 drinking-water coverage estimate, and avoid assigning an unsupported 2024 date to the alternative-source shares.",
-                "note": "The missing finding is the expert estimate linking a 1–2°C rise in maximum air temperature to 10–13% more acute intestinal infections. The transcriptions locate it on pages 34 and 36. The original pages are needed to verify the exact notation. The tentative agricultural risk, separate water-coverage baselines and undated alternative-source shares are already recorded.",
-                "proof": []
+                "note": "The current findings still lack the page 36 expert estimate of 10–13 percent more acute intestinal infections for a 1–2°C rise in maximum air temperature. The exact printed degree notation requires the page image. The tentative agricultural risk, separate water-coverage baselines and undated alternative-source shares are already recorded.",
+                "proof": [
+                  {
+                    "page": 36,
+                    "quote": "По экспертным оценкам"
+                  },
+                  {
+                    "page": 36,
+                    "quote": "кишечных инфекций на 10-13 процентов."
+                  }
+                ]
               },
               {
                 "id": "Q0033",
                 "page": 35,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "detail-not-reported",
                 "question": "Restore the crop-yield and crop-quality finding attributed in the text to a 2019 study, including high temperatures, temperature variability and seasonal changes, heavy precipitation, hot-weather water shortages, and low moisture availability. Check the study date against the footnote, which lists a 2022 project. Verify the plan's leishmaniasis vector terminology before reusing it as an epidemiological fact. Leishmaniasis is transmitted by sand flies.",
-                "note": "The crop finding is already recorded with the plan’s 2019 attribution. The page 35 transcription points to a 2022 UNDP project in the footnote and uses mosquito wording for leishmaniasis. The original page is needed to verify the printed passages. The study date and sand-fly correction remain unverified.",
-                "proof": []
+                "note": "The crop impacts and the plan’s mosquito wording are already recorded with attribution. Page 35 describes a 2019 study, while footnote 143 identifies a 2022 UNDP project and leaves the underlying study’s bibliographic identity and publication date unverified. The vector passage gives no sand-fly identification.",
+                "proof": [
+                  {
+                    "page": 35,
+                    "quote": "Согласно исследованию от 2019 года"
+                  },
+                  {
+                    "page": 35,
+                    "quote": "«Устойчивость фермерских хозяйств к рискам изменения климата в Фергане», ПРООН, 2022 г."
+                  },
+                  {
+                    "page": 35,
+                    "quote": "Лейшманиоз и малярия передаются разными видами комаров."
+                  }
+                ]
               },
               {
                 "id": "Q0036",
@@ -907005,8 +907167,29 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore physician density of 245 per 100,000 in 2014, 276 in 2019 and about 280 in 2023–2024, compared with 283 in the European Region. Restore the universal health service coverage index under SDG 3.8.1 of 56 out of 100 in 2000, 71 in 2019 and 75 in 2021, below the WHO European Region average and above Central Asia's 73.2. Keep the 5 percent of GDP for 2025 as planned and avoid the source's internally inconsistent implication that it is below a 5 percent regional average. Restore the finding that media do not inform the public about possible climate-related health threats and preventive measures.",
-                "note": "Two findings are missing from page 38. Physician density was 245 per 100,000 in 2014, 276 in 2019 and about 280 in 2023–2024, against a European Region figure of 283. SDG 3.8.1 coverage scores were 56, 71 and 75 in 2000, 2019 and 2021. The text places them below the WHO European Region average, and only 75 exceeds Central Asia’s 73.2. The original page is needed to verify the anchors. The media gap and planned 2025 spending are already recorded, and the two transcribed 5% figures are equal.",
-                "proof": []
+                "note": "Two page 38 findings are still missing. Physician density was 245 per 100,000 in 2014, 276 in 2019 and about 280 in 2023–2024, against 283 in the European Region. SDG 3.8.1 scores were 56 in 2000, 71 in 2019 and 75 in 2021. The plan places the scores below the WHO European Region average. Only 75 exceeds the printed Central Asian average of 73.2. The media gap and planned 2025 spending are already recorded. The text calls the planned 5% of GDP significantly below a benchmark that it also prints as 5%.",
+                "proof": [
+                  {
+                    "page": 38,
+                    "quote": "Число врачей на 100000 жителей увеличилось с 245 в 2014 году до 276 в 2019 году."
+                  },
+                  {
+                    "page": 38,
+                    "quote": "с 56 (из 100) в 2000 году до 71 в 2019 году."
+                  },
+                  {
+                    "page": 38,
+                    "quote": "но несколько выше, чем средние по Центральной Азии (73,2)."
+                  },
+                  {
+                    "page": 38,
+                    "quote": "запланированы на уровне 5% на 2025 год"
+                  },
+                  {
+                    "page": 38,
+                    "quote": "значительно ниже среднего показателя по Европейскому региону ВОЗ (5 процентов)."
+                  }
+                ]
               },
               {
                 "id": "Q0037",
@@ -907014,17 +907197,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Describe interest in faster telemedicine deployment at national and regional levels without assigning it to unspecified authorities. Acknowledge the reported national digital investment and the 2025 Uzhydromet-linked surveillance module when recording gaps in wider health and climate data integration and local analysis. Restore the WHO/UNDP pilot that begins here and continues on page 40.",
-                "note": "Existing findings cover national and regional telemedicine interest without naming an actor, as well as digital investment, the 2025 Uzhydromet-linked module and wider integration gaps. Page 58 confirms the WHO/UNDP pilot in Tashkent and Syrdarya and prints 2011–2015. The page 40 extract gives 2012–2015 and identifies the missing finding that limited dissemination to other regions hindered preventive planning. The page 39–40 originals were not supplied.",
-                "proof": [
-                  {
-                    "page": 58,
-                    "quote": "в 2011-2015 годах стал пилотный проект"
-                  },
-                  {
-                    "page": 58,
-                    "quote": "были протестированы в пилотных Ташкентской и Сырдарьинской областях"
-                  }
-                ]
+                "note": "The current findings cover telemedicine interest at national and regional levels without assigning an actor, digital investment, the 2025 Uzhydromet-linked module, and wider data integration and local analysis gaps. The page 40 extract reports a still-unpublished finding that limited dissemination of the WHO/UNDP pilot results to other regions hindered preventive planning. The extracts date regional implementation to 2012–2015 on page 40 and the Uzbekistan pilot to 2011–2015 on page 58. The original pages needed to verify the wording and compare the date scopes were unavailable.",
+                "proof": []
               },
               {
                 "id": "Q0038",
@@ -907032,13 +907206,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Record that the successful 2012–2015 WHO/UNDP climate adaptation pilot in Tashkent and Syrdarya regions ended without broad dissemination of its results to other regions, hampering prevention planning. Attribute the general environmental health data shortage to UNECE and preserve the source's finding of absent quality-assurance oversight alongside the staffing and standardization gaps.",
-                "note": "The existing UNECE finding covers the environmental health data shortage and the gaps in staffing, quality-assurance oversight and standardization. The missing finding is that limited dissemination of the pilot’s results to other regions hindered preventive planning. That conclusion appears in the page 40 extract and still needs an original anchor. Its 2012–2015 dates also need checking against the 2011–2015 dates printed on page 58.",
-                "proof": [
-                  {
-                    "page": 58,
-                    "quote": "в 2011-2015 годах стал пилотный проект"
-                  }
-                ]
+                "note": "The current UNECE finding covers the environmental health data shortage and the gaps in staffing, quality-assurance oversight, and standardization. The missing finding is that the WHO/UNDP pilot ended without broad dissemination of its results to other regions, hindering preventive planning. The page 40 extract dates implementation in Tashkent and Syrdarya to 2012–2015, while the page 58 extract dates the Uzbekistan pilot to 2011–2015. The original pages needed to verify the wording and compare the date scopes were unavailable.",
+                "proof": []
               },
               {
                 "id": "Q0055",
@@ -907046,7 +907215,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add implementation of the 2022–2025 Central Asia health and well-being roadmap with emphasis on national resilience programs in Uzbekistan. The source identifies the European Regional Committee of WHO as the endorsing body and cites the 2024 achievements and opportunities publication.",
-                "note": "Page 53 confirms the missing finding. Uzbekistan was implementing the 2022–2025 Central Asia health and well-being roadmap with an emphasis on national resilience programs. The page names the WHO Regional Committee for Europe as the endorsing body and cites the 2024 Achievements and Opportunities publication.",
+                "note": "The original page reports that Uzbekistan was implementing the 2022–2025 Central Asia health and well-being roadmap with an emphasis on national resilience programs. It names the WHO Regional Committee for Europe as the endorsing body and cites the 2024 Achievements and Opportunities publication. This implementation finding is still missing.",
                 "proof": [
                   {
                     "page": 53,
@@ -907064,8 +907233,21 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Add the 2017–2021 State Program for Development of the Aral Sea Region. It aimed to improve living conditions through technical and institutional measures, including desertification control and water and land resource management, backed by domestic and external investment and international financial institution loans.",
-                "note": "The page 55 extract describes the 2017–2021 Aral Sea Region development program’s aim of improving living conditions through measures including desertification control and water and land management. It envisaged domestic and external investment and loans from international financial institutions. The finding is absent from the existing list, and the original page image is needed to verify the exact anchor.",
-                "proof": []
+                "note": "The page 55 transcription supports a finding still missing from the current list. The 2017–2021 State Program for Development of the Aral Sea Region aimed to improve living conditions and quality of life through technical and institutional measures, including desertification control and water and land resource management. It envisaged domestic and external investment and loans from international financial institutions. The packet contains no page image for visual verification.",
+                "proof": [
+                  {
+                    "page": 55,
+                    "quote": "Государственная программа развития Приаралья на 2017 -2021 годы направлена на"
+                  },
+                  {
+                    "page": 55,
+                    "quote": "внутренних и внешних инвестиций и кредитов международных финансовых институтов"
+                  },
+                  {
+                    "page": 55,
+                    "quote": "с целью улучшения условий и качества жизни населения региона."
+                  }
+                ]
               },
               {
                 "id": "Q0062",
@@ -907090,6 +907272,7 @@
               24,
               29,
               32,
+              35,
               58
             ]
           },
@@ -927531,7 +927714,6 @@
               12,
               13,
               16,
-              18,
               20,
               21,
               31,
@@ -927652,7 +927834,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Record the document status shown on pages 3 and 4 as the final draft of Deliverable 2. The 2025 cover date and stakeholder verification establish document dating and review.",
-                "note": "The supplied transcriptions identify the final draft of Deliverable 2 on pages 3 and 4 and give the 2025 UNDP copyright year on page 2. Both details still need findings. The exact draft date and any formal stakeholder verification remain unconfirmed.",
+                "note": "Pages 3 and 4 identify the plan as the final draft of Deliverable 2, and page 2 gives the 2025 UNDP copyright notice. Both details still need findings. The supplied pages leave the exact draft date and formal stakeholder verification unconfirmed.",
                 "proof": [
                   {
                     "page": 3,
@@ -927674,7 +927856,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the policy and reporting foundations for both regional and sectoral plan development. They include the 2020–2030 water-sector concept, the 2019–2030 green-economy strategy, the national SDGs through 2030, the 2017–2021 Aral Sea region programme, the environmental protection concept through 2030, the updated Water Code adopted on 30 July 2025, and Uzbekistan’s fourth national communication, biennial transparency report and second NDC. Cite this antecedent for the expected gains in planning and budgeting capacity.",
-                "note": "The page 11 transcription identifies the policy and reporting foundations for both regional and sectoral plans, including the Water Code adopted on 30 July 2025, the fourth national communication, the biennial transparency report and the second NDC. The foundations and the expected gains in institutional and technical capacity for plan development, planning and budgeting both still need findings.",
+                "note": "Page 11 lists the policy and reporting foundations for both regional and sectoral plans, including the Water Code adopted on 30 July 2025, the fourth national communication, the biennial transparency report and the second NDC. The foundations and the expected gains in institutional and technical capacity to develop sectoral plans and integrate adaptation into national and subnational planning and budgeting still need findings.",
                 "proof": [
                   {
                     "page": 11,
@@ -927700,7 +927882,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Distinguish the role of the 2017 reforms in opening the way for environmental requirements from the wider reform efforts that created an opportunity for adoption of adaptation plans. Restore the account of the Mirziyoyev administration’s economic, social and regulatory reform aims, including easing environmental pressure, adapting to climate change and incorporating the SDGs into legislation.",
-                "note": "The 2017 reforms’ role in opening the way for environmental requirements is already recorded. Page 12’s transcription also describes the Mirziyoyev administration’s economic, social and regulatory reform aims, including easing environmental pressure, adapting to climate change and incorporating the UN SDGs into law. Those aims and the opportunity the wider reforms created to adopt adaptation plans still need findings.",
+                "note": "The current findings cover how the 2017 reforms opened the way for environmental requirements. Page 12 also describes the Mirziyoyev administration’s economic, social and regulatory reform aims, including easing environmental pressure, adapting to climate change and incorporating the UN SDGs into law. Those aims and the opportunity the wider reforms created to adopt adaptation plans still need findings.",
                 "proof": [
                   {
                     "page": 12,
@@ -927718,21 +927900,8 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the quantitative Aral Sea impacts attributed to intensive and inefficient regional water use. Surface area fell from 67,000 km² in 1960 to 4,000 km² and salinity rose 13–14 times. Also capture adoption of the 2025–2026 Karakalpakstan development programme to improve living conditions and quality of life under Presidential Resolution No. ПП-248 of 14 August 2025.",
-                "note": "The Aral Sea’s area decline, salinity increase and their attribution to intensive and inefficient water use are already recorded. The page 13 transcription reports adoption of the 2025–2026 Karakalpakstan development programme to improve residents’ living conditions and quality of life. The programme and its citation to Presidential Resolution No. ПП-248 of 14 August 2025 still need a finding.",
-                "proof": [
-                  {
-                    "page": 13,
-                    "quote": "Была принята Государственная программа комплексного социально-экономического развития Каракалпакстана на 2025–2026 годы"
-                  },
-                  {
-                    "page": 13,
-                    "quote": "направленная на улучшение условий и качества жизни населения региона."
-                  },
-                  {
-                    "page": 13,
-                    "quote": "от 14 августа 2025 года"
-                  }
-                ]
+                "note": "The current findings cover the Aral Sea’s area loss, salinity increase and attribution to intensive and inefficient water use. The supplied transcription of PDF page 13 records adoption of Karakalpakstan’s 2025–2026 development programme to improve residents’ living conditions and quality of life, citing Presidential Resolution No. ПП-248 of 14 August 2025. That finding is still missing, and the original page image was unavailable for quote verification.",
+                "proof": []
               },
               {
                 "id": "Q0013",
@@ -927740,15 +927909,11 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Render the extreme-heat threshold as above 40 °C and retain the five-year comparison and geographic ranges. Classify the salinization and desertification finding under Climate and land or ecosystems. Treat Karakalpakstan’s 37 percent share as administrative geography.",
-                "note": "The page 16 image gives the missing comparison. Over the preceding five years, the maximum number of days above 40 °C exceeded the average by 5–7 days nationwide and 12–17 days around the Aral Sea and lower Amu Darya. The page 32 transcription supports reading the threshold as above 40 °C. Land salinization and desertification are already recorded as climate impacts, and Karakalpakstan’s 37.0 percent territorial share is already recorded as administrative geography.",
+                "note": "Over the preceding five years, the maximum number of days above 40 °C exceeded the average by 5–7 days nationwide and 12–17 days around the Aral Sea and lower Amu Darya. This comparison still needs a finding. The current findings cover salinization and desertification as climate impacts and Karakalpakstan’s 37.0 percent territorial share as administrative geography.",
                 "proof": [
                   {
                     "page": 16,
                     "quote": "в Узбекистане за последние 5 лет максимальное число дней с температурой воздуха выше 400С превысило среднее значение на 5–7 дней, а в районе Аральского моря и нижнего течения Амударьи - на 12-17 дней."
-                  },
-                  {
-                    "page": 32,
-                    "quote": "очень жарких дней (>40 0C)"
                   }
                 ]
               },
@@ -927777,26 +927942,14 @@
               {
                 "id": "Q0015",
                 "page": 18,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "detail-not-reported",
                 "question": "Restore 2024 life expectancy at birth of 77.3 years for women and 72.9 years for men. Attribute the 75.3-year projection for 2025 to the plan’s text, which explicitly credits the Statistics Agency for the 2024 data. Capture the estimated 10,000–12,000 mahallas, 150–1,500 households per mahalla and about 2,000 people on average.",
-                "note": "Add the 2024 life expectancy at birth of 77.3 years for women and 72.9 for men, plus the estimate of 150–1,500 households and about 2,000 people on average per mahalla. The 2025 projection is already covered. The printed national range of 10–12000 leaves the intended lower bound unclear.",
+                "note": "The current findings cover 2024 life expectancy by sex, the plan’s 75.3-year projection for 2025, and the household and resident estimates per mahalla. The national count is printed as «10–12000», leaving 10,000 unconfirmed as the intended lower bound.",
                 "proof": [
                   {
                     "page": 18,
-                    "quote": "продолжительность жизни при рождении (2024): Женщины - 77,3 лет"
-                  },
-                  {
-                    "page": 18,
-                    "quote": "мужчины - 72,9 года"
-                  },
-                  {
-                    "page": 18,
-                    "quote": "В Узбекистане насчитывается около 10–12000 махаллей, каждая из которых состоит из 150–1500 домохозяйств"
-                  },
-                  {
-                    "page": 18,
-                    "quote": "что в среднем составляет около 2000 человек."
+                    "quote": "В Узбекистане насчитывается около 10–12000 махаллей"
                   }
                 ]
               },
@@ -927806,7 +927959,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "The source attributes about US$16.9 million in 2022 remittances to the Central Bank and gives US$11.4 billion for 2023. Verify the 2022 denomination before using the figures as a comparable annual series. Keep the more-than-2.3-million figure for citizens working abroad tied to its cited agency and distinguish the separately dated 2024 and 2025 counts.",
-                "note": "Add the Central Bank attribution for the printed 2022 inflow of about US$16.9 million. The page reports US$11.4 billion for 2023, a different year. Verification of the intended 2022 unit and comparability remains open. The agency's count of more than 2.3 million citizens abroad and the separate 2024 and 2025 counts are already covered.",
+                "note": "The existing remittance finding needs the printed Central Bank of Uzbekistan attribution for the 2022 figure. Page 20 prints about US$16.9 million for 2022 and US$11.4 billion for 2023. The passage gives no clarification of the intended 2022 unit or whether the annual figures are comparable. The agency estimate and the separately dated migrant counts are already covered.",
                 "proof": [
                   {
                     "page": 20,
@@ -927824,7 +927977,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Capture the Tashkent area as an additional projected 2050 climate migration hotspot while retaining the Fergana-area wording in the better-supported projection. Describe the data barrier as the absence of a centralized register of internal movements, alongside incomplete residence registration and likely undercounting of mobility and its demographic diversity.",
-                "note": "Add the missing data barrier. Uzbekistan lacks a centralized register of internal movements, and many migrants, especially those moving from rural areas to cities, fail to register at their new residence. Administrative records therefore likely understate the volume and demographic diversity of internal mobility. Both hotspot projections are already covered.",
+                "note": "Both 2050 hotspot projections are already covered. The missing finding is that Uzbekistan lacks a centralized register of internal movements, many migrants, especially those moving from rural areas to cities, do not register at their new residence, and administrative records likely understate both the volume and demographic diversity of internal mobility.",
                 "proof": [
                   {
                     "page": 21,
@@ -927846,7 +927999,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Restore the official-statistics account of a substantial 1990s GDP decline, reported real growth of 5–7 percent a year from 2000 and weaker nominal growth in 2015–2019. For COVID-19, retain July 2025 as the reporting reference and the 0.69 percent case fatality rate. The period covered by the case count is unstated.",
-                "note": "Add the reported 238,818 registered COVID-19 cases and 0.69 percent case fatality rate, using July 2025 as the reporting reference. The period covered by the case count is unstated. The GDP account is already covered.",
+                "note": "The GDP account is already covered. The missing finding is the reported 238,818 registered COVID-19 cases and 0.69% case fatality rate, with July 2025 as the reporting reference. The passage leaves the period covered by the case count unspecified.",
                 "proof": [
                   {
                     "page": 21,
@@ -927878,7 +928031,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Use Climate for the standalone 18.5°C and 34.9°C climatology figures. The specific heat-related health effect appears on page 32 and requires its own evidence.",
-                "note": "A standalone Climate finding is still missing for Uzbekistan’s mean monthly maximum of about 18.5°C and mean July maximum of 34.9°C. Page 31 gives no averaging period. The separate ischemic heart disease finding is already published with page 32 evidence.",
+                "note": "The standalone Climate finding is still missing. Page 31 reports a mean monthly maximum of about 18.5°C and a mean July maximum of 34.9°C for Uzbekistan, with no averaging period stated for either figure. The separate health effect on page 32 is already covered.",
                 "proof": []
               },
               {
@@ -927887,7 +928040,7 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Use the average annual population growth of 650,000–700,000 and the nearly 900,000 increase in 2022 as demographic inputs to the water-demand discussion. Retain the distinct per-capita water series on pages 29 and 32 with their own periods and definitions. Their reported recent values are 2,100 m³ and 1,589 m³, respectively.",
-                "note": "The water-demand discussion still needs the reported population increases of 650,000–700,000 people per year on average and nearly 900,000 in 2022. The existing findings preserve the separate per-capita water resources series ending at 2,100 m³ and the 15-year water availability series ending at 1,589 m³.",
+                "note": "The water-demand discussion still needs the reported population increases of 650,000–700,000 people per year on average and nearly 900,000 in 2022. Page 32 gives no averaging period for the annual range. The existing findings already preserve the separate per-capita water series ending at 2,100 m³ and 1,589 m³.",
                 "proof": [
                   {
                     "page": 32,
@@ -927901,12 +928054,13 @@
                 "status": "follow-up",
                 "category": "",
                 "question": "Attach the runoff variability and seasonality projection to the preceding Amu Darya and Syr Darya risk-profile discussion. Carry the late-century projection context and baseline into the summer warming claim and clarify the timing of the 35°C exceedances.",
-                "note": "The existing runoff finding already links variability and seasonality to the Amu Darya and Syr Darya risk profile. The page 37 extract places the still-unpublished summer warming of up to 6°C in the 2090s projection context relative to 1986–2005. It describes regular daytime exceedances of 35°C in the present tense without a reference period. Page 37 is available here only as extracted text, so the exact original wording remains unverified.",
+                "note": "The current runoff finding already links greater variability and seasonality to the Amu Darya and Syr Darya risk profile. The missing finding is projected mean summer warming of up to 6°C, presented in the paragraph’s 2090s projection context relative to 1986–2005. The clause on regular daytime exceedances of 35°C uses the present tense and gives no reference period of its own.",
                 "proof": []
               }
             ],
             "sourceLimitPages": [
               17,
+              18,
               23
             ]
           },
@@ -927924,11 +928078,11 @@
     "physicalPages": 2778,
     "reviewedPages": 2778,
     "editionsFullyExamined": 43,
-    "editionsReviewComplete": 20,
-    "flaggedPages": 100,
-    "reviewedFindings": 29783,
+    "editionsReviewComplete": 22,
+    "flaggedPages": 88,
+    "reviewedFindings": 29788,
     "adjudicatedPages": 1866,
-    "resolvedReviewPages": 1719,
-    "sourceLimitedPages": 47
+    "resolvedReviewPages": 1724,
+    "sourceLimitedPages": 54
   }
 }
