@@ -53350,31 +53350,6 @@
               ]
             },
             {
-              "id": "51977bd3b7e8c71f4d8f",
-              "statement": "Albania’s NAP, drawing on the Third National Communication, reports that summer warming in Albania’s coastal area is likely to reach up to 5.3°C (4.6–6.0°C) by 2100.",
-              "type": "Projection",
-              "domain": "Climate",
-              "domains": [
-                "Climate"
-              ],
-              "stage": null,
-              "page": 17,
-              "quote": "According to the TNC, the changes in annual temperatures in the Albanian Costal Area are likely to reach values of 1.7 °C (1.3 to 2.2), 2.8 °C (2.0 to 3.5) and 3.2 °C (2.4 to 4.1) respectively by 2030, 2050, and 2100 compared to the reference period 1961-907. For summer projections, the annual temperature change is likely to reach up to 5.3°C (4.6 -6.0°C) by 2100.",
-              "english": "",
-              "sourceKind": "anchored-claim",
-              "method": "regional-corpus-v1",
-              "evidence": [
-                {
-                  "documentId": "doc-479fa14721aeb6b3",
-                  "page": 17,
-                  "originalExcerpt": "According to the TNC, the changes in annual temperatures in the Albanian Costal Area are likely \nto reach values of 1.7 °C (1.3 to 2.2), 2.8 °C (2.0 to 3.5) and 3.2 °C (2.4 to 4.1) respectively by \n2030, 2050, and 2100 compared to the reference period 1961-907. For summer projections, the \nannual temperature change is likely to reach up to 5.3°C (4.6 -6.0°C) by 2100.",
-                  "englishExcerpt": "",
-                  "start": 713,
-                  "end": 1082
-                }
-              ]
-            },
-            {
               "id": "8e5e79853a5a0191b983",
               "statement": "Albania’s NAP reports that the Third National Communication projects a likely increase in summer temperatures of up to 5.3°C (4.6 to 6.0°C) in Albania’s coastal area by 2100.",
               "type": "Projection",
@@ -53430,7 +53405,7 @@
               127
             ],
             "remainingPages": [],
-            "accepted": 1738,
+            "accepted": 1737,
             "highlights": 5,
             "batchReceipts": [
               "070492a69236aae25813a625e3dbb832ec2dbc7c1a2dff86f30e585d52b80c58",
@@ -53724,7 +53699,8 @@
           "reviewRedirects": {
             "fbd75de3c978f2d42f35": "baa766388b97715c374e",
             "bc4260f0cfb10d09494a": "45cd8666a6024d7539a4",
-            "fc38598558b5d583dd1e": "c3605ece2b5a03772789"
+            "fc38598558b5d583dd1e": "c3605ece2b5a03772789",
+            "51977bd3b7e8c71f4d8f": "df4f2100bc4c367b6331"
           }
         },
         {
@@ -104057,6 +104033,114 @@
                   "end": 1548
                 }
               ]
+            },
+            {
+              "id": "ab0fe56e11748cb1534c",
+              "statement": "Table 1 of Albania’s updated NDC reports 2030 FOLU emissions of 1,722 Gg CO₂e in the BAU scenario and 549 Gg CO₂e in the NDC scenario, with changes of −1,174 Gg CO₂e and −68% as printed.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 13,
+              "quote": "Table 1. Summary of the mitigation reduction in 2030",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "Table 1. Summary of the mitigation reduction in 2030",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 52,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "2030 BAU",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 8,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "2030 NDC",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 8,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "GgCO2e",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "FOLU",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "1 722",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "549",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 3,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "-1 174",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 13,
+                  "originalExcerpt": "-68%",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "40d043a633190f747b45d4d7642eb748d72f744d1c779dca0d31e0cc712aa7dd",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -104082,7 +104166,7 @@
               125
             ],
             "remainingPages": [],
-            "accepted": 1585,
+            "accepted": 1586,
             "highlights": 5,
             "batchReceipts": [
               "1e43cd475751f4fb46c3e0d64e8d2bbdfa6bda2653204b1e9995a16f7f69f0d0",
@@ -124784,6 +124868,60 @@
                   "end": 173
                 }
               ]
+            },
+            {
+              "id": "5d51c4ead775d2595917",
+              "statement": "Figure 5 in Albania’s NDC assigns fisheries 1% of the projected emission reductions from additional planned policies and measures.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Agriculture"
+              ],
+              "stage": null,
+              "page": 22,
+              "quote": "The sectoral distribution of this mitigation effect is shown in Figure 5.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-24824efa654df87c",
+                  "page": 22,
+                  "originalExcerpt": "The sectoral distribution of this mitigation effect is shown in Figure 5.",
+                  "englishExcerpt": "",
+                  "start": 2152,
+                  "end": 2225
+                },
+                {
+                  "documentId": "doc-24824efa654df87c",
+                  "page": 23,
+                  "originalExcerpt": "Figure 5: Sectoral Allocation of Projected Emission Reductions from Additional Planned Policies and Measures",
+                  "englishExcerpt": "",
+                  "start": 10,
+                  "end": 118
+                },
+                {
+                  "documentId": "doc-24824efa654df87c",
+                  "page": 23,
+                  "originalExcerpt": "Fisheries",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "b11956a23902e5bc6122aed794503e1ada23bd4ec6f1c2c5083f2f2e87b54e21",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-24824efa654df87c",
+                  "page": 23,
+                  "originalExcerpt": "1%",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 2,
+                  "visualDigest": "b11956a23902e5bc6122aed794503e1ada23bd4ec6f1c2c5083f2f2e87b54e21",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -124793,12 +124931,11 @@
             "reviewedPages": 70,
             "reviewIssuesPages": [
               1,
-              22,
               25,
               36
             ],
             "remainingPages": [],
-            "accepted": 680,
+            "accepted": 681,
             "highlights": 4,
             "batchReceipts": [
               "0eca1a139b483f355082a47fec216196e9966728abd003000bf23d44995f67e7",
@@ -124821,6 +124958,7 @@
               19,
               20,
               21,
+              22,
               23,
               26,
               31,
@@ -157421,6 +157559,90 @@
                   "end": 576
                 }
               ]
+            },
+            {
+              "id": "074bd77d902657cf9bad",
+              "statement": "Armenia uses the IPCC Sixth Assessment Report Working Group I 100-year global warming potentials for its NDC accounting, with values of 1 for CO₂, 29.8 for CH₄ and 273 for N₂O.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 20,
+              "quote": "IPCC AR6 WGI GWP-100 values",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-7d902daaee1522da",
+                  "page": 20,
+                  "originalExcerpt": "IPCC AR6 WGI GWP-100 values",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 27,
+                  "visualDigest": "423135e7bdcc20d536b569d9c266712458f270dc3beba1c8dd614ed8d9bd392f",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-7d902daaee1522da",
+                  "page": 20,
+                  "originalExcerpt": "CO₂ - 1",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "423135e7bdcc20d536b569d9c266712458f270dc3beba1c8dd614ed8d9bd392f",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-7d902daaee1522da",
+                  "page": 20,
+                  "originalExcerpt": "CH₄ - 29.8",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 10,
+                  "visualDigest": "423135e7bdcc20d536b569d9c266712458f270dc3beba1c8dd614ed8d9bd392f",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-7d902daaee1522da",
+                  "page": 20,
+                  "originalExcerpt": "N₂O – 273",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "423135e7bdcc20d536b569d9c266712458f270dc3beba1c8dd614ed8d9bd392f",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "38d7777160aec6c66abd",
+              "statement": "Armenia’s NDC reports irrigation energy use of approximately 236.2 million kWh at a cost of around USD 26.2 million in 2023, compared with 238.8 million kWh and USD 27.2 million in 2022. The NDC describes the decrease in electricity use as about 0.8%.",
+              "type": "Context",
+              "domain": "Water",
+              "domains": [
+                "Water",
+                "Energy",
+                "Agriculture"
+              ],
+              "stage": null,
+              "page": 11,
+              "quote": "In 2023 energy consumption for irrigation purposes in Armenia amounted to approximately 236.2 million kWh, equivalent to around USD 26.2 million, compared to 238.8 million kWh (USD 27.2 million) in 2022. This reflects a slight decrease of about 0.8% in electricity usage for irrigation.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-7d902daaee1522da",
+                  "page": 11,
+                  "originalExcerpt": "In 2023 energy consumption for irrigation purposes in Armenia amounted to approximately 236.2 million kWh, equivalent to around USD \n26.2 million, compared to 238.8 million kWh (USD 27.2 million) in 2022. This reflects a slight decrease of about 0.8% in electricity usage for \nirrigation.",
+                  "englishExcerpt": "",
+                  "start": 2464,
+                  "end": 2752
+                }
+              ]
             }
           ],
           "analysis": {
@@ -157429,12 +157651,10 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 43,
             "reviewIssuesPages": [
-              11,
-              13,
-              20
+              13
             ],
             "remainingPages": [],
-            "accepted": 675,
+            "accepted": 677,
             "highlights": 6,
             "batchReceipts": [
               "413ce7444e682b4d4a9f4ec489509f7693eeb9406fe3e51415551b627ebe5b8f",
@@ -157451,6 +157671,7 @@
               8,
               9,
               10,
+              11,
               12,
               14,
               15,
@@ -157458,6 +157679,7 @@
               17,
               18,
               19,
+              20,
               21,
               22,
               23,
@@ -223104,6 +223326,41 @@
               ]
             },
             {
+              "id": "b0c18877cbf248019b85",
+              "statement": "Bosnia and Herzegovina’s NAP lists BAM 4,000,000 in necessary funds for its proposed 2021–2025 development of tourism and recreation on rivers and lakes.",
+              "type": "Policy intent",
+              "domain": "Tourism, Culture and heritage",
+              "domains": [
+                "Tourism, Culture and heritage"
+              ],
+              "stage": "Planned action",
+              "page": 72,
+              "quote": "Development of tour- Great potentials for Ministry of Foreign Trade and 4,000,000 2021– Grants; Funds, ism and recreation the development Economic Relations of Bosnia 2025 Water Agen- on rivers and lakes of recreation and and Hercegovina-coordina- cies; Tourist",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-cffa909b630b3e46",
+                  "page": 72,
+                  "originalExcerpt": "Development of tour-          Great potentials for       Ministry of Foreign Trade and           4,000,000                2021–        Grants; Funds,\n ism and recreation            the development            Economic Relations of Bosnia                                     2025         Water Agen-\n on rivers and lakes           of recreation and          and Hercegovina-coordina-                                                     cies; Tourist",
+                  "englishExcerpt": "",
+                  "start": 1,
+                  "end": 448,
+                  "textOrigin": "PDF table layout"
+                },
+                {
+                  "documentId": "doc-cffa909b630b3e46",
+                  "page": 70,
+                  "originalExcerpt": "Tourism\n\n\n Measure                      Indicators                Responsible institutions                Necessary funds         Time         Note\n                                                                                                (BAM)                   frame",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 273,
+                  "textOrigin": "PDF table layout"
+                }
+              ]
+            },
+            {
               "id": "6c9752fd7171f98efd0e",
               "statement": "The NAP recommends establishing irrigation pressure on renewable water resources on Earth (P11) as a Phase III agriculture indicator and marks the Federation of Bosnia and Herzegovina alone.",
               "type": "Policy intent",
@@ -223804,14 +224061,13 @@
             "reviewIssuesPages": [
               26,
               62,
-              72,
               101,
               102,
               111,
               159
             ],
             "remainingPages": [],
-            "accepted": 1707,
+            "accepted": 1708,
             "highlights": 8,
             "batchReceipts": [
               "8f20dd0280a1a24f11ec63b04150c836513e1ee5d0f860d0827339368021edf5",
@@ -223869,6 +224125,7 @@
               67,
               68,
               71,
+              72,
               78,
               79,
               81,
@@ -240014,6 +240271,54 @@
                   "textOrigin": "PDF table layout"
                 }
               ]
+            },
+            {
+              "id": "15ae4dd8b4d595e36674",
+              "statement": "The joint EU NDC attributes a change of almost −50% in EU industrial greenhouse gas emissions between 2005 and 2023 to the decarbonisation incentive created by the EU Emissions Trading System (ETS1).",
+              "type": "Reported implementation",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Industry and mining"
+              ],
+              "stage": "Delivered",
+              "page": 7,
+              "quote": "The EU Emissions Trading System",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 7,
+                  "originalExcerpt": "The EU Emissions Trading System",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 31,
+                  "visualDigest": "bb76397e386bc005bd6f4d057484ba92b8a05f89fd772c57b558f0bf7ec775bf",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 7,
+                  "originalExcerpt": "(ETS1) creates an important financial incentive for the industry to decarbonise, which resulted",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 95,
+                  "visualDigest": "bb76397e386bc005bd6f4d057484ba92b8a05f89fd772c57b558f0bf7ec775bf",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-d407b82a0608cd16",
+                  "page": 7,
+                  "originalExcerpt": "in almost -50% GHG emissions in the industry sector between 2005 and 2023",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 73,
+                  "visualDigest": "bb76397e386bc005bd6f4d057484ba92b8a05f89fd772c57b558f0bf7ec775bf",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -240022,13 +240327,12 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 47,
             "reviewIssuesPages": [
-              7,
               10,
               13,
               17
             ],
             "remainingPages": [],
-            "accepted": 426,
+            "accepted": 427,
             "highlights": 4,
             "batchReceipts": [
               "8dab25edd18dbba9e22d72ed9bf61c09e87c738b2f869ff7367588b85ad9c1b8",
@@ -240040,6 +240344,7 @@
               3,
               5,
               6,
+              7,
               8,
               9,
               11,
@@ -255820,9 +256125,7 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 37,
-            "reviewIssuesPages": [
-              8
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
             "accepted": 168,
             "highlights": 2,
@@ -255831,6 +256134,7 @@
             ],
             "offsets": "Unicode code points in extracted physical-page text, end exclusive",
             "resolvedReviewPages": [
+              8,
               9,
               12,
               18,
@@ -255855,7 +256159,7 @@
             ],
             "reviewResolutionMethod": "regional-review-resolution-v1"
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Page-by-page review complete",
           "earlierHighlights": [
             {
               "id": "0a1f57d78f13b13a499e",
@@ -358117,7 +358421,6 @@
               17,
               20,
               27,
-              31,
               36,
               37,
               39,
@@ -358156,6 +358459,7 @@
               26,
               28,
               29,
+              31,
               33,
               34,
               35,
@@ -410875,6 +411179,810 @@
               ]
             },
             {
+              "id": "9e2473688299ca6adaed",
+              "statement": "For action 1.3.4, Moldova’s national adaptation action plan lists a total implementation cost of 1,417,300 lei. The stated annual allocations are 500,000 lei in 2024, 917,300 lei in 2025.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion",
+                "Disaster management"
+              ],
+              "stage": "Planned action",
+              "page": 6,
+              "quote": "1.3.4. Integrate information about CCA and DRR into university curricula,",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "1.3.4. Integrate information about CCA and DRR into university curricula,",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 73,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "1 417 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2024",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "500 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2025",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "917 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "764963073b80e5e2857e",
+              "statement": "For action 1.3.4, Moldova’s national adaptation action plan lists 212,595 lei from budget sources and 1,204,705 lei from external sources toward the planned implementation cost.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion",
+                "Disaster management"
+              ],
+              "stage": "Planned action",
+              "page": 6,
+              "quote": "1.3.4. Integrate information about CCA and DRR into university curricula,",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "1.3.4. Integrate information about CCA and DRR into university curricula,",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 73,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "212 595",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "1 204 705",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "971990f90f4ed02a7c54",
+              "statement": "For action 2.1.1, Moldova’s national adaptation action plan lists a total implementation cost of 3,543,300 lei. The stated annual allocations are 600,000 lei in 2023, 708,000 lei in 2024, 835,300 lei in 2025, 900,000 lei in 2026, 500,000 lei in 2027.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": "Planned action",
+              "page": 6,
+              "quote": "2.1.1. Establishment of an integrated national and information system for",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2.1.1. Establishment of an integrated national and information system for",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 73,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "3 543 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2023",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "600 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2024",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "708 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2025",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "835 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2026",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "900 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2027",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "500 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "7daa0dbd2a090db4073a",
+              "statement": "For action 2.1.1, Moldova’s national adaptation action plan lists 531,495 lei from budget sources and 3,011,805 lei from external sources toward the planned implementation cost.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": "Planned action",
+              "page": 6,
+              "quote": "2.1.1. Establishment of an integrated national and information system for",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "2.1.1. Establishment of an integrated national and information system for",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 73,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "531 495",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 6,
+                  "originalExcerpt": "3 011 805",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "bba32b96b9a1537d23f9e928851b7e0fd9cf86d7dcddf307d1d85a9ed2fce44b",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "40e3551a823a7b3a8807",
+              "statement": "For action 2.1.2, Moldova’s national adaptation action plan lists a total implementation cost of 3,543,300 lei. The stated annual allocations are 708,000 lei in 2023, 1,035,300 lei in 2024, 1,100,000 lei in 2025, 700,000 lei in 2026.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": "Planned action",
+              "page": 7,
+              "quote": "2.1.2. Collect data and build information database for CCA planning and",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2.1.2. Collect data and build information database for CCA planning and",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 71,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "3 543 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2023",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "708 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2024",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "1 035 300",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2025",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "1 100 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2026",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "700 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "6f2a0fe110193b2f71cc",
+              "statement": "For action 2.1.2, Moldova’s national adaptation action plan lists 531,495 lei from budget sources and 3,011,805 lei from external sources toward the planned implementation cost.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Society and inclusion"
+              ],
+              "stage": "Planned action",
+              "page": 7,
+              "quote": "2.1.2. Collect data and build information database for CCA planning and",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2.1.2. Collect data and build information database for CCA planning and",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 71,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "531 495",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "3 011 805",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "3eba93a05debac23e222",
+              "statement": "For action 2.1.3, Moldova’s national adaptation action plan lists a total implementation cost of 1,771,700 lei. The stated annual allocations are 590,000 lei in 2023, 1,181,700 lei in 2024.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Planned action",
+              "page": 7,
+              "quote": "2.1.3. Development and implementation of standard procedures for collecting and",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2.1.3. Development and implementation of standard procedures for collecting and",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 79,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "1 771 700",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2023",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "590 000",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2024",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "1 181 700",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "c348f86be17f5a6decea",
+              "statement": "For action 2.1.3, Moldova’s national adaptation action plan lists 265,755 lei from budget sources and 1,505,945 lei from external sources toward the planned implementation cost.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Planned action",
+              "page": 7,
+              "quote": "2.1.3. Development and implementation of standard procedures for collecting and",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "2.1.3. Development and implementation of standard procedures for collecting and",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 79,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "265 755",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 7,
+                  "originalExcerpt": "1 505 945",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "5e898f78246a413514cf39cbf886627f6cb90b80f982b94a9e8d56d87615e245",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
               "id": "600a6c7e2cfca7dfb5c4",
               "statement": "For action 5.3.10, Moldova’s national adaptation action plan lists a total implementation cost of 1,499,768 lei. The stated annual allocations are 49,768 lei in 2023, 200,000 lei in 2024, 200,000 lei in 2025, 200,000 lei in 2026, 200,000 lei in 2027.",
               "type": "Policy intent",
@@ -414236,6 +415344,601 @@
                   "textOrigin": "visual transcription"
                 }
               ]
+            },
+            {
+              "id": "51d6ef10a86239860d45",
+              "statement": "For action 5.2.3, Moldova’s adaptation action plan lists a total implementation cost of 936,662,500 lei and shows 117,082,812.5 lei in each annual column from 2023 to 2027.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Energy"
+              ],
+              "stage": "Planned action",
+              "page": 20,
+              "quote": "5.2.3.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "5.2.3.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "936 662 500",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 11,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "2023 2024 2025 2026 2027",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 24,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 20,
+                  "originalExcerpt": "117 082 812.5",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 13,
+                  "visualDigest": "fc18e52b230fffe27ba47de1ffb77bd0e5147f4559f6e022a77658f137257c3e",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "4cefb8b4c105e2ac6f5d",
+              "statement": "Moldova’s adaptation action plan lists 224,965.2 lei from budget sources and 1,274,802.8 lei from external sources for the climate-resilient plantations action 5.3.10.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 25,
+              "quote": "5.3.10.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "5.3.10.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "224 965,2",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 9,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "1 274 802,8",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 11,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "477be8779ea7b116e5b3",
+              "statement": "Moldova’s adaptation action plan prints the 2025 amount for action 2.4.2 as “500 00.” The intended amount is unclear.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Planned action",
+              "page": 10,
+              "quote": "2.4.2.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 10,
+                  "originalExcerpt": "2.4.2.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "9129d9fe1868174360e7a12a3e9adc60c608c7288f4d687ad55bec8839aa3dca",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 10,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "9129d9fe1868174360e7a12a3e9adc60c608c7288f4d687ad55bec8839aa3dca",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 10,
+                  "originalExcerpt": "2025",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "9129d9fe1868174360e7a12a3e9adc60c608c7288f4d687ad55bec8839aa3dca",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 10,
+                  "originalExcerpt": "500 00",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "9129d9fe1868174360e7a12a3e9adc60c608c7288f4d687ad55bec8839aa3dca",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "81553a68bbceb13a63fb",
+              "statement": "Moldova’s adaptation action plan lists 2,519,609.7 lei from budget sources and 14,277,788.3 lei from external sources for the forest management planning action 5.3.13. It names PACCE FPRM in that row’s funding-source column.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 26,
+              "quote": "5.3.13.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "5.3.13.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "2 519 609,7",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 11,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "14 277 788,3",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 12,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 26,
+                  "originalExcerpt": "PACCE FPRM",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 10,
+                  "visualDigest": "b408c979ef747efbab44287b6f32b60975feaa4b612f0fd299331ee17211b112",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "047819af5c86ba5bba2e",
+              "statement": "For action 5.3.8, Moldova’s adaptation action plan lists 31,495,117.5 lei from budget sources and 178,472,332.5 lei from external sources.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 24,
+              "quote": "5.3.8.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "5.3.8.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "31 495 117,5",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 12,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "178 472 332,5",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 13,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "0c6a7ea5b22a32a1d534",
+              "statement": "Moldova’s adaptation action plan lists a total implementation cost of 500,883,750 lei for riparian afforestation under action 5.3.9, with 75,132,562.5 lei from budget sources and 425,751,187.5 lei from external sources. The funding wording continues on the following page and names PACCE FPRM and PNÎR.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 24,
+              "quote": "5.3.9.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "5.3.9.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Total",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 5,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "500 883 750",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 11,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Budget sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 14,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "External sources",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 16,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "75 132 562,5",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 12,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "425 751 187,5",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 13,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 25,
+                  "originalExcerpt": "(PACCE FPRM; PNÎR)",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 18,
+                  "visualDigest": "298e6f3801d24b03b6ae24487413e2fef477a40dd219a39fb6b4aab0f66817c0",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "b0bb5d9b4f8edd1b76cb",
+              "statement": "In Moldova’s action 5.3.9, each annual cell from 2023 to 2027 prints the same wrapped figure, with “6261046” on its first line and “8,75” on the next.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": "Planned action",
+              "page": 24,
+              "quote": "5.3.9.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "5.3.9.",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 6,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "Implementation costs, lei",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 25,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "2023",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "2024",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "2025",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "2026",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "2027",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "6261046",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 7,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-6e1d7510907f9d39",
+                  "page": 24,
+                  "originalExcerpt": "8,75",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "01f72c5191788a5666d78add31abd4285644d10215fa7d2f55e0d5d030005fbb",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -414243,17 +415946,9 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 37,
-            "reviewIssuesPages": [
-              6,
-              7,
-              10,
-              20,
-              24,
-              25,
-              26
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
-            "accepted": 267,
+            "accepted": 282,
             "highlights": 8,
             "batchReceipts": [
               "566b9222f398929e861b7e20126c4100fabbecc682126e294f8e05d0569c6b44"
@@ -414265,8 +415960,11 @@
               3,
               4,
               5,
+              6,
+              7,
               8,
               9,
+              10,
               11,
               12,
               13,
@@ -414276,9 +415974,13 @@
               17,
               18,
               19,
+              20,
               21,
               22,
               23,
+              24,
+              25,
+              26,
               27,
               28,
               29,
@@ -414332,7 +416034,7 @@
             ],
             "reviewResolutionMethod": "regional-review-resolution-v1"
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Page-by-page review complete",
           "earlierHighlights": [],
           "reviewRedirects": {
             "6f8d9144e9046c877393": "50e6b84bd291aad95d49"
@@ -457977,6 +459679,41 @@
                   "end": 1554
                 }
               ]
+            },
+            {
+              "id": "fdfac0c1a21bd3eea933",
+              "statement": "Moldova signed an Association Agreement with the EU in 2014 committing to align its climate policies with the EU’s. The agreement included binding provisions, regulatory documents and cooperation arrangements covering greenhouse gas mitigation and climate adaptation.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": "Commitment",
+              "page": 27,
+              "quote": "Moldova signed an Association Agreement with the EU in 2014",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-905abeb2a34e2d77",
+                  "page": 27,
+                  "originalExcerpt": "Moldova signed an Association Agreement with the EU in 2014",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 59,
+                  "visualDigest": "79e25edec174bc99ba9803808e10fbad455657b7bbcb28b443ba5025f9825cec",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-905abeb2a34e2d77",
+                  "page": 27,
+                  "originalExcerpt": "aligning its climate change policies with the EU ones.  The agreement comprised \nbinding provisions, regulatory documents, and wider cooperation arrangements \nin all sectors of concern, including those related to GHG emissions reduction and \nadaptation to climate change.",
+                  "englishExcerpt": "",
+                  "start": 2496,
+                  "end": 2767
+                }
+              ]
             }
           ],
           "analysis": {
@@ -457988,14 +459725,13 @@
               3,
               4,
               7,
-              27,
               33,
               47,
               57,
               63
             ],
             "remainingPages": [],
-            "accepted": 1479,
+            "accepted": 1480,
             "highlights": 7,
             "batchReceipts": [
               "5ab96eb375112a5b1e0bdf4dc1dc93497783abebcbf77d8e26f8e12feee47344",
@@ -458025,6 +459761,7 @@
               22,
               23,
               24,
+              27,
               28,
               29,
               30,
@@ -730079,6 +731816,51 @@
                   "end": 896
                 }
               ]
+            },
+            {
+              "id": "7ef42322230ccfd4bf50",
+              "statement": "Turkmenistan’s 2020 GDP shares were 28% for industry, 11.5% for agriculture, 9.5% for construction, 10.7% for transport and communications, 18.7% for trade and catering, and 21.6% for other sectors.",
+              "type": "Context",
+              "domain": "Economy and livelihoods",
+              "domains": [
+                "Economy and livelihoods"
+              ],
+              "stage": null,
+              "page": 8,
+              "quote": "the share of the industry in 2020 amounted to 28%; agriculture 11.5%; construction - 9.5%; transport and communications - 10.7%; trade and nutrition of the population - 18.7%; other sectors -21.6%.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-1a30e5de9e640f66",
+                  "page": 8,
+                  "originalExcerpt": "the share of the industry in 2020 amounted to 28%; agriculture \n11.5%; construction - 9.5%; transport and communications - 10.7%; \ntrade and nutrition of the population - 18.7%; other sectors -21.6%.",
+                  "englishExcerpt": "",
+                  "start": 526,
+                  "end": 725
+                },
+                {
+                  "documentId": "doc-1a30e5de9e640f66",
+                  "page": 8,
+                  "originalExcerpt": "21.6",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 4,
+                  "visualDigest": "4e0a67966b22180d35a86671961dc2c3152b0bed1efa31e31e7e3c8a988704bd",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-1a30e5de9e640f66",
+                  "page": 8,
+                  "originalExcerpt": "Trade and catering",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 18,
+                  "visualDigest": "4e0a67966b22180d35a86671961dc2c3152b0bed1efa31e31e7e3c8a988704bd",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -730087,12 +731869,11 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 60,
             "reviewIssuesPages": [
-              8,
               25,
               26
             ],
             "remainingPages": [],
-            "accepted": 533,
+            "accepted": 534,
             "highlights": 6,
             "batchReceipts": [
               "53c1898e519e89833d8469dcd4dc8315c94ccdaf3e6392decdbb58e0d8bcb91b",
@@ -730103,6 +731884,7 @@
               4,
               6,
               7,
+              8,
               9,
               13,
               15,
@@ -841631,6 +843413,92 @@
                   "end": 3725
                 }
               ]
+            },
+            {
+              "id": "7a31bcc2aaca5932867d",
+              "statement": "Under Uzbekistan’s seismic strengthening measure starting in 2025, item 23 sets approval and implementation of a renovation strategy to improve the seismic resilience of buildings existing as of 2023, especially Soviet-era apartment buildings. The measure calls for assessing those buildings’ seismic resilience. It lists the Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan and specifies annual monitoring in 2025–2030.",
+              "type": "Target",
+              "domain": "Disaster management",
+              "domains": [
+                "Disaster management",
+                "Buildings, Urbanization, and Infrastructure"
+              ],
+              "stage": "Planned action",
+              "page": 109,
+              "quote": "23 Укрепление (с 2025 года) Разработка стратегия Стратегия 2025-2030 годы, Министерство существующих реконструкции реконструкции ежегодный строительства и жилищно- строительных конструкций существующих зданий (по существующих зданий в мониторинг коммунального хозяйства в отношении сейсмической состоянию на 2023 год, отношении повышения Республики Узбекистан активности особенно многоквартирных уровня их устойчивости",
+              "english": "23 | Strengthen existing building structures against seismic activity (from 2025) | Develop a renovation strategy for existing buildings (as of 2023, especially apartment | Strategy to renovate existing buildings to improve their resilience | 2025–2030, annual monitoring | Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 109,
+                  "originalExcerpt": "23    Укрепление (с 2025 года)          Разработка стратегия                Стратегия                     2025-2030 годы,      Министерство\n       существующих                      реконструкции                       реконструкции                 ежегодный            строительства и жилищно-\n       строительных конструкций          существующих зданий (по             существующих зданий в         мониторинг           коммунального хозяйства\n       в отношении сейсмической          состоянию на 2023 год,              отношении повышения                                Республики Узбекистан\n       активности                        особенно многоквартирных            уровня их устойчивости",
+                  "englishExcerpt": "23 | Strengthen existing building structures against seismic activity (from 2025) | Develop a renovation strategy for existing buildings (as of 2023, especially apartment | Strategy to renovate existing buildings to improve their resilience | 2025–2030, annual monitoring | Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan",
+                  "start": 3263,
+                  "end": 3957,
+                  "textOrigin": "PDF table layout"
+                },
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 110,
+                  "originalExcerpt": "домов советских времен) \nкоторая проанализирована с \nточки зрения их \nустойчивости к \nсейсмической активности.",
+                  "englishExcerpt": "buildings from the Soviet era), which has been analyzed in terms of their resilience to seismic activity.",
+                  "start": 170,
+                  "end": 280
+                },
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 110,
+                  "originalExcerpt": "к сейсмической \nактивности утверждена \nи осуществляется",
+                  "englishExcerpt": "to seismic activity is approved and being implemented",
+                  "start": 356,
+                  "end": 411
+                }
+              ]
+            },
+            {
+              "id": "9f51c83e2d273fc9259d",
+              "statement": "Item 23 of Uzbekistan’s buildings adaptation plan sets development, approval and implementation of an action plan that specifies the stages and measures for seismic renovation of the same building stock covered by the strategy, namely buildings existing as of 2023, especially Soviet-era apartment buildings. The item lists the Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan and specifies annual monitoring in 2025–2030.",
+              "type": "Target",
+              "domain": "Disaster management",
+              "domains": [
+                "Disaster management",
+                "Buildings, Urbanization, and Infrastructure"
+              ],
+              "stage": "Planned action",
+              "page": 109,
+              "quote": "23 Укрепление (с 2025 года) Разработка стратегия Стратегия 2025-2030 годы, Министерство существующих реконструкции реконструкции ежегодный строительства и жилищно- строительных конструкций существующих зданий (по существующих зданий в мониторинг коммунального хозяйства в отношении сейсмической состоянию на 2023 год, отношении повышения Республики Узбекистан активности особенно многоквартирных уровня их устойчивости",
+              "english": "23 | Strengthen existing building structures against seismic activity (from 2025) | Develop a renovation strategy for existing buildings (as of 2023, especially apartment | Strategy to renovate existing buildings to improve their resilience | 2025–2030, annual monitoring | Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 109,
+                  "originalExcerpt": "23    Укрепление (с 2025 года)          Разработка стратегия                Стратегия                     2025-2030 годы,      Министерство\n       существующих                      реконструкции                       реконструкции                 ежегодный            строительства и жилищно-\n       строительных конструкций          существующих зданий (по             существующих зданий в         мониторинг           коммунального хозяйства\n       в отношении сейсмической          состоянию на 2023 год,              отношении повышения                                Республики Узбекистан\n       активности                        особенно многоквартирных            уровня их устойчивости",
+                  "englishExcerpt": "23 | Strengthen existing building structures against seismic activity (from 2025) | Develop a renovation strategy for existing buildings (as of 2023, especially apartment | Strategy to renovate existing buildings to improve their resilience | 2025–2030, annual monitoring | Ministry of Construction and Housing and Communal Services of the Republic of Uzbekistan",
+                  "start": 3263,
+                  "end": 3957,
+                  "textOrigin": "PDF table layout"
+                },
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 110,
+                  "originalExcerpt": "домов советских времен) \nкоторая проанализирована с \nточки зрения их \nустойчивости к \nсейсмической активности. \nРазработка план действий с \nописанием этапов \nреконструкции этих зданий.",
+                  "englishExcerpt": "buildings from the Soviet era), which has been analyzed in terms of their resilience to seismic activity. Develop an action plan describing the stages of renovation of these buildings.",
+                  "start": 170,
+                  "end": 354
+                },
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 110,
+                  "originalExcerpt": "План действий, \nвключающий этапы и \nмероприятия по \nповышения уровня \nустойчивости \nсуществующих зданий к \nсейсмической \nактивности разработан, \nутвержден и \nреализуется",
+                  "englishExcerpt": "An action plan setting out stages and measures to improve the resilience of existing buildings to seismic activity has been developed and approved and is being implemented.",
+                  "start": 413,
+                  "end": 582
+                }
+              ]
             }
           ],
           "analysis": {
@@ -841662,12 +843530,11 @@
               92,
               97,
               100,
-              109,
               112,
               118
             ],
             "remainingPages": [],
-            "accepted": 1183,
+            "accepted": 1185,
             "highlights": 8,
             "batchReceipts": [
               "d8cfa8e45501de5dda507cfe7af27ffcffae48d51904cefc2123867db19d71dd",
@@ -841747,6 +843614,7 @@
               106,
               107,
               108,
+              109,
               113,
               114,
               115,
@@ -865601,6 +867469,73 @@
               ]
             },
             {
+              "id": "750154e4742b378c1384",
+              "statement": "The plan describes Uzbekistan’s population shares by gender as approximately equal.",
+              "type": "Context",
+              "domain": "Society and inclusion",
+              "domains": [
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 15,
+              "quote": "с примерно равными гендерными долями населения.",
+              "english": "with approximately equal population shares by gender.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 15,
+                  "originalExcerpt": "с примерно равными гендерными долями населения.",
+                  "englishExcerpt": "with approximately equal population shares by gender.",
+                  "start": 117,
+                  "end": 164
+                },
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 14,
+                  "originalExcerpt": "Численность населения Узбекистана",
+                  "englishExcerpt": "Uzbekistan’s population",
+                  "start": 1644,
+                  "end": 1677
+                }
+              ]
+            },
+            {
+              "id": "f1a35be331b1418e24a2",
+              "statement": "For Goal 4, Uzbekistan’s emergencies adaptation plan sets a 2025–2030 implementation period with annual monitoring. It calls for checking whether risk maps are posted and publicly accessible on both the Ministry of Emergency Situations and Uzhydromet websites, tracking the percentage of risk maps posted or updated annually on those sites and publicly accessible, and counting how many people access the public maps on those sites each year. The plan lists the Ministry of Emergency Situations of the Republic of Uzbekistan and the Hydrometeorological Service Agency (Uzhydromet) under the Ministry of Ecology, Environmental Protection and Climate Change as the bodies for the measure.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Disaster management"
+              ],
+              "stage": "Planned action",
+              "page": 72,
+              "quote": "№ Цели Механизм реализации (меры, действия, инициативы) Целевые индикаторы Срок реализации, годы Ответственные и причастные министерства и ведомства",
+              "english": "No. | Goals | Implementation mechanism (measures, actions, initiatives) | Target indicators | Implementation period, years | Responsible and involved ministries and agencies",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 72,
+                  "originalExcerpt": "№ Цели Механизм реализации (меры, действия, инициативы) Целевые индикаторы Срок реализации, годы Ответственные и причастные министерства и ведомства",
+                  "englishExcerpt": "No. | Goals | Implementation mechanism (measures, actions, initiatives) | Target indicators | Implementation period, years | Responsible and involved ministries and agencies",
+                  "start": 8,
+                  "end": 156
+                },
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 72,
+                  "originalExcerpt": "4 Карты рисков доступны \nобщественности, и люди \nмогут реагировать на \nучащающиеся риски из-за \nвоздействия изменения \nклимата при обеспечении \n100% доступности карт \nрисков в интернете к 2027 \nгоду и их регулярное \nобновление до 2030 года и \nдалее. \nПеревод карт рисков в \nэлектронный вид и размещение \nих на сайтах Министерства по \nчрезвычайным ситуациям и \nУзгидромета в целях обеспечения \nих общедоступности \nКарты риска \nразмещены на сайтах \nМЧС и Узгидромета и \nнаходятся в открытом \nдоступе \nПроцент карт рисков, \nразмещенных/обновл\nяемых ежегодно на \nсайтах МЧС и \nУзгидромета и \nнаходящихся в \nоткрытом доступе \nКоличество людей в \nгод, посетивших на \nсайтах МЧС и \nУзгидромета \nобщедоступные карты \nрисков \n2025-2030, \nежегодный \nмониторинг \nМинистерство по \nчрезвычайным \nситуациям Республики \nУзбекистан \nАгентство по \nгидрометеорологическо\nй службе (Узгидромет) \nпри Министерстве \nэкологии, охраны \nокружающей среды и \nизменения климата",
+                  "englishExcerpt": "4. Risk maps are available to the public and people can respond to increasingly frequent risks due to the effects of climate change, with 100% of risk maps available online by 2027 and regular updates through 2030 and beyond. Convert risk maps to electronic format and post them on the websites of the Ministry of Emergency Situations and Uzhydromet to make them publicly accessible. Risk maps are posted on the websites of the Ministry of Emergency Situations and Uzhydromet and are publicly accessible. Percentage of risk maps posted or updated annually on the websites of the Ministry of Emergency Situations and Uzhydromet and publicly accessible. Number of people per year who accessed the publicly available risk maps on the websites of the Ministry of Emergency Situations and Uzhydromet. 2025–2030, annual monitoring. Ministry of Emergency Situations of the Republic of Uzbekistan. Hydrometeorological Service Agency (Uzhydromet) under the Ministry of Ecology, Environmental Protection and Climate Change.",
+                  "start": 205,
+                  "end": 1154
+                }
+              ]
+            },
+            {
               "id": "ee9bf837864c6d623c8f",
               "statement": "Uzbekistan's official economic statistics report steady real GDP growth of 5–7 percent a year from 2000, following a substantial decline in GDP in the 1990s.",
               "type": "Context",
@@ -865651,6 +867586,31 @@
                   "textOrigin": "PDF table layout"
                 }
               ]
+            },
+            {
+              "id": "c5c1dce111311fd7fb1c",
+              "statement": "Uzbekistan lies in the middle of Central Asia between the Amu Darya and Syr Darya rivers, far from seas and oceans. Its total area is 448.9 thousand km², and it extends 930 km from north to south and 1425 km from west to east.",
+              "type": "Context",
+              "domain": "Other - specify",
+              "domains": [
+                "Other - specify"
+              ],
+              "stage": null,
+              "page": 12,
+              "quote": "Узбекистан расположен в средней части Центральной Азии, между реками Амударья и Сырдарья, вдали от морей и океанов. Общая площадь страны составляет 448,9 тыс. км 2, протяженность с севера на юг - 930 км, с запада на восток - 1425 км.",
+              "english": "Uzbekistan is located in the middle of Central Asia, between the Amu Darya and Syr Darya rivers, far from seas and oceans. The country has a total area of 448.9 thousand km² and extends 930 km from north to south and 1425 km from west to east.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 12,
+                  "originalExcerpt": "Узбекистан расположен в средней части Центральной Азии, между реками Амударья и \nСырдарья, вдали от морей и океанов. Общая площадь страны составляет 448,9 тыс. км 2, \nпротяженность с севера на юг - 930 км, с запада на восток - 1425 км.",
+                  "englishExcerpt": "Uzbekistan is located in the middle of Central Asia, between the Amu Darya and Syr Darya rivers, far from seas and oceans. The country has a total area of 448.9 thousand km² and extends 930 km from north to south and 1425 km from west to east.",
+                  "start": 2914,
+                  "end": 3149
+                }
+              ]
             }
           ],
           "analysis": {
@@ -865659,7 +867619,6 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 80,
             "reviewIssuesPages": [
-              12,
               13,
               14,
               15,
@@ -865677,7 +867636,6 @@
               65,
               69,
               70,
-              72,
               73,
               74,
               76,
@@ -865685,7 +867643,7 @@
               78
             ],
             "remainingPages": [],
-            "accepted": 829,
+            "accepted": 832,
             "highlights": 7,
             "batchReceipts": [
               "2a4eb365d71326dde5dee402d4f5d8b856fc7bf9fc1981d573b95cf2ae762ca1",
@@ -865701,6 +867659,7 @@
               9,
               10,
               11,
+              12,
               18,
               25,
               27,
@@ -865735,6 +867694,7 @@
               63,
               64,
               68,
+              72,
               75,
               79
             ],
@@ -891173,6 +893133,136 @@
                   "end": 2906
                 }
               ]
+            },
+            {
+              "id": "99545294059afaf8563b",
+              "statement": "The plan projects that Uzbekistan’s planned addition of 4,000 MW of generating capacity by 2026 would raise the renewable share of the country’s energy mix to 25 percent.",
+              "type": "Projection",
+              "domain": "Energy",
+              "domains": [
+                "Energy"
+              ],
+              "stage": null,
+              "page": 32,
+              "quote": "Узбекистан уже привлек прямые иностранные инвестиции для разработки почти 4000 МВт солнечных и ветро вых мощностей и планирует построить еще 4000 МВт генерирующих мощностей к 2026 году, что увеличит долю возобновляемых источников энергии в энергобалансе страны до 25 процентов",
+              "english": "Uzbekistan has already attracted foreign direct investment to develop nearly 4,000 MW of solar and wind capacity and plans to build another 4,000 MW of generating capacity by 2026, which will increase the share of renewable energy sources in the country’s energy mix to 25 percent",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 32,
+                  "originalExcerpt": "Узбекистан уже привлек прямые иностранные инвестиции для разработки почти 4000 МВт \nсолнечных и ветро вых мощностей и планирует построить еще 4000 МВт генерирующих \nмощностей к 2026 году, что увеличит долю возобновляемых источников энергии в \nэнергобалансе страны до 25  процентов",
+                  "englishExcerpt": "Uzbekistan has already attracted foreign direct investment to develop nearly 4,000 MW of solar and wind capacity and plans to build another 4,000 MW of generating capacity by 2026, which will increase the share of renewable energy sources in the country’s energy mix to 25 percent",
+                  "start": 583,
+                  "end": 863
+                }
+              ]
+            },
+            {
+              "id": "1ccb3b0414bca3325cf5",
+              "statement": "The plan attributes the decline in the Aral Sea’s surface area from about 67,000 km² in 1960 to about 4,000 km², and the 13–14-fold increase in water salinity, to intensive and inefficient water use in the region.",
+              "type": "Concern",
+              "domain": "Water",
+              "domains": [
+                "Water",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 19,
+              "quote": "В результате интенсивного и нерационального водопользования в регионе площадь водного зеркала Аральского моря сократилась с 67 тыс. (1960 г.) до 4 тыс. км2, соленость воды увеличилась в 13-14 раз.",
+              "english": "As a result of intensive and inefficient water use in the region, the surface area of the Aral Sea fell from 67 thousand km² in 1960 to 4 thousand km², and water salinity increased by a factor of 13–14.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 19,
+                  "originalExcerpt": "В результате интенсивного и нерационального водопользования в регионе площадь водного\nзеркала  Аральского  моря  сократилась  с  67  тыс.  (1960  г.)  до  4  тыс.  км2,  соленость  воды\nувеличилась  в  13-14  раз.",
+                  "englishExcerpt": "As a result of intensive and inefficient water use in the region, the surface area of the Aral Sea fell from 67 thousand km² in 1960 to 4 thousand km², and water salinity increased by a factor of 13–14.",
+                  "start": 2106,
+                  "end": 2319,
+                  "textOrigin": "PDF table layout"
+                }
+              ]
+            },
+            {
+              "id": "7c55468b5ce1d6c6519e",
+              "statement": "Figure 7 presents the World Bank series for Uzbekistan’s national unemployment estimate for 2020 as a percentage of the total labour force.",
+              "type": "Context",
+              "domain": "Economy and livelihoods",
+              "domains": [
+                "Economy and livelihoods"
+              ],
+              "stage": null,
+              "page": 29,
+              "quote": "Рисунок 7. Общая безработица (% от общей численности рабочей силы) (национальная оценка, 2020 год)",
+              "english": "Figure 7. Total unemployment (% of the total labour force) (national estimate, 2020)",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 29,
+                  "originalExcerpt": "Рисунок 7. Общая безработица (% от общей численности рабочей силы) (национальная оценка, 2020 \nгод)",
+                  "englishExcerpt": "Figure 7. Total unemployment (% of the total labour force) (national estimate, 2020)",
+                  "start": 117,
+                  "end": 216
+                },
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 29,
+                  "originalExcerpt": "Источник: https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS?end=2020&locations=UZ&start=1992&view=chart",
+                  "englishExcerpt": "Source: https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS?end=2020&locations=UZ&start=1992&view=chart",
+                  "start": 218,
+                  "end": 326
+                }
+              ]
+            },
+            {
+              "id": "4f59848b31edca406833",
+              "statement": "Measure 8 of Uzbekistan’s health sector adaptation action plan calls for annual monitoring in 2025–2030. Its indicator counts early warning system warnings and accompanying recommendations on how to act that are included in weather forecasts distributed annually in the regions.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Health",
+                "Disaster management"
+              ],
+              "stage": "Planned action",
+              "page": 80,
+              "quote": "явлениях доступны как экстремальных прогнозов погоды, среды и изменения минимум в 7 регионах к гидрометеорологических ежегодно климата Республики 2027 году, а к 2030 году — явлений (таких как волны распространяемых в Узбекистан во всех регионах тепла, волны холода, регионах Министерство",
+              "english": "events are available in at least 7 regions by 2027, and by 2030 in all regions extreme hydrometeorological events (such as heatwaves, cold waves, weather forecasts distributed annually in the regions and Climate Change of the Republic of Uzbekistan Ministry",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 80,
+                  "originalExcerpt": "явлениях доступны как                экстремальных                         прогнозов погоды,                                        среды и изменения\n       минимум в 7 регионах к               гидрометеорологических                ежегодно                                                 климата Республики\n       2027 году, а к 2030 году —           явлений (таких как волны              распространяемых в                                       Узбекистан\n       во всех регионах                     тепла, волны холода,                  регионах                                                 Министерство",
+                  "englishExcerpt": "events are available in at least 7 regions by 2027, and by 2030 in all regions extreme hydrometeorological events (such as heatwaves, cold waves, weather forecasts distributed annually in the regions and Climate Change of the Republic of Uzbekistan Ministry",
+                  "start": 492,
+                  "end": 1101,
+                  "textOrigin": "PDF table layout"
+                },
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 79,
+                  "originalExcerpt": "Целевые индикаторы",
+                  "englishExcerpt": "Target indicators",
+                  "start": 69,
+                  "end": 87
+                },
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 79,
+                  "originalExcerpt": "8     Биометеорологические               Разработка                         Количество                     2025-2030 годы,       Агентство\n       прогнозы и                         биометеорологических               предупреждений СРП и           ежегодный             гидрометеорологической\n       предупреждения о                   прогнозов воздействия на           соответствующих                мониторинг            службы (Узгидромет) при\n       неблагоприятных и                  организм человека                  рекомендаций по                                      Министерстве экологии,\n       экстремальных погодных             неблагоприятных и                  поведению в составе                                  охраны окружающей",
+                  "englishExcerpt": "8 Biometeorological forecasts and warnings for adverse and extreme weather Development of biometeorological forecasts of the effects on the human body of adverse and Number of warnings from the early warning system (СРП) and corresponding recommendations on how to act included in 2025-2030, annual monitoring Hydrometeorological Service Agency (UzHydromet) under the Ministry of Ecology, Environmental Protection",
+                  "start": 3860,
+                  "end": 4606,
+                  "textOrigin": "PDF table layout"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -891187,7 +893277,6 @@
               16,
               17,
               18,
-              19,
               20,
               21,
               22,
@@ -891209,11 +893298,10 @@
               55,
               58,
               63,
-              80,
               82
             ],
             "remainingPages": [],
-            "accepted": 855,
+            "accepted": 859,
             "highlights": 5,
             "batchReceipts": [
               "30bf4b3cf56cbbfbc02c2bdbbccfaf8c91249fdd98ca0209ee4d406dc2535936",
@@ -891229,6 +893317,7 @@
               13,
               14,
               15,
+              19,
               23,
               27,
               31,
@@ -891261,6 +893350,7 @@
               77,
               78,
               79,
+              80,
               83,
               84,
               86,
@@ -911223,6 +913313,66 @@
                   "end": 2309
                 }
               ]
+            },
+            {
+              "id": "d38c78b3e9deefc52e39",
+              "statement": "The plan attributes the Aral Sea’s decline in surface area from 67,000 km² in 1960 to 4,000 km² and its 13–14-fold rise in water salinity to intensive and inefficient water use in the region.",
+              "type": "Concern",
+              "domain": "Water",
+              "domains": [
+                "Water",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 13,
+              "quote": "В результате интенсивного и нерационального водопользования в регионе площадь водного зеркала Аральского моря сократилась с 67 тыс. (1960 г.) до 4 тыс. км2, соленость воды увеличилась в 13–14 раз.",
+              "english": "As a result of intensive and inefficient water use in the region, the surface area of the Aral Sea decreased from 67 thousand km² in 1960 to 4 thousand km², and water salinity increased 13–14-fold.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 13,
+                  "originalExcerpt": "В результате интенсивного и нерационального водопользования в регионе площадь водного\nзеркала  Аральского  моря  сократилась  с  67  тыс.  (1960  г.)  до  4  тыс.  км2,  соленость  воды\nувеличилась  в     13–14  раз.",
+                  "englishExcerpt": "As a result of intensive and inefficient water use in the region, the surface area of the Aral Sea decreased from 67 thousand km² in 1960 to 4 thousand km², and water salinity increased 13–14-fold.",
+                  "start": 1621,
+                  "end": 1837,
+                  "textOrigin": "PDF table layout"
+                }
+              ]
+            },
+            {
+              "id": "88e4331b045dc619fda7",
+              "statement": "The plan’s administrative geography section reports that the Autonomous Republic of Karakalpakstan occupies 37.0 percent of Uzbekistan’s territory.",
+              "type": "Context",
+              "domain": "Other - specify",
+              "domains": [
+                "Other - specify"
+              ],
+              "stage": null,
+              "page": 16,
+              "quote": "Территория, административное деление.",
+              "english": "Territory and administrative divisions.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 16,
+                  "originalExcerpt": "Территория, административное деление.",
+                  "englishExcerpt": "Territory and administrative divisions.",
+                  "start": 1864,
+                  "end": 1901
+                },
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 16,
+                  "originalExcerpt": "Автономная Республика Каракалпакстан занимает 37,0 процентов \nтерритории Узбекистана.",
+                  "englishExcerpt": "The Autonomous Republic of Karakalpakstan occupies 37.0 percent of Uzbekistan’s territory.",
+                  "start": 1972,
+                  "end": 2057
+                }
+              ]
             }
           ],
           "analysis": {
@@ -911247,14 +913397,13 @@
               31,
               32,
               33,
-              36,
               37,
               40,
               46,
               47
             ],
             "remainingPages": [],
-            "accepted": 677,
+            "accepted": 679,
             "highlights": 8,
             "batchReceipts": [
               "b8590c5c73d4b781555a1e84d2326f3777fae482100efc66d0a24fa07a2a4c20",
@@ -911276,6 +913425,7 @@
               28,
               30,
               34,
+              36,
               38,
               41,
               42,
@@ -911365,10 +913515,10 @@
     "physicalPages": 2778,
     "reviewedPages": 2778,
     "editionsFullyExamined": 43,
-    "editionsReviewComplete": 13,
-    "flaggedPages": 282,
-    "reviewedFindings": 29509,
+    "editionsReviewComplete": 15,
+    "flaggedPages": 260,
+    "reviewedFindings": 29542,
     "adjudicatedPages": 1866,
-    "resolvedReviewPages": 1584
+    "resolvedReviewPages": 1606
   }
 }
