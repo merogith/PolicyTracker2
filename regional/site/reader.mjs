@@ -97,15 +97,15 @@ function initialiseCatalog() {
   const counts = index.counts;
   const recorded = index.countries.flatMap(({ documents }) => documents).filter(({ evidence }) => evidence.length).length;
   const stats = [
-    ["Countries with documents", counts.countriesWithDocuments, counts.countriesWithDocuments === counts.countries ? null : counts.countries],
-    ["Documents with evidence", recorded, counts.documents],
-    ["Selected findings", counts.claims],
+    [counts.countriesWithDocuments === counts.countries ? "Countries" : "Countries with documents",
+      counts.countriesWithDocuments, counts.countries],
+    [recorded === counts.documents ? "Documents" : "Documents with evidence", recorded, counts.documents],
+    ["Findings", counts.claims],
   ];
   if (counts.passages) stats.push(["Source passages", counts.passages]);
-  $("#region-counts").classList.toggle("metrics-four", stats.length === 4);
   $("#region-counts").replaceChildren(...stats.map(([label, value, total]) => {
     const number = node("dd", null, formatNumber(value));
-    if (total) number.append(node("span", "metric-total", ` of ${formatNumber(total)}`));
+    if (total && total !== value) number.append(node("span", "metric-total", ` of ${formatNumber(total)}`));
     return node("div", "metric", node("dt", null, label), number);
   }));
   $("#region-counts").hidden = false;
@@ -126,9 +126,9 @@ function renderTaxonomy() {
   ]));
 }
 
-function breadcrumbs(links) {
+function breadcrumbs(label, links) {
   const nav = node("nav", "breadcrumbs", ...links.map(([label, href]) => anchor(label, href)));
-  nav.setAttribute("aria-label", "Related views");
+  nav.setAttribute("aria-label", label);
   return nav;
 }
 
@@ -169,7 +169,8 @@ function barPanel(title, rows, description) {
     const body = [node("span", "dashboard-bar-label", label), node("span", "dashboard-bar-count", formatNumber(count)), track];
     chart.append(node("li", null, count && href ? anchor(body, href, "dashboard-bar") : node("span", "dashboard-bar", body)));
   }
-  return node("section", "dashboard-panel", node("h2", null, title), node("p", "dashboard-note", description),
+  return node("section", "dashboard-panel", node("h2", null, title),
+    description ? node("p", "dashboard-note", description) : [],
     rows.length ? chart : node("p", "notice", "No matching findings in the supplied documents."));
 }
 
@@ -180,8 +181,8 @@ function renderRegionalDashboard() {
     href: routeLink(["risk"], { hazard: id }) })).sort((a, b) => b.count - a.count);
   slot.replaceChildren(
     barPanel("Findings by domain", topics.map(({ id, findings }) => ({ label: id, count: findings, href: routeLink(["evidence"], { domain: id, source: "anchored-claim" }) })),
-      "Most documented domains in the supplied PDFs. Findings may cover more than one domain."),
-    barPanel("Hazards in the evidence", counts, "Findings about hazards or their impacts, grouped by the terms used in the documents.")
+      `Top ${topics.length} domains. Findings can span domains.`),
+    barPanel("Findings by hazard", counts, "A finding can cover more than one hazard.")
   );
   slot.hidden = false;
 }
@@ -194,26 +195,30 @@ function countryDashboard(country) {
   }));
   const stageRows = actionStages.map((stage, i) => ({ label: stageColumns[i], count: stages.counts[stage],
     href: routeLink(["evidence"], { country: country.id, stage, scope: "score-all" }) }));
-  return node("div", "dashboard-grid country-dashboard", barPanel("Findings by domain", topicRows, "Findings in the country’s supplied PDFs."),
+  return node("div", "dashboard-grid country-dashboard", barPanel("Top domains by findings", topicRows),
     barPanel("Documented action stages", stageRows, stages.actions
-      ? `${formatNumber(stages.actions)} staged findings in the supplied PDFs. ${scoreNumber(stages.raw)}% underway or delivered.`
-      : "The supplied PDFs contain no findings with a verified action stage."));
+      ? `${formatNumber(stages.actions)} staged findings, ${scoreNumber(stages.raw)}% underway or delivered.`
+      : "No staged findings in these documents."));
 }
 
 function documentInfo(country, source) {
-  const meta = [source.kind, source.language, source.pages ? plural(source.pages, "PDF page") : null, source.submitted].filter(Boolean).join(" · ");
   const title = node("h3", null, source.title);
   const details = node("div", null, title);
-  if (meta) details.append(node("p", "document-meta", meta));
   const emptyLabel = source.localUpload ? "No findings returned" : "No findings published for this document";
   const count = source.evidence.length ? evidenceCounts(source.counters) : emptyLabel;
-  details.append(node("p", "document-status", count));
-  if (source.status && (source.evidence.length || source.localUpload)) details.append(node("p", "document-meta", source.status));
+  const meta = [source.kind, source.submitted, source.language, count].filter(Boolean).join(" · ");
+  details.append(node("p", "document-meta", meta));
+  const review = [];
+  if (source.status && (source.evidence.length || source.localUpload)) review.push(node("p", null, source.status));
+  if (source.pages && !Number.isInteger(source.analysis?.reviewedPages)) review.push(node("p", null, plural(source.pages, "PDF page")));
+  let reviewLabel = "Document details";
   if (Number.isInteger(source.analysis?.reviewedPages)) {
     const { reviewedPages, reviewIssuesPages = [], sourceLimitPages = [] } = source.analysis;
-    details.append(node("p", "document-meta", `${reviewedPages} of ${source.pages} PDF pages reviewed`));
+    reviewLabel = "Source review";
+    review.push(node("p", null, `${reviewedPages} of ${source.pages} PDF pages reviewed`));
     if (reviewIssuesPages.length) {
-      const pages = node("p", null, `PDF ${reviewIssuesPages.length === 1 ? "page" : "pages"} `);
+      reviewLabel = `Source review (${plural(reviewIssuesPages.length, "open page")})`;
+      const pages = node("p", null, `Open questions on PDF ${reviewIssuesPages.length === 1 ? "page" : "pages"} `);
       for (const [index, page] of reviewIssuesPages.entries()) {
         if (index) pages.append(", ");
         const href = pdfLink(source.url, page, location.href);
@@ -225,12 +230,10 @@ function documentInfo(country, source) {
         link.setAttribute("aria-label", `Open original PDF page ${page}`);
         pages.append(link);
       }
-      details.append(node("details", "document-meta",
-        node("summary", null, `${plural(reviewIssuesPages.length, "page")} with open review questions`),
-        pages));
+      review.push(pages);
     }
-    if (sourceLimitPages.length) details.append(node("p", "document-meta", `${plural(sourceLimitPages.length, "page")} with documented source limitations`));
-    details.append(...[reviewNotes(source)].flat());
+    if (sourceLimitPages.length) review.push(node("p", null, `${plural(sourceLimitPages.length, "page")} with source limitations`));
+    review.push(...[reviewNotes(source)].flat());
   }
   for (const note of [source.scopeNote, source.sourceNotes].flat().filter(Boolean)) details.append(node("p", "document-meta", note));
 
@@ -239,9 +242,9 @@ function documentInfo(country, source) {
   if (pdf) controls.append(anchor("Original PDF", pdf));
   if (source.evidence.length) controls.append(anchor("View evidence", routeLink(["evidence"], { country: country.id, document: source.id })));
   if (source.sha256) {
-    const hash = node("details", "document-meta", node("summary", null, "PDF fingerprint"), node("code", null, source.sha256));
-    details.append(hash);
+    review.push(node("details", "review-notes", node("summary", null, "PDF fingerprint"), node("code", null, source.sha256)));
   }
+  if (review.length) details.append(node("details", "document-review", node("summary", null, reviewLabel), review));
   const item = node("li", "document", details, controls);
   item.tabIndex = -1;
   return item;
@@ -255,15 +258,15 @@ function renderCountry(country, documentId, focus) {
   if (recordCount) intro.append(node("div", "country-actions",
     anchor("Search evidence", routeLink(["evidence"], { country: country.id }), "button solid"),
     anchor("Risk evidence", routeLink(["risk"], { country: country.id }), "button secondary")));
-  screen.replaceChildren(breadcrumbs([["All countries", "#region"], ["Compare stages", "#compare"]]), intro, breadcrumbs([
+  screen.replaceChildren(breadcrumbs("Country views", [["All countries", "#region"], ["Compare stages", "#compare"]]), intro, breadcrumbs("Country indicators", [
     ["Emissions trends", routeLink(["outcomes"], { country: country.id })],
     ["Disaster risk indicators", routeLink(["risk-index"], { country: country.id })],
   ]));
-  if (!documentId && recordCount) screen.append(countryDashboard(country));
   screen.append(node("h2", null, "Policy documents"));
   if (country.documents.length) {
     const items = country.documents.map((source) => documentInfo(country, source));
     screen.append(node("ul", "document-list", ...items));
+    if (!documentId && recordCount) screen.append(countryDashboard(country));
     show("country", "region", country.name, focus);
     if (documentId) {
       const position = country.documents.findIndex(({ id }) => id === documentId);
@@ -299,7 +302,7 @@ function renderCompare(params, focus) {
   const metric = sort === "regional" ? "regional" : "raw";
   if (sort !== "country") rows.sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1) || a.name.localeCompare(b.name, "en"));
   $("#comparison-summary").textContent = !reference.comparable
-    ? "Select a domain and the latest NDC source set to see peer positions."
+    ? "Peer positions require a domain and the latest NDCs."
     : reference.enabled
       ? `${plural(reference.size, "country", "countries")} in this domain meet the latest NDC comparison criteria.`
       : `${plural(reference.size, "country", "countries")} meet the criteria. Peer positions require at least ${reference.minimumPeers}.`;
@@ -332,10 +335,11 @@ function renderCompare(params, focus) {
     const stageCells = actionStages.map((stage, i) => {
       if (!row.actions) return rowCell(stageColumns[i], "comparison-stage", "—");
       if (!row.counts[stage]) return rowCell(stageColumns[i], "comparison-stage", "0");
+      const count = plural(row.counts[stage], "documented action");
       const link = anchor(formatNumber(row.counts[stage]), routeLink(["evidence"], {
         country: row.id, domain, stage, scope: `score-${scope}`, document: row.documents.length === 1 ? row.documents[0].id : "",
       }));
-      link.setAttribute("aria-label", `${row.name} ${stage} evidence (${row.counts[stage]} documented actions)`);
+      link.setAttribute("aria-label", `${count} for ${row.name}, ${stageColumns[i].toLowerCase()}`);
       return rowCell(stageColumns[i], "comparison-stage", link);
     });
     const share = row.raw === null ? "—" : node("span", "comparison-share", `${scoreNumber(row.raw)}%`,
@@ -376,8 +380,8 @@ function renderRisk(params, focus) {
   const countryRows = dashboard.countries.map(({ id, name }) => ({ label: name, count: byCountry.get(id) ?? 0,
     href: routeLink(["risk"], { hazard, type, country: id }) })).filter(({ count }) => count).sort((a, b) => b.count - a.count);
   $("#risk-dashboard").replaceChildren(
-    barPanel("Hazards in the selected documents", topicRows, "A finding can cover more than one hazard."),
-    barPanel("Countries with matching evidence", countryRows.slice(0, 7), "Countries with the most matching findings. Use the country filter for the full list.")
+    barPanel("Hazards", topicRows, "A finding can cover more than one hazard."),
+    barPanel("Top countries by findings", countryRows.slice(0, 7))
   );
   const total = Math.max(1, Math.ceil(results.length / pageSize));
   const current = Math.min(total, Math.max(1, Number.parseInt(params.get("page"), 10) || 1));
@@ -387,7 +391,7 @@ function renderRisk(params, focus) {
     ? `${formatNumber(first + 1)}–${formatNumber(last)} of ${plural(results.length, "risk finding")}`
     : plural(results.length, "risk finding");
   $("#download-risk").disabled = !results.length;
-  const context = { country, hazard, type, scope: "risk", page: current > 1 ? current : "" };
+  const context = new URLSearchParams({ country, hazard, type, scope: "risk", page: current > 1 ? current : "" });
   $("#risk-list").replaceChildren(...results.slice(first, last).map(({ entry }) => evidenceItem(entry, context)));
   if (!results.length) $("#risk-list").append(node("p", "notice", "No evidence matches these filters. Choose a different hazard or country."));
   const pages = $("#risk-pages");
@@ -402,9 +406,6 @@ function renderIndicators(view, params, focus) {
   const emissions = view === "outcomes";
   const title = emissions ? "Greenhouse gas emissions trends" : "Disaster risk indicators";
   $("#indicators-heading").textContent = title;
-  $("#indicator-description").textContent = emissions
-    ? "Compare changes since 2015 using the same emissions dataset and sector definitions."
-    : "Follow INFORM estimates of disaster and humanitarian risk across countries and over time.";
   const back = $("#indicator-back");
   back.textContent = emissions ? "Compare policy stages" : "Browse climate risk evidence";
   back.href = routeLink([emissions ? "compare" : "risk"], { country: params.get("country") });
@@ -485,7 +486,8 @@ function renderIndicators(view, params, focus) {
 
 function entryMetadata(entry) {
   const { claim, domains, source } = entry;
-  const labels = [node("span", `record-label ${source}`, sourceLabels[source])];
+  const labels = [];
+  if (source !== "anchored-claim") labels.push(node("span", "record-label", sourceLabels[source]));
   if (claim.type) labels.push(node("span", null, claim.type));
   if (domains.length) labels.push(node("span", null, domains.join(", ")));
   if (claim.stage) labels.push(node("span", null, claim.stage));
@@ -503,9 +505,9 @@ function evidenceItem(entry, params) {
   const { country, document: source, claim } = entry;
   const title = anchor(entryTitle(entry), routeLink(["evidence", source.id, claim.id], params));
   const description = node("p", "document-meta", [country.name, source.title, claim.page ? `PDF page ${claim.page}` : null].filter(Boolean).join(" · "));
-  const item = node("article", "evidence-item", entryMetadata(entry), node("h2", null, title), description);
+  const item = node("article", "evidence-item", node("h2", null, title), description, entryMetadata(entry));
   const quote = claim.english || claim.quote || claim.evidence?.[0]?.englishExcerpt || claim.evidence?.[0]?.originalExcerpt;
-  if (quote && quote !== claim.statement) {
+  if (quote && (entry.source === "source-passage" || params.get("q"))) {
     const snippet = quote.replace(/\s+/g, " ");
     const excerpt = snippet.length <= 200 ? snippet : `${snippet.slice(0, 197).trimEnd()}…`;
     item.append(node("p", "source-preview", `“${excerpt}”`));
@@ -524,8 +526,10 @@ function renderEvidence(params, focus) {
   const source = params.get("source");
   const hideSourceFilter = sourceOptions.length < 2 && !source;
   $("#source-filter").hidden = hideSourceFilter;
-  form.classList.toggle("filters-four", hideSourceFilter);
   optionList(form.elements.source, "All record types", sourceOptions, source);
+  const advanced = ["type", "stage", "source"].filter((name) => form.elements[name].value).length;
+  $("#advanced-filter-count").textContent = advanced ? ` (${advanced})` : "";
+  $("#advanced-filters").open = advanced > 0;
 
   const results = findEvidence(index, params);
   $("#download-results").disabled = results.length === 0;
@@ -574,14 +578,16 @@ function renderEvidence(params, focus) {
   if (page > 1) pagination.append(pageLink(page - 1, "Previous page"));
   pagination.append(node("span", "muted", `Page ${page} of ${totalPages}`));
   if (page < totalPages) pagination.append(pageLink(page + 1, "Next page"));
-  show("evidence", "evidence", "Evidence explorer", focus);
+  show("evidence", "evidence", "Evidence", focus);
 }
 
 function sourceQuote(evidence) {
   const source = evidence.document;
   const pdf = pdfLink(source.url, evidence.page, location.href);
   const original = evidence.originalExcerpt;
-  const quote = node("div", "source-quote", node("h3", null, "Original quotation"));
+  const citation = evidence.page ? `${source.title}, PDF page ${evidence.page}` : source.title;
+  const quote = node("div", "source-quote", node("h3", null, "Original quotation"),
+    node("p", "source-link", pdf ? anchor(citation, pdf) : citation));
   const tableLayout = evidence.textOrigin === "PDF table layout";
   if (tableLayout || /ocr|transcri/i.test(evidence.textOrigin ?? "")) {
     quote.append(node("p", "document-meta", evidence.textOrigin));
@@ -600,8 +606,6 @@ function sourceQuote(evidence) {
     english.lang = "en";
     quote.append(node("div", "translation", node("h3", null, "English translation"), english));
   }
-  const citation = evidence.page ? `${source.title}, PDF page ${evidence.page}` : source.title;
-  quote.append(node("p", "source-link", pdf ? anchor(citation, pdf) : citation));
   return quote;
 }
 
@@ -614,7 +618,7 @@ function renderRecord(entry, params, focus) {
   const filters = new URLSearchParams(params);
   if (back === "risk") filters.delete("scope");
   screen.replaceChildren(
-    breadcrumbs([[back === "risk" ? "Back to risk evidence" : "Back to evidence", routeLink([back], filters)], [country.name, routeLink(["country", country.id, source.id])]]),
+    breadcrumbs("Finding navigation", [[back === "risk" ? "Back to risk evidence" : "Back to evidence", routeLink([back], filters)], [country.name, routeLink(["country", country.id, source.id])]]),
     node("article", "record-body", entryMetadata(entry), labelledScreen(screen, title),
       node("h2", null, citations.length > 1 ? "Source evidence" : "Source"),
       ...citations.map(sourceQuote)),
@@ -743,8 +747,6 @@ $("#download-risk").addEventListener("click", () => {
   const { params } = readRoute(location.hash);
   downloadEvidence(filterRiskEvidence(dashboard, Object.fromEntries(params)).map(({ entry }) => entry), "policy-tracker-risk-evidence.csv");
 });
-$("#jump-risk-results").addEventListener("click", () => $("#risk-status").focus());
-
 window.addEventListener("hashchange", () => renderRoute(true));
 renderRoute();
 
