@@ -26,6 +26,12 @@ class CorpusTest(unittest.TestCase):
         self.assertEqual(numbers("1,977.65 and 1.400,59"), ["1977.65", "1400.59"])
         self.assertEqual(numbers("from 7,975 hectares in 2022 to10,775 ha"), ["7.975", "2022", "10.775"])
 
+    def test_numeric_check_ignores_ndc_edition_names_and_keeps_real_quantities(self):
+        self.assertEqual(numbers("NDC3.0 says 1990"), ["1990"])
+        self.assertEqual(numbers("The NDC 3.0 sets a 15% target"), ["15"])
+        self.assertEqual(numbers("The NDC targets 3.0 per cent"), ["3.0"])
+        self.assertEqual(numbers("NDC 3.0 per cent"), ["3.0"])
+
     def test_layout_disambiguates_collapsed_finance_columns(self):
         text = "Annual funding in lei\n160 000 320 000"
         doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": text}]}
@@ -53,6 +59,18 @@ class CorpusTest(unittest.TestCase):
         doc["numericFootnotes"] = {1: {"2028.36": "2028"}}
         self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
         claim["statement"] = "The scheme ends in 2030."
+        with self.assertRaisesRegex(ValueError, "number"):
+            verified_claim(doc, {1}, labels, claim)
+
+    def test_exact_calendar_date_can_be_written_in_english(self):
+        text = "Decision No. 814 of 31.12.2018 approved the policy."
+        doc = {"id": "edition", "language": "English", "pages": [{"page": 1, "text": text}]}
+        labels = {"domains": ["Forests"], "types": ["Context"], "stages": []}
+        claim = {"type": "Context", "domains": ["Forests"], "stage": "", "page": 1,
+                 "statement": "Decision No. 814 of 31 December 2018 approved the policy in 2018.",
+                 "citations": [{"page": 1, "quote": text, "english": ""}]}
+        self.assertEqual(verified_claim(doc, {1}, labels, claim)["evidence"][0]["originalExcerpt"], text)
+        claim["statement"] = claim["statement"].replace("31 December", "30 December")
         with self.assertRaisesRegex(ValueError, "number"):
             verified_claim(doc, {1}, labels, claim)
 

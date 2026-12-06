@@ -93,6 +93,7 @@ def check_pages(expected, returned):
 
 def numbers(text):
     text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\bNDC\s*[1-9]\.0\b(?!\s*(?:[%°]|percent\b|per\s+cent\b|thousand\b|million\b|billion\b))", "NDC", text, flags=re.I)
     text = text.replace("−", "-").replace("٫", ".").replace("٬", ",")
     text = re.sub(r"\b(to|from|by|in)(?=[-+]?\d)", r"\1 ", text, flags=re.I)
     text = re.sub(r"(?<![\w.,+−-])([12]\d{3})\s*[-–—]\s*([12]\d{3})(?!\w|[.,]\d|[ \t]*(?:[%‰°]|(?:kg|g|ha|km|[kmg]?t|[kmg]?wh|ton(?:ne)?s?)\b))",
@@ -101,6 +102,33 @@ def numbers(text):
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:,\d{3})+\.\d+(?![.,\d])", lambda match: match[0].replace(",", ""), text)
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:\.\d{3})+,\d+(?![.,\d])", lambda match: match[0].replace(".", ""), text)
     return [s.replace(",", ".") for s in re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)*", text)]
+
+
+MONTHS = {month: i for i, month in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                             "september", "october", "november", "december"), 1)}
+MONTH_NAME = "|".join(MONTHS)
+YEAR = r"(?:19|20)\d{2}"
+DATE_FORMATS = (
+    re.compile(rf"(?<![\w./])(?P<day>\d{{1,2}})\.(?P<month>\d{{1,2}})\.(?P<year>{YEAR})(?!\w|\.\d)"),
+    re.compile(rf"(?<![\w./])(?P<year>{YEAR})-(?P<month>\d{{2}})-(?P<day>\d{{2}})(?!\w)"),
+    re.compile(rf"\b(?P<day>\d{{1,2}})\s+(?P<month>{MONTH_NAME})\s+(?P<year>{YEAR})\b", re.I),
+    re.compile(rf"\b(?P<month>{MONTH_NAME})\s+(?P<day>\d{{1,2}}),?\s+(?P<year>{YEAR})\b", re.I),
+)
+
+
+def canonical_dates(text):
+    def convert(match):
+        month = match["month"].casefold()
+        month_number = int(month) if month.isdigit() else MONTHS[month]
+        try:
+            value = date(int(match["year"]), month_number, int(match["day"]))
+        except ValueError:
+            return match[0]
+        return f"{value.year:04d}.{value.month:02d}.{value.day:02d} {value.year:04d}"
+
+    for pattern in DATE_FORMATS:
+        text = pattern.sub(convert, text)
+    return text
 
 
 def numbers_without_footnotes(text, markers):
@@ -163,6 +191,7 @@ def verified_claim(document, owned, taxonomy, item):
     english_source = language == "english"
     evidence = {}
     original_numbers = set()
+    comparable_text = []
     used_scale = False
     layout = document.get("pdfLayout", {})
     for citation in citations:
@@ -192,6 +221,7 @@ def verified_claim(document, owned, taxonomy, item):
             span = row["evidence"][0]
         source_text = numbers_without_footnotes(span["originalExcerpt"], document.get("numericFootnotes", {}).get(physical_page, {}))
         has_scale = language == "russian" and bool(SCALED_QUANTITY.search(source_text) or SCALED_QUANTITY.search(english))
+        comparable_text.append((source_text, has_scale))
         used_scale |= has_scale
         found = quantity_numbers(source_text) if has_scale else numbers(source_text)
         translated = quantity_numbers(english, english=True) if has_scale else numbers(english)
@@ -207,7 +237,14 @@ def verified_claim(document, owned, taxonomy, item):
     statement = compact(item["statement"])
     stated = quantity_numbers(statement, english=True) if used_scale else numbers(statement)
     if not set(stated) <= original_numbers:
-        raise ValueError("A finding contains a number absent from its original evidence")
+        dated_statement = canonical_dates(statement)
+        dated_numbers = quantity_numbers(dated_statement, english=True) if used_scale else numbers(dated_statement)
+        for source_text, has_scale in comparable_text:
+            dated_source = canonical_dates(source_text)
+            if dated_source != source_text:
+                original_numbers.update(quantity_numbers(dated_source) if has_scale else numbers(dated_source))
+        if not set(dated_numbers) <= original_numbers:
+            raise ValueError("A finding contains a number absent from its original evidence")
     first = evidence[0]
     identifier = receipt([document["id"], statement.casefold(), item["type"], item["stage"]])[:20]
     return {"id": identifier, "statement": statement, "type": item["type"], "domain": item["domains"][0],

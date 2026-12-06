@@ -1,6 +1,9 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, referenced_pages, remaining_questions
+from regional.adjudicate import apply_resolution, check_decisions, follow_up_decisions, make_questions, referenced_pages, remaining_questions, resolve_batch
 
 
 class AdjudicationTest(unittest.TestCase):
@@ -53,3 +56,23 @@ class AdjudicationTest(unittest.TestCase):
         apply_resolution(edition, [run], expected)
         self.assertEqual(edition["analysis"]["reviewIssuesPages"], [1])
         self.assertEqual(edition["analysis"]["reviewRecheckedPages"], [])
+
+    def test_seeded_proposal_still_requires_independent_source_review(self):
+        text = "Reduce greenhouse gas emissions by 15 per cent."
+        doc = {"id": "doc", "sha256": "fixture", "title": "NDC", "country": "Example", "kind": "NDC", "language": "English",
+               "pages": [{"page": 1, "text": text}]}
+        edition = {"id": "doc", "claims": []}
+        questions = [{"id": "Q1", "page": 1, "reason": "Record the target.", "previousReview": "Still missing."}]
+        taxonomy = {"domains": ["Climate"], "stages": ["Commitment"], "types": ["Target"], "definitions": {}}
+        item = {"page": 1, "statement": "The NDC 3.0 sets a 15 per cent emissions reduction target.", "type": "Target",
+                "domains": ["Climate"], "stage": "Commitment", "replacement": "",
+                "citations": [{"page": 1, "quote": text, "english": ""}]}
+        seed = {"questions": [{"id": "Q1", "claims": [item], "note": "An earlier proposal."}]}
+        independent = {"decisions": [{"id": "C0001", "accept": False, "replace": "", "reason": "The edition label needs review."}],
+                       "questions": [{"id": "Q1", "status": "open", "reason": "Check the edition label.", "claims": [], "existing": [], "source": []}]}
+        with tempfile.TemporaryDirectory() as folder, patch("regional.adjudicate.call_model", return_value=independent) as call:
+            run = resolve_batch(doc, edition, questions, taxonomy, Path(folder), proposal_seed=seed)
+        self.assertEqual(call.call_count, 1)
+        self.assertEqual(call.call_args.args[1]["candidates"][0]["id"], "C0001")
+        self.assertEqual(run["claims"], [])
+        self.assertEqual(run["questions"][0]["status"], "open")

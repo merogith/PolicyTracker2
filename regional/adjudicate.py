@@ -201,9 +201,9 @@ def original_render_digest(pdf, page):
         return image_digest(rendered_pages(pdf, [page], Path(temp))[0])
 
 
-def resolve_batch(document, edition, questions, taxonomy, folder, visual_pdf=None):
+def resolve_batch(document, edition, questions, taxonomy, folder, visual_pdf=None, proposal_seed=None):
     if not visual_pdf:
-        return resolve_with_evidence(document, edition, questions, taxonomy, folder, ())
+        return resolve_with_evidence(document, edition, questions, taxonomy, folder, (), proposal_seed)
     visual_pages = sorted({q["page"] for q in questions})
     with tempfile.TemporaryDirectory(prefix="policy-visual-review-") as temp:
         images = rendered_pages(visual_pdf, visual_pages, Path(temp))
@@ -211,7 +211,7 @@ def resolve_batch(document, edition, questions, taxonomy, folder, visual_pdf=Non
         return resolve_with_evidence(document, edition, questions, taxonomy, folder, tuple(zip(visual_pages, images)))
 
 
-def resolve_with_evidence(document, edition, questions, taxonomy, folder, images):
+def resolve_with_evidence(document, edition, questions, taxonomy, folder, images, proposal_seed=None):
     batch = batch_input(document, edition, questions, taxonomy)
     payload = batch["payload"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -229,7 +229,10 @@ def resolve_with_evidence(document, edition, questions, taxonomy, folder, images
         instruction = " Inspect the attached original PDF images in physical-page order for chart labels, series, units, footnotes and table alignment. Exact values require a visible printed label or separate source text. Do not infer exact values from pixel positions."
         proposal_prompt += instruction + " Mark a citation visual only when transcribing verbatim a visible label, legend, value or caption absent from extracted text. Quote distinct graphic labels separately. Use the actual layout to associate their series, year, scope and units."
         review_prompt += instruction + " Independently compare every visual transcription to the image. Accept only if the visible text reproduces each marked quote verbatim, and its location associates the entire finding with the stated series, year, scope and units. Reference accepted or existing findings for visual evidence in a question outcome. Keep source proof quotes limited to the exact supplied page text or table layout. If a graphic does not print the requested exact values, the reviewed image and a reproducible caption or accepted finding can settle that part of the question."
-    key = receipt([VERSION, MODEL, EFFORT, proposal_prompt, review_prompt, document["sha256"], payload])
+    checkpoint_inputs = [VERSION, MODEL, EFFORT, proposal_prompt, review_prompt, document["sha256"], payload]
+    if proposal_seed is not None:
+        checkpoint_inputs.append(proposal_seed)
+    key = receipt(checkpoint_inputs)
     prefix = folder / key[:24]
     target = prefix.with_suffix(".resolved.json")
     if target.exists():
@@ -246,7 +249,7 @@ def resolve_with_evidence(document, edition, questions, taxonomy, folder, images
     proposal_schema = obj(questions=array(obj(id=STRING, claims=array(schema), note=STRING)))
     questions_by_id = {q["id"]: q for q in questions}
     def propose():
-        result = call_model(proposal_prompt, payload, proposal_schema, [image for _, image in images])
+        result = proposal_seed if proposal_seed is not None else call_model(proposal_prompt, payload, proposal_schema, [image for _, image in images])
         exactly(result["questions"], questions_by_id)
         return result
     proposal = checkpoint(prefix.with_suffix(".proposal.json"), key, propose)
