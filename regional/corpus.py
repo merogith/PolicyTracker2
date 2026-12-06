@@ -108,6 +108,8 @@ def numbers(text):
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)", lambda match: "".join(match[0].split()), text)
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:,\d{3})+\.\d+(?![.,\d])", lambda match: match[0].replace(",", ""), text)
     text = re.sub(r"(?<![\w.,])\d{1,3}(?:\.\d{3})+,\d+(?![.,\d])", lambda match: match[0].replace(".", ""), text)
+    text = re.sub(r"\b(EUR\s+)([+-]?\d{1,3}(?:\.\d{3}){2,})(?!\d|[.,]\d)",
+                  lambda match: match[1] + match[2].replace(".", ""), text, flags=re.I)
     return [s.replace(",", ".") for s in re.findall(r"(?<!\w)[-+]?\d+(?:[.,]\d+)*", text)]
 
 

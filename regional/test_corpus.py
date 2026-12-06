@@ -51,6 +51,12 @@ class CorpusTest(unittest.TestCase):
                          ["7", "8", "300", "550", "2.7", "3.0"])
         self.assertEqual(numbers("Temperature series 7 -8; relative elevation 7 -8 mm"), ["7", "-8", "7", "-8"])
 
+    def test_numeric_check_reads_euro_amounts_with_repeated_grouping(self):
+        self.assertEqual(numbers("Rehabilitation: EUR\n20.000.000. Monitoring: EUR 4.000.000"),
+                         ["20000000", "4000000"])
+        self.assertEqual(numbers("EUR 620.000; version 1.002.003; reading 4.000.000 mm"),
+                         ["620.000", "1.002.003", "4.000.000"])
+
     def test_numeric_check_ignores_ndc_edition_names_and_keeps_real_quantities(self):
         self.assertEqual(numbers("NDC3.0 says 1990"), ["1990"])
         self.assertEqual(numbers("The NDC 3.0 sets a 15% target"), ["15"])
