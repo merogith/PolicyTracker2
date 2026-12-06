@@ -160,6 +160,18 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
 .comparison-table thead { color: var(--surface); background: var(--navy); font-size: .83rem; }
 .comparison-table th, .comparison-table td { border-bottom: 1px solid var(--rule); padding: .62rem .72rem; text-align: center; }
 .comparison-table thead th:first-child, .comparison-table .comparison-country { text-align: left; }
+.view-switch { margin-block: .85rem 1.1rem; }
+#indicator-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#indicator-chart { margin-block: 1.5rem .85rem; }
+#indicator-source { margin-bottom: 2rem; }
+.indicator-trend { display: grid; grid-auto-columns: minmax(2.7rem, 1fr); grid-auto-flow: column; gap: .45rem; overflow-x: auto; margin: .8rem 0 0; padding: 0 0 .4rem; list-style: none; }
+.indicator-trend li { display: grid; grid-template-rows: auto 9rem auto; gap: .2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.indicator-value, .indicator-year { font-size: .79rem; }
+.indicator-value { font-weight: 700; }
+.indicator-year { color: var(--muted); }
+.indicator-track { display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rule); background: var(--surface); }
+.indicator-bar { width: 68%; background: var(--green); }
+.indicator-table tbody th { text-align: left; }
 .comparison-country { width: 36%; max-width: 24rem; }
 .comparison-source { display: block; margin-top: .16rem; color: var(--muted); font-size: .8rem; font-weight: 400; overflow-wrap: anywhere; }
 .comparison-regional { color: #05483f; background: var(--green-light); font-weight: 750; }
@@ -195,6 +207,9 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
   .comparison-table .comparison-country { grid-column: 1/-1; width: auto; max-width: none; padding: .7rem .75rem; }
   .comparison-cell-label { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
   .comparison-average, .comparison-regional { grid-column: span 2; }
+  .indicator-table tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .indicator-table tbody th { grid-column: 1/-1; padding-inline: .65rem; }
+  .indicator-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .72rem; }
 }
 
 @media (max-width: 650px) {
@@ -218,4 +233,7 @@ a.dashboard-bar:hover .dashboard-bar-label { text-decoration: underline; }
   .comparison-controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
   .comparison-controls .field:first-child { grid-column: 1/-1; }
   .risk-jump { display: inline-flex; }
+  #indicator-form .field { grid-column: 1/-1; }
+  .indicator-trend { grid-auto-columns: minmax(0, 1fr); gap: .22rem; }
+  .indicator-value, .indicator-year { font-size: .64rem; }
 }

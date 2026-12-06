@@ -61,6 +61,7 @@
     <section id="compare" data-screen class="wrap body-section" aria-labelledby="compare-heading" hidden>
       <h1 id="compare-heading" tabindex="-1">Compare policy stages</h1>
       <p class="lead">Compare documented commitments, plans, work underway and reported delivery by country and domain.</p>
+      <p class="view-switch"><a href="#outcomes">Compare emissions trends</a></p>
       <form id="compare-form" class="comparison-controls" aria-label="Compare policy stages">
         <label class="field">Domain <select name="domain"></select></label>
         <label class="field">Source set
@@ -84,6 +85,7 @@
     <section id="risk" data-screen class="wrap body-section" aria-labelledby="risk-heading" hidden>
       <h1 id="risk-heading" tabindex="-1">Climate risk evidence</h1>
       <p class="lead">Trace documented hazards, impacts and vulnerabilities to the policies that describe them.</p>
+      <p class="view-switch"><a id="risk-index-link" href="#risk-index">View disaster risk indicators</a></p>
       <form id="risk-form" class="comparison-controls" aria-label="Filter climate risk evidence">
         <label class="field">Country <select name="country"></select></label>
         <label class="field">Hazard <select name="hazard"></select></label>
@@ -97,6 +99,20 @@
       </div>
       <div id="risk-list" class="evidence-list"></div>
       <nav id="risk-pages" class="pagination" aria-label="Risk evidence pages" hidden></nav>
+    </section>
+
+    <section id="indicators" data-screen class="wrap body-section" aria-labelledby="indicators-heading" hidden>
+      <h1 id="indicators-heading" tabindex="-1">Regional indicators</h1>
+      <p id="indicator-description" class="lead"></p>
+      <p class="view-switch"><a id="indicator-back" href="#compare">Compare policy stages</a></p>
+      <form id="indicator-form" class="comparison-controls" aria-label="Filter regional indicators" hidden>
+        <label class="field">Country <select name="country"></select></label>
+        <label class="field">Indicator <select name="metric"></select></label>
+      </form>
+      <p id="indicator-status" class="muted" role="status"></p>
+      <div id="indicator-chart"></div>
+      <p id="indicator-source" class="muted"></p>
+      <div id="indicator-countries"></div>
     </section>
 
     <section id="evidence" data-screen class="wrap body-section" aria-labelledby="evidence-heading" hidden>
@@ -163,6 +179,9 @@
       <h2>How risk evidence is grouped</h2>
       <p>The risk view groups cited concerns and projections by hazard terms in their statements. One finding may describe multiple hazards. Evidence counts show what the supplied documents cover. Risk severity requires measurements of hazard, exposure and vulnerability.</p>
       <p><a href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-1/">IPCC framing of climate risk</a></p>
+      <h2>Independent indicators</h2>
+      <p>The historical emissions view indexes estimates from the same Climate Watch sector series to 2015. The disaster risk view uses published INFORM scores and fixes the set of countries used in the regional trend. Missing values are displayed as gaps.</p>
+      <p><a href="#outcomes">Compare emissions trends</a> · <a href="#risk-index">View disaster risk indicators</a></p>
       <p><a href="#compare">Compare documented action stages by country and domain.</a></p>
       <p><a href="./catalog.json">View the catalogue as JSON</a></p>
     </section>
@@ -176,7 +195,7 @@
       <pre><code>python -m regional.intake</code></pre>
       <p><a class="button solid" href="http://127.0.0.1:8765/">Open local intake</a></p>
       <p>Use the resulting local report to inspect the text, extracted claims and citations. The public catalogue is a published snapshot.</p>
-      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#local-document-intake">Open the setup instructions</a></p>
+      <p><a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#local-document-intake">Open the local setup instructions</a> · <a href="https://github.com/merogith/PolicyTracker2/blob/main/README.md#private-browser-intake">Set up private browser intake</a></p>
     </section>
 
     <section id="unavailable" data-screen class="wrap body-section prose" hidden></section>

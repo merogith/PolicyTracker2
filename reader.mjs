@@ -1,6 +1,7 @@
 import { citationsForEntry, evidenceCsv, findEvidence, indexCatalog, pdfLink, readRoute, routeLink, searchText, sourceLabels } from "./catalog-reader.mjs";
 import { actionStages, compareActionStages } from "./action-scores.mjs";
 import { buildDashboard, filterRiskEvidence, hazards } from "./dashboard-data.mjs";
+import { indexedSeries, regionalSeries } from "./indicators.mjs";
 
 const screens = [...document.querySelectorAll("[data-screen]")];
 const pageSize = 25;
@@ -9,6 +10,7 @@ const $ = (selector) => document.querySelector(selector);
 const form = $("#evidence-form");
 const compareForm = $("#compare-form");
 const riskForm = $("#risk-form");
+const indicatorForm = $("#indicator-form");
 const scoreNumber = new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format;
 const languageCodes = {
   albanian: "sq", armenian: "hy", azerbaijani: "az", belarusian: "be", bosnian: "bs", english: "en",
@@ -20,6 +22,9 @@ const languageCodes = {
 let index;
 let dashboard;
 let loadFailed = false;
+let indicatorData;
+let indicatorRequest;
+let indicatorFailed = false;
 
 function node(tag, className, ...children) {
   const element = document.createElement(tag);
@@ -250,7 +255,10 @@ function renderCountry(country, documentId, focus) {
   if (recordCount) intro.append(node("div", "country-actions",
     anchor("Search evidence", routeLink(["evidence"], { country: country.id }), "button solid"),
     anchor("Risk evidence", routeLink(["risk"], { country: country.id }), "button secondary")));
-  screen.replaceChildren(breadcrumbs([["All countries", "#region"], ["Compare stages", "#compare"]]), intro);
+  screen.replaceChildren(breadcrumbs([["All countries", "#region"], ["Compare stages", "#compare"]]), intro, breadcrumbs([
+    ["Emissions trends", routeLink(["outcomes"], { country: country.id })],
+    ["Disaster risk indicators", routeLink(["risk-index"], { country: country.id })],
+  ]));
   if (!documentId && recordCount) screen.append(countryDashboard(country));
   screen.append(node("h2", null, "Policy documents"));
   if (country.documents.length) {
@@ -350,6 +358,7 @@ function renderRisk(params, focus) {
   const country = dashboard.byCountry.has(params.get("country")) ? params.get("country") : "";
   const hazard = hazards.some(({ id }) => id === params.get("hazard")) ? params.get("hazard") : "";
   const type = ["Concern", "Projection"].includes(params.get("type")) ? params.get("type") : "";
+  $("#risk-index-link").href = routeLink(["risk-index"], { country });
   optionList(riskForm.elements.country, "All countries", dashboard.countries.map(({ id, name }) => [id, name]), country);
   optionList(riskForm.elements.hazard, "All hazards", hazards.map(({ id, label }) => [id, label]), hazard);
   optionList(riskForm.elements.type, "All types", categoryPairs(["Concern", "Projection"]), type);
@@ -387,6 +396,91 @@ function renderRisk(params, focus) {
   pages.replaceChildren(...(current > 1 ? [link(current - 1, "Previous page")] : []),
     node("span", "muted", `Page ${current} of ${total}`), ...(current < total ? [link(current + 1, "Next page")] : []));
   show("risk", "risk", "Climate risk evidence", focus);
+}
+
+function renderIndicators(view, params, focus) {
+  const emissions = view === "outcomes";
+  const title = emissions ? "Greenhouse gas emissions trends" : "Disaster risk indicators";
+  $("#indicators-heading").textContent = title;
+  $("#indicator-description").textContent = emissions
+    ? "Compare changes since 2015 using the same emissions dataset and sector definitions."
+    : "Follow INFORM estimates of disaster and humanitarian risk across countries and over time.";
+  const back = $("#indicator-back");
+  back.textContent = emissions ? "Compare policy stages" : "Browse climate risk evidence";
+  back.href = routeLink([emissions ? "compare" : "risk"], { country: params.get("country") });
+  show("indicators", emissions ? "compare" : "risk", title, focus);
+  if (!indicatorData) {
+    $("#indicator-status").textContent = indicatorFailed ? "The indicator data could not be loaded. Reload to try again." : "Loading indicator data…";
+    indicatorRequest ??= fetch(new URL("./indicators.json", import.meta.url)).then((response) => {
+      if (!response.ok) throw new Error(`Indicator request returned HTTP ${response.status}`);
+      return response.json();
+    }).then((data) => { indicatorData = data; }).catch(() => { indicatorFailed = true; }).finally(() => {
+      if (["outcomes", "risk-index"].includes(readRoute(location.hash).path[0])) renderRoute();
+    });
+    return;
+  }
+  const dataset = indicatorData[emissions ? "emissions" : "risk"];
+  const countries = index.countries;
+  const country = countries.find((row) => row.id === params.get("country"));
+  const metric = dataset.metrics.find((row) => row.id === params.get("metric")) ?? dataset.metrics[0];
+  indicatorForm.hidden = false;
+  optionList(indicatorForm.elements.country, "Regional summary", countries.map(({ id, name }) => [id, name]), country?.id);
+  const metricSelect = indicatorForm.elements.metric;
+  metricSelect.replaceChildren(...dataset.metrics.map(({ id, label }) => new Option(label, id, false, id === metric.id)));
+  const { years } = dataset;
+  const missing = years.map(() => null);
+  const seriesFor = ({ id }) => dataset.countries[id]?.series[metric.id] ?? missing;
+  const regional = regionalSeries(countries.map(seriesFor), emissions ? "sum" : "mean");
+  const series = country ? seriesFor(country) : regional.values;
+  const chartSeries = emissions ? indexedSeries(series, years, 2015) : series;
+  const latest = (values) => values.at(-1);
+  const display = (value) => Number.isFinite(value) ? scoreNumber(value) : "—";
+  $("#indicator-status").textContent = country
+    ? (series.some(Number.isFinite) ? country.name : `No comparable series for ${country.name} in this edition.`)
+    : `${regional.coverage} of ${countries.length} countries have a complete series. The regional ${emissions ? "total" : "mean"} uses these same countries each year.`;
+  const last = latest(chartSeries);
+  const chartTitle = `${metric.label} · ${emissions ? "2015 = 100" : "0–10"}`;
+  const maximum = emissions ? Math.max(100, ...chartSeries.filter(Number.isFinite)) : 10;
+  const trend = node("ol", "indicator-trend");
+  for (const [i, year] of years.entries()) {
+    const value = chartSeries[i];
+    if (emissions && year < 2015) continue;
+    const fill = node("span", "indicator-bar");
+    fill.style.height = `${Number.isFinite(value) ? 100 * value / maximum : 0}%`;
+    trend.append(node("li", null, node("span", "indicator-value", display(value)), node("span", "indicator-track", fill), node("span", "indicator-year", String(year))));
+  }
+  const alternate = country?.id === "XKX" && !chartSeries.some(Number.isFinite)
+    ? [" ", emissions
+        ? anchor("Kosovo’s official emissions inventory, Table 5", "https://www.ammk-rks.net/assets/cms/uploads/files/Raporti%20vjetor%20i%20gjendjes%20se%20mjedisit%202024%20eng.pdf#page=40")
+        : anchor("Kosovo’s cited hazard evidence", routeLink(["risk"], { country: country.id }))]
+    : [];
+  $("#indicator-chart").replaceChildren(node("h2", null, chartTitle),
+    chartSeries.some(Number.isFinite) ? trend : node("p", "notice", "The source provides no series on this basis.", ...alternate));
+  const reported = country && dataset.countries[country.id]?.latest?.[metric.id];
+  const detail = Number.isFinite(reported) ? ` Mid-2026 release for ${country.name} gives ${display(reported)} out of 10.`
+    : emissions && Number.isFinite(latest(series)) && Number.isFinite(last) ? ` ${years.at(-1)} emissions were ${display(latest(series))} Mt CO₂e.` : "";
+  $("#indicator-source").replaceChildren(`${dataset.note}${detail} `, anchor(dataset.label, dataset.url));
+  const table = node("table", "comparison-table indicator-table");
+  const headings = ["Country", String(years[0]), String(years.at(-1)), emissions ? "Change since 2015" : "Change in points"];
+  const cell = (tag, label, content) => {
+    const element = node(tag, null, content);
+    element.dataset.label = label;
+    if (tag === "th") element.scope = "row";
+    return element;
+  };
+  table.append(node("thead", null, node("tr", null, ...headings.map((label) => node("th", null, label)))));
+  const rows = countries.map((row) => {
+    const values = seriesFor(row);
+    const start = values[0], end = latest(values);
+    const change = Number.isFinite(start) && Number.isFinite(end) && (!emissions || start > 0)
+      ? (emissions ? (end / start - 1) * 100 : end - start) : null;
+    return node("tr", null,
+      cell("th", headings[0], anchor(row.name, routeLink([view], { country: row.id, metric: metric.id }))),
+      cell("td", headings[1], display(start)), cell("td", headings[2], display(end)),
+      cell("td", headings[3], change === null ? "—" : `${change > 0 ? "+" : ""}${display(change)}${emissions ? "%" : ""}`));
+  });
+  table.append(node("tbody", null, ...rows));
+  $("#indicator-countries").replaceChildren(node("h2", null, emissions ? "Country emissions in Mt CO₂e" : "Country risk scores out of 10"), table);
 }
 
 function entryMetadata(entry) {
@@ -564,6 +658,10 @@ function renderRoute(focus = false) {
     renderRisk(params, focus);
     return;
   }
+  if (view === "outcomes" || view === "risk-index") {
+    renderIndicators(view, params, focus);
+    return;
+  }
   if (view === "evidence") {
     if (!id) {
       renderEvidence(params, focus);
@@ -606,6 +704,14 @@ riskForm.addEventListener("change", () => {
   const params = new URLSearchParams(new FormData(riskForm));
   history.replaceState(null, "", routeLink(["risk"], params));
   renderRisk(params, false);
+});
+
+indicatorForm.addEventListener("submit", (event) => event.preventDefault());
+indicatorForm.addEventListener("change", () => {
+  const [view] = readRoute(location.hash).path;
+  const params = new URLSearchParams(new FormData(indicatorForm));
+  history.replaceState(null, "", routeLink([view], params));
+  renderIndicators(view, params, false);
 });
 
 form.addEventListener("submit", (event) => {
