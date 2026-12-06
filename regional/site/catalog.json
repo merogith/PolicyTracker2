@@ -56349,6 +56349,56 @@
                   "textOrigin": "visual transcription"
                 }
               ]
+            },
+            {
+              "id": "780d4420599734cc565c",
+              "statement": "Figure 8 shows PA7 at 17% of Albania’s estimated 2017–2020 NAP budget.",
+              "type": "Projection",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": null,
+              "page": 44,
+              "quote": "Figure 8– Budget division according to Priority Actions",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 44,
+                  "originalExcerpt": "Figure 8– Budget division according to Priority Actions",
+                  "englishExcerpt": "",
+                  "start": 390,
+                  "end": 445
+                },
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 44,
+                  "originalExcerpt": "PA7",
+                  "englishExcerpt": "",
+                  "start": 641,
+                  "end": 644
+                },
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 44,
+                  "originalExcerpt": "17%",
+                  "englishExcerpt": "",
+                  "start": 559,
+                  "end": 562
+                },
+                {
+                  "documentId": "doc-479fa14721aeb6b3",
+                  "page": 42,
+                  "originalExcerpt": "NAP Budget requirements for Priority Actions 2017 – 2020 (in Million Lek)",
+                  "englishExcerpt": "",
+                  "start": 1856,
+                  "end": 1929
+                }
+              ]
             }
           ],
           "analysis": {
@@ -56360,7 +56410,7 @@
               44
             ],
             "remainingPages": [],
-            "accepted": 1786,
+            "accepted": 1787,
             "highlights": 5,
             "batchReceipts": [
               "070492a69236aae25813a625e3dbb832ec2dbc7c1a2dff86f30e585d52b80c58",
@@ -108197,6 +108247,59 @@
                   "end": 195
                 }
               ]
+            },
+            {
+              "id": "697f96f5ca4336bae595",
+              "statement": "Figure 11 of Albania’s revised NDC reports that hydropower and net electricity imports together accounted for 26.69% of Albania’s energy supply in 2009 and 28.35% in 2016.",
+              "type": "Context",
+              "domain": "Energy",
+              "domains": [
+                "Energy"
+              ],
+              "stage": null,
+              "page": 14,
+              "quote": "hydro & net import electricity have increased from 26.69% (2009) to 28.53%",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 14,
+                  "originalExcerpt": "hydro & net import electricity have \nincreased from 26.69% (2009) to 28.53%",
+                  "englishExcerpt": "",
+                  "start": 423,
+                  "end": 498
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 15,
+                  "originalExcerpt": "Figure 11. Energy Supply by energy source for the year 2009 (%) and 2016 (%)",
+                  "englishExcerpt": "",
+                  "start": 27,
+                  "end": 103
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 15,
+                  "originalExcerpt": "Hydro &\nNet\nElectricity\nImport\n26.69%",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 37,
+                  "visualDigest": "d701da2288f0bbab42453e0a7ac17ba246f96b371c144ce8233ddb5a8fc8339f",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-899f2620ed676417",
+                  "page": 15,
+                  "originalExcerpt": "Hydro &\nNet\nElectricity\nImport\n28.35%",
+                  "englishExcerpt": "",
+                  "start": 0,
+                  "end": 37,
+                  "visualDigest": "d701da2288f0bbab42453e0a7ac17ba246f96b371c144ce8233ddb5a8fc8339f",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -108205,14 +108308,13 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 145,
             "reviewIssuesPages": [
-              14,
               32,
               116,
               121,
               122
             ],
             "remainingPages": [],
-            "accepted": 1602,
+            "accepted": 1603,
             "highlights": 5,
             "batchReceipts": [
               "1e43cd475751f4fb46c3e0d64e8d2bbdfa6bda2653204b1e9995a16f7f69f0d0",
@@ -108229,6 +108331,7 @@
               7,
               8,
               9,
+              14,
               15,
               16,
               19,
@@ -108411,24 +108514,6 @@
                   {
                     "page": 29,
                     "quote": "1,772 kt CO2e in 2030"
-                  }
-                ]
-              },
-              {
-                "id": "Q0014",
-                "page": 14,
-                "status": "follow-up",
-                "category": "",
-                "question": "Verify whether the oil, hydro plus net electricity imports, and wood percentages belong to energy supply or final energy consumption. The paragraph mixes those labels, and page 15 provides separate captions for the two series.",
-                "note": "The existing finding captures the paragraph’s 28.53% for 2016. The excerpt includes Figure 11’s caption, but verification of the reported 28.35% energy-supply share requires the chart label on physical page 15.",
-                "proof": [
-                  {
-                    "page": 14,
-                    "quote": "increased from 26.69% (2009) to 28.53%"
-                  },
-                  {
-                    "page": 15,
-                    "quote": "Figure 11. Energy Supply by energy source for the year 2009 (%) and 2016 (%)"
                   }
                 ]
               },
@@ -138438,9 +138523,7 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 38,
-            "reviewIssuesPages": [
-              19
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
             "accepted": 283,
             "highlights": 5,
@@ -138501,16 +138584,23 @@
               {
                 "id": "Q0010",
                 "page": 19,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "unlabelled-figure",
                 "question": "Paragraph 31 on page 18 refers to a diagram linking the NAP components. The supplied text contains no diagram labels or connections, so those relationships could not be checked.",
-                "note": "Figure 4 shows five inputs jointly informing priority adaptation investments. The loops beneath the information baseline, web portal, and priority investments rows lack labels and arrowheads, leaving their endpoints and direction unspecified.",
-                "proof": []
+                "note": "The five component rows are joined by plus signs and lead to priority investments. The curves beneath the information baseline, web portal and investment rows have neither labels nor arrowheads. Figure 4 does not establish additional directed connections.",
+                "proof": [
+                  {
+                    "page": 18,
+                    "quote": "The diagram below shows how the various components of Armenia’s NAP are linked under this system approach."
+                  }
+                ]
               }
             ],
-            "sourceLimitPages": []
+            "sourceLimitPages": [
+              19
+            ]
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Review complete with source limitations",
           "earlierHighlights": [
             {
               "id": "e1373d1aa4fc489edc51",
@@ -289513,9 +289603,7 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 93,
-            "reviewIssuesPages": [
-              14
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
             "accepted": 691,
             "highlights": 4,
@@ -289609,25 +289697,27 @@
               {
                 "id": "Q0009",
                 "page": 14,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "contradictory-source",
                 "question": "Flag the conflicting reported energy-sector shares. Page 14 gives 70.8% and page 24 gives 79.8%, with both giving 278.5 MtCO₂e for 2023. Preserve the section attribution, verify the denominators, and use the reconciled figure for any unqualified inventory claim. The 79.8% figure is consistent with the reported total of about 349.2 MtCO₂e.",
-                "note": "Page 14 prints 278.5 MtCO₂e (70.8%) without specifying the denominator for that share. The accepted finding already records both reported shares and confirms that 79.8% matches the reported net total. The packet supplies only a transcription of physical page 24. Check that original page, including Figure 1, and the referenced physical pages 12 and 16 for a denominator or an explanation of the discrepancy.",
+                "note": "Both physical pages give 278.5 MtCO₂e for energy in 2023. Page 24 reports 79.8%, consistent with its stated net total of about 349.2 MtCO₂e. Page 14 reports 70.8% and gives no denominator to reconcile that share.",
                 "proof": [
                   {
                     "page": 14,
-                    "quote": "The energy sector remained the dominant source at 278.5\nMtCO₂e (70.8%) in 2023, defining the national emissions profile."
+                    "quote": "The energy sector remained the dominant source at 278.5 MtCO₂e (70.8%) in 2023"
                   },
                   {
-                    "page": 14,
-                    "quote": "total net GHG emissions were 349,22 MtCO₂e in 2023"
+                    "page": 24,
+                    "quote": "emissions, contributing 79.8% (278.5 MtCO₂e) of the total in 2023"
                   }
                 ]
               }
             ],
-            "sourceLimitPages": []
+            "sourceLimitPages": [
+              14
+            ]
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Review complete with source limitations",
           "earlierHighlights": [
             {
               "id": "90a70f719887a5904f24",
@@ -407299,6 +407389,48 @@
                   "end": 838
                 }
               ]
+            },
+            {
+              "id": "703a03ecb9e398f2d344",
+              "statement": "Moldova’s national adaptation plan says achieving its quality-of-life objective depends largely on climate resilience measures in key economic sectors, which contribute directly or indirectly to the Sustainable Development Goal targets listed in paragraph 14.",
+              "type": "Policy intent",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Economy and livelihoods"
+              ],
+              "stage": "Planned action",
+              "page": 4,
+              "quote": "14. One of the promoted strategic objectives directly targets population life quality",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-adceb39228acab56",
+                  "page": 4,
+                  "originalExcerpt": "14.  One of the promoted strategic objectives directly targets population life quality",
+                  "englishExcerpt": "",
+                  "start": 1370,
+                  "end": 1456
+                },
+                {
+                  "documentId": "doc-adceb39228acab56",
+                  "page": 4,
+                  "originalExcerpt": "The achievement of this overall objective largely depends on the measures to \nbe implemented in key economic sectors, aimed at gradual achievement of sectoral and overall \nresilience to climate change",
+                  "englishExcerpt": "",
+                  "start": 1593,
+                  "end": 1793
+                },
+                {
+                  "documentId": "doc-adceb39228acab56",
+                  "page": 4,
+                  "originalExcerpt": "contributing directly or indirectly to the following SDG targets: 1.5, \n5.5,5.a, 6.4, 6.6, 9.1, 9.4, 11.2, 13.1, 13.2, 13.3, 15.2, 15.3, 15.5 and 15.9.",
+                  "englishExcerpt": "",
+                  "start": 1795,
+                  "end": 1946
+                }
+              ]
             }
           ],
           "analysis": {
@@ -407306,11 +407438,9 @@
             "model": "gpt-6.2-sol",
             "reasoningEffort": "xhigh",
             "reviewedPages": 99,
-            "reviewIssuesPages": [
-              4
-            ],
+            "reviewIssuesPages": [],
             "remainingPages": [],
-            "accepted": 1372,
+            "accepted": 1373,
             "highlights": 5,
             "batchReceipts": [
               "974248c103d34076691ae4179dfb0cbfcce9b8d807f14976416bd46ff2724d47",
@@ -407324,6 +407454,7 @@
               1,
               2,
               3,
+              4,
               5,
               6,
               7,
@@ -407468,28 +407599,6 @@
             "reviewResolutionMethod": "regional-review-resolution-v1",
             "reviewNotes": [
               {
-                "id": "Q0006",
-                "page": 4,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add paragraph 14’s quality-of-life objective covering access to safe water, energy, sewerage, roads and information technologies. Preserve the direct or indirect contribution of key-sector adaptation measures to SDG targets 1.5, 5.5, 5.a, 6.4, 6.6, 9.1, 9.4, 11.2, 13.1, 13.2, 13.3, 15.2, 15.3, 15.5 and 15.9.",
-                "note": "The existing finding covers the quality-of-life objective and all five access areas. Paragraph 14 on physical page 4 establishes the missing finding: achieving that objective depends largely on planned climate resilience measures in key economic sectors, which contribute directly or indirectly to all 15 listed SDG targets. The earlier review also references physical pages 2, 6 and 31, which are outside this packet.",
-                "proof": [
-                  {
-                    "page": 4,
-                    "quote": "The achievement of this overall objective largely depends on the measures to be implemented in key economic sectors,"
-                  },
-                  {
-                    "page": 4,
-                    "quote": "aimed at gradual achievement of sectoral and overall resilience to climate change,"
-                  },
-                  {
-                    "page": 4,
-                    "quote": "contributing directly or indirectly to the following SDG targets: 1.5, 5.5,5.a, 6.4, 6.6, 9.1, 9.4, 11.2, 13.1, 13.2, 13.3, 15.2, 15.3, 15.5 and 15.9."
-                  }
-                ]
-              },
-              {
                 "id": "Q0023",
                 "page": 22,
                 "status": "source-limit",
@@ -407539,7 +407648,7 @@
               44
             ]
           },
-          "status": "Page-by-page review with open questions",
+          "status": "Review complete with source limitations",
           "earlierHighlights": [
             {
               "id": "ebe5e13cbe80e788dc83",
@@ -680324,6 +680433,82 @@
                   "end": 1248
                 }
               ]
+            },
+            {
+              "id": "0f7c12defd34890c0bfd",
+              "statement": "In Serbia’s forestry Table 8, one Consequences cell spans all four climate hazard rows (Too warm, Too wet, Too dry and Storms). All five entries, including “Damage to agricultural infrastructure,” appear in that shared cell.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Biodiversity, Land Use, Forestry, and Ecosystems",
+                "Agriculture",
+                "Buildings, Urbanization, and Infrastructure"
+              ],
+              "stage": null,
+              "page": 39,
+              "quote": "Table 8. Impacts of climate change on forests by climate hazard groups and potential consequences of such impacts.",
+              "english": "",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Table 8. Impacts of climate change on forests by climate hazard groups and potential consequences of such impacts.",
+                  "englishExcerpt": "",
+                  "start": 597,
+                  "end": 711
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Consequences",
+                  "englishExcerpt": "",
+                  "start": 743,
+                  "end": 755
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Too warm",
+                  "englishExcerpt": "",
+                  "start": 756,
+                  "end": 764
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Too wet",
+                  "englishExcerpt": "",
+                  "start": 1368,
+                  "end": 1375
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Too dry",
+                  "englishExcerpt": "",
+                  "start": 1496,
+                  "end": 1503
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Storms",
+                  "englishExcerpt": "",
+                  "start": 1726,
+                  "end": 1732
+                },
+                {
+                  "documentId": "doc-2ebb4fe8294a0ae1",
+                  "page": 39,
+                  "originalExcerpt": "Increased yield \nvariability in terms of \nquality and quantity in \ndifferent years;\nReduced yield quality \nand quantity;\nIncreased water \ndemand;\nReduced soil quality;\nDamage to agricultural \ninfrastructure.",
+                  "englishExcerpt": "",
+                  "start": 1160,
+                  "end": 1367
+                }
+              ]
             }
           ],
           "analysis": {
@@ -680332,11 +680517,10 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 180,
             "reviewIssuesPages": [
-              26,
               39
             ],
             "remainingPages": [],
-            "accepted": 1877,
+            "accepted": 1878,
             "highlights": 6,
             "batchReceipts": [
               "6c467117ee2377f8e63fdd9e81edc903e5ff68d38f43da21d2b52b34c32e5a3a",
@@ -680590,11 +680774,20 @@
               {
                 "id": "Q0026",
                 "page": 26,
-                "status": "follow-up",
-                "category": "",
+                "status": "source-limit",
+                "category": "unclear-scope",
                 "question": "Verify the unit of the drought-year frequency changes against Appendix A1.3.3. An additive reading of the printed +30% and +40% would mean increases of 30 and 40 percentage points from the 10% baseline, giving shares of 40% and 50%. The supplied page leaves the percent notation ambiguous.",
-                "note": "The accepted finding for Table 1 on physical page 26 records the 10% baseline and the printed changes of +30% and +40%. The physical page containing Appendix A1.3.3 is missing from the packet. It is needed to verify whether the changes are percentage-point increases yielding drought-year shares of 40% and 50%.",
-                "proof": []
+                "note": "The table reports a 10% baseline and increases of +30% and +40%. The appendix discussion on physical page 154 independently reports drought in half of the years from 2011 to 2020 under the SPEI6a index. Neither passage states the drought-year share for 2001–2020 or defines the change notation for that period.",
+                "proof": [
+                  {
+                    "page": 26,
+                    "quote": "increased by +30% in 2001-2020 (+40% in 2011-2020) compared to 1961-1990. In 1961-1990 the frequency was 10%"
+                  },
+                  {
+                    "page": 154,
+                    "quote": "when in one half of the years there was a drought in the territory of the Republic of Serbia according to the SPEI6a index."
+                  }
+                ]
               },
               {
                 "id": "Q0044",
@@ -680726,6 +680919,7 @@
               }
             ],
             "sourceLimitPages": [
+              26,
               38,
               40,
               47,
@@ -818606,6 +818800,150 @@
                   "end": 1706
                 }
               ]
+            },
+            {
+              "id": "89b856d5353922147091",
+              "statement": "Uzbekistan’s agriculture adaptation plan says soils often suffer from degradation and salinisation, are highly prone to erosion, and that most agricultural land is at risk of erosion.",
+              "type": "Concern",
+              "domain": "Agriculture",
+              "domains": [
+                "Agriculture",
+                "Biodiversity, Land Use, Forestry, and Ecosystems"
+              ],
+              "stage": null,
+              "page": 66,
+              "quote": "Почва часто страдает от деградации и засоления, очень подвержена эрозии. Большая часть сельскохозяйственных угодий находится под угрозой эрозии",
+              "english": "Soil often suffers from degradation and salinisation and is highly prone to erosion. Most agricultural land is at risk of erosion",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 66,
+                  "originalExcerpt": "Почва \nчасто страдает от деградации и засоления, очень подвержена эрозии. Большая часть \nсельскохозяйственных угодий находится под угрозой эрозии",
+                  "englishExcerpt": "Soil often suffers from degradation and salinisation and is highly prone to erosion. Most agricultural land is at risk of erosion",
+                  "start": 336,
+                  "end": 481
+                }
+              ]
+            },
+            {
+              "id": "33343f7f2808a90dbbe5",
+              "statement": "Uzbekistan’s agriculture adaptation plan lists red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs as cotton pests.",
+              "type": "Concern",
+              "domain": "Agriculture",
+              "domains": [
+                "Agriculture"
+              ],
+              "stage": null,
+              "page": 66,
+              "quote": "вредителям хлопчатника относятся питающиеся хоботками насекомые, такие как красный паутинный клещ, хлопковая тля, хлопковая белокрылка, табачный трипс, цикады и клопы",
+              "english": "Cotton pests include piercing-sucking pests such as red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 66,
+                  "originalExcerpt": "вредителям хлопчатника относятся питающиеся хоботками насекомые, такие как \nкрасный паутинный клещ, хлопковая тля, хлопковая белокрылка, табачный трипс, \nцикады и клопы",
+                  "englishExcerpt": "Cotton pests include piercing-sucking pests such as red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs",
+                  "start": 2540,
+                  "end": 2708
+                }
+              ]
+            },
+            {
+              "id": "3ae111f1bf2db07f8507",
+              "statement": "Uzbekistan’s agriculture adaptation plan reports that wheat nematodes spread through seed material and irrigation systems and cause significant regional damage.",
+              "type": "Concern",
+              "domain": "Agriculture",
+              "domains": [
+                "Agriculture"
+              ],
+              "stage": null,
+              "page": 67,
+              "quote": "Нематоды пшеницы, которые распространяются через семенной материал и ирригационные системы, также наносят значительный ущерб региону",
+              "english": "Wheat nematodes spread through seed material and irrigation systems and also cause significant damage to the region",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 67,
+                  "originalExcerpt": "Нематоды пшеницы, которые распространяются через семенной \nматериал и ирригационные системы, также наносят значительный ущерб региону",
+                  "englishExcerpt": "Wheat nematodes spread through seed material and irrigation systems and also cause significant damage to the region",
+                  "start": 1699,
+                  "end": 1832
+                }
+              ]
+            },
+            {
+              "id": "670bf320ffc25a48da03",
+              "statement": "Uzbekistan’s agriculture adaptation plan cites 238 818 recorded COVID cases and a 0.69 percent case fatality rate in figures dated July 2025. The passage gives no time span for the case count.",
+              "type": "Context",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 27,
+              "quote": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+              "english": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 27,
+                  "originalExcerpt": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от \nCOVID составила 0,69 процента",
+                  "englishExcerpt": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+                  "start": 1694,
+                  "end": 1790
+                }
+              ]
+            },
+            {
+              "id": "4ed2661c75f75e3442b9",
+              "statement": "Uzbekistan’s agriculture adaptation plan reports that average warming in Uzbekistan was 0.27°C per decade during 1950–2013, more than twice the global warming rate.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 21,
+              "quote": "Узбекистану темпы потепления за период 1950-2013 годы составили",
+              "english": "in Uzbekistan the warming rate during 1950–2013 was",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 21,
+                  "originalExcerpt": "Узбекистану темпы потепления за период 1950-2013 годы составили",
+                  "englishExcerpt": "in Uzbekistan the warming rate during 1950–2013 was",
+                  "start": 1895,
+                  "end": 1958
+                },
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 21,
+                  "originalExcerpt": "0,27 ⁰С за 10 лет",
+                  "englishExcerpt": "0.27°C per 10 years",
+                  "start": 0,
+                  "end": 17,
+                  "visualDigest": "ec8efdc721082c948ca3d251aded78840d96913ee305bfba03f8f1ac4e9b4e94",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-73a32b277f82afda",
+                  "page": 21,
+                  "originalExcerpt": "что превышает темпы глобального потепления более чем в 2 раза",
+                  "englishExcerpt": "which is more than 2 times the global warming rate",
+                  "start": 1981,
+                  "end": 2042
+                }
+              ]
             }
           ],
           "analysis": {
@@ -818616,20 +818954,16 @@
             "reviewIssuesPages": [
               16,
               17,
-              21,
-              27,
               32,
               33,
               48,
-              66,
-              67,
               68,
               71,
               75,
               98
             ],
             "remainingPages": [],
-            "accepted": 1065,
+            "accepted": 1070,
             "highlights": 8,
             "batchReceipts": [
               "f07bea5560c08e24a2e7441742ce9b38420c0cf851aaae79a997c56dd871faf5",
@@ -818651,8 +818985,10 @@
               18,
               19,
               20,
+              21,
               24,
               25,
+              27,
               41,
               46,
               51,
@@ -818663,6 +818999,8 @@
               59,
               63,
               65,
+              66,
+              67,
               69,
               70,
               72,
@@ -818858,15 +819196,6 @@
                 ]
               },
               {
-                "id": "Q0019",
-                "page": 21,
-                "status": "follow-up",
-                "category": "",
-                "question": "Restore the national mean warming rate of 0.27 °C per decade for 1950–2013 and the source's comparison that it exceeded twice the global warming rate.",
-                "note": "The transcription of physical PDF page 21 (printed page 32) reports that Uzbekistan warmed by an average of 0.27 °C per decade in 1950–2013, more than twice the global warming rate. The national finding still needs to be added and its exact wording checked against the original page.",
-                "proof": []
-              },
-              {
                 "id": "Q0020",
                 "page": 22,
                 "status": "source-limit",
@@ -818903,24 +819232,6 @@
                   {
                     "page": 26,
                     "quote": "В 2023 году объём денежных переводов в страну составил 11,4 млрд долларов"
-                  }
-                ]
-              },
-              {
-                "id": "Q0027",
-                "page": 27,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add that the plan describes the pandemic's overall economic effect as relatively small while remittance income fell substantially, and that part of the optimism in reported economic trends reflects a low prior base. Attribute the 238,818 cases and 0.69% fatality figure to the plan's July 2025 figures and leave monthly incidence unresolved.",
-                "note": "Physical PDF page 27 (printed page 38) gives 238,818 recorded COVID-19 cases and 0.69% case fatality in its July 2025 figures. Both figures still need an attributed finding. The period covered by the case count is unspecified, so July-only incidence remains unresolved. The economic effect, decline in remittance income and low prior baseline are already covered.",
-                "proof": [
-                  {
-                    "page": 27,
-                    "quote": "В июле 2025 года зарегистрировано 238 818 случаев,"
-                  },
-                  {
-                    "page": 27,
-                    "quote": "летальность от COVID составила 0,69 процента"
                   }
                 ]
               },
@@ -819119,29 +819430,6 @@
                   {
                     "page": 61,
                     "quote": "Рисунок 51 Риск истощения водных ресурсов в районах выращивания орошаемых и богарных овощей"
-                  }
-                ]
-              },
-              {
-                "id": "Q0049",
-                "page": 66,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add that degraded and saline soils are highly erosion-prone and most agricultural land is threatened. Capture the serious threat to cotton from noctuid moths and the other significant pests listed. Use possible loss of farmland when describing erosion impacts.",
-                "note": "The transcription supports two missing findings. Degraded and saline soils are highly prone to erosion, and most farmland is threatened. Noctuid moths pose a serious threat to cotton, and the other significant pests listed are red spider mites, cotton aphids, cotton whiteflies, tobacco thrips, cicadas and bugs. Verify both on physical PDF page 66 (printed page 77). The packet also omits referenced physical page 64.",
-                "proof": []
-              },
-              {
-                "id": "Q0050",
-                "page": 67,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the significant regional damage caused by wheat nematodes spread through seed and irrigation systems. Pair the 1960s expectation with the reported outcome that the Colorado potato beetle, the principal potato pest, crossed the quarantine barrier, established itself in 1978–1980, expanded its range and damaged potato crops.",
-                "note": "Physical PDF page 67 (printed page 78) confirms the missing finding that wheat nematodes spread through seed material and irrigation systems and cause significant regional damage. The passage gives no more specific geographic extent. The packet omits referenced physical page 69.",
-                "proof": [
-                  {
-                    "page": 67,
-                    "quote": "Нематоды пшеницы, которые распространяются через семенной материал и ирригационные системы, также наносят значительный ущерб региону"
                   }
                 ]
               },
@@ -855170,6 +855458,57 @@
                   "end": 2586
                 }
               ]
+            },
+            {
+              "id": "00ea7786a4ef8fbc66fc",
+              "statement": "Uzbekistan’s buildings adaptation plan cites 238 818 recorded COVID cases and a 0.69 percent case fatality rate in figures dated July 2025. The passage gives no time span for the case count.",
+              "type": "Context",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 23,
+              "quote": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+              "english": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 23,
+                  "originalExcerpt": "В июле 2025 года \nзарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+                  "englishExcerpt": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+                  "start": 1075,
+                  "end": 1171
+                }
+              ]
+            },
+            {
+              "id": "801648813a4cda34fb15",
+              "statement": "Uzbekistan’s buildings adaptation plan attributes the rise in social protection spending to more families receiving benefits and to one-off financial assistance for people in need of social protection.",
+              "type": "Context",
+              "domain": "Society and inclusion",
+              "domains": [
+                "Society and inclusion",
+                "Economy and livelihoods"
+              ],
+              "stage": null,
+              "page": 24,
+              "quote": "Увеличение расходов на социальную защиту с вязано с увеличением количества семей, получивших социальные пособия, и выплатой единовременной материальной помощи нуждающимся в социальной защите",
+              "english": "The increase in spending on social protection is associated with more families receiving social benefits and payment of one-off financial assistance to people in need of social protection",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-b86e688423064c3c",
+                  "page": 24,
+                  "originalExcerpt": "Увеличение расходов на социальную защиту с вязано с \nувеличением количества семей, получивших социальные пособия, и выплатой \nединовременной материальной помощи нуждающимся в социальной защите",
+                  "englishExcerpt": "The increase in spending on social protection is associated with more families receiving social benefits and payment of one-off financial assistance to people in need of social protection",
+                  "start": 807,
+                  "end": 999
+                }
+              ]
             }
           ],
           "analysis": {
@@ -855180,12 +855519,10 @@
             "reviewIssuesPages": [
               18,
               20,
-              23,
-              24,
               34
             ],
             "remainingPages": [],
-            "accepted": 1204,
+            "accepted": 1206,
             "highlights": 8,
             "batchReceipts": [
               "d8cfa8e45501de5dda507cfe7af27ffcffae48d51904cefc2123867db19d71dd",
@@ -855209,6 +855546,7 @@
               17,
               19,
               22,
+              23,
               29,
               30,
               31,
@@ -855466,37 +855804,6 @@
                 ]
               },
               {
-                "id": "Q0016",
-                "page": 23,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the reported post-2000 annual real growth of 5–7 percent following the GDP decline of the 1990s, the qualification about the low starting base and the reported nominal growth slowdown in 2015–2019. Give 238,818 recorded COVID cases and 0.69 percent case fatality as figures cited in July 2025 and verify the accumulation period before using them as monthly incidence. Use total labour force as the denominator for the 2020 unemployment indicator, as specified by the figure caption, and flag the body text’s conflicting reference to the working-age population.",
-                "note": "The July 2025 figures of 238,818 recorded COVID-19 cases and 0.69 percent case fatality are still missing from the findings. Page 23 leaves the case accumulation period unspecified. Figure 7 uses the total labour force as its denominator, while the body gives 5.3 percent using the working-age population. The figure’s 2020 endpoint has no exact value label.",
-                "proof": [
-                  {
-                    "page": 23,
-                    "quote": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента"
-                  },
-                  {
-                    "page": 23,
-                    "quote": "Рисунок 7. Общая безработица (% от общей численности рабочей силы)"
-                  },
-                  {
-                    "page": 23,
-                    "quote": "числа трудоспособного населения (национальная оценка) составила 5,3 процента"
-                  }
-                ]
-              },
-              {
-                "id": "Q0018",
-                "page": 24,
-                "status": "follow-up",
-                "category": "",
-                "question": "Describe the social protection increase as linked to broader family benefit coverage and one-off assistance. Describe the FDI passage as a conditional opportunity for well-designed policy to encourage investment that supports environmentally sustainable growth.",
-                "note": "The text excerpt for physical page 24 links the spending increase to more families receiving social benefits and to one-off financial assistance for people needing social protection. That explanation is still missing from the findings and awaits verification against the original page. Physical page 26, referenced in the earlier review, is also absent from the packet.",
-                "proof": []
-              },
-              {
                 "id": "Q0019",
                 "page": 24,
                 "status": "source-limit",
@@ -855624,6 +855931,7 @@
             ],
             "sourceLimitPages": [
               21,
+              24,
               26,
               27,
               37,
@@ -880880,6 +881188,72 @@
                   "end": 266
                 }
               ]
+            },
+            {
+              "id": "73944d5a369237c4f91a",
+              "statement": "Uzbekistan’s emergencies adaptation plan cites 238 818 recorded COVID cases and a 0.69 percent case fatality rate in figures dated July 2025. The passage gives no time span for the case count.",
+              "type": "Context",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 19,
+              "quote": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+              "english": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 19,
+                  "originalExcerpt": "В июле 2025 года \nзарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+                  "englishExcerpt": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+                  "start": 1680,
+                  "end": 1776
+                }
+              ]
+            },
+            {
+              "id": "4ca8bec0b8e5feef8d8a",
+              "statement": "Uzbekistan’s emergencies adaptation plan says the country lacks a centralised register of internal movement. It reports incomplete residence registration among internal migrants, especially those moving from rural areas to cities, and says administrative statistics likely underestimate the volume and demographic diversity of internal mobility.",
+              "type": "Barrier",
+              "domain": "Society and inclusion",
+              "domains": [
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 19,
+              "quote": "В Узбекистане отсутствует централизованная система регистрации внутренних перемещений людей внутри страны.",
+              "english": "Uzbekistan lacks a centralised system for registering movement within the country.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 19,
+                  "originalExcerpt": "В Узбекистане отсутствует централизованная система регистрации внутренних перемещений \nлюдей внутри страны.",
+                  "englishExcerpt": "Uzbekistan lacks a centralised system for registering movement within the country.",
+                  "start": 527,
+                  "end": 634
+                },
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 19,
+                  "originalExcerpt": "многие внутренние мигранты, \nособенно те, кто переезжает из сельской местности в города, не регистрируются по новому \nместу жительства",
+                  "englishExcerpt": "Many internal migrants, especially those who move from rural areas to cities, do not register at their new place of residence",
+                  "start": 751,
+                  "end": 885
+                },
+                {
+                  "documentId": "doc-984107ad78d7fb2c",
+                  "page": 19,
+                  "originalExcerpt": "статистика внутренней \nмиграции, полученная из административных записей, вероятно, занижает фактический объем \nи демографическое разнообразие внутренней мобильности",
+                  "englishExcerpt": "Internal migration statistics obtained from administrative records probably underestimate the actual volume and demographic diversity of internal mobility",
+                  "start": 938,
+                  "end": 1102
+                }
+              ]
             }
           ],
           "analysis": {
@@ -880890,7 +881264,6 @@
             "reviewIssuesPages": [
               15,
               17,
-              19,
               20,
               21,
               69,
@@ -880898,7 +881271,7 @@
               74
             ],
             "remainingPages": [],
-            "accepted": 867,
+            "accepted": 869,
             "highlights": 7,
             "batchReceipts": [
               "2a4eb365d71326dde5dee402d4f5d8b856fc7bf9fc1981d573b95cf2ae762ca1",
@@ -880917,6 +881290,7 @@
               12,
               13,
               18,
+              19,
               23,
               24,
               25,
@@ -881106,33 +881480,6 @@
                   {
                     "page": 17,
                     "quote": "около 16,9 миллионов долл. США."
-                  }
-                ]
-              },
-              {
-                "id": "Q0023",
-                "page": 19,
-                "status": "follow-up",
-                "category": "",
-                "question": "Identify 238,818 as the recorded COVID-19 case count cited in July 2025, with a reported case fatality rate of 0.69 percent. Verify the reporting interval before describing the count as either new monthly cases or a cumulative total.",
-                "note": "The transcription cites 238,818 recorded COVID-19 cases and a 0.69 percent case fatality rate with July 2025 as the reporting reference. Both figures are missing from the findings. The original image of physical page 19 is needed to verify the wording and check whether it specifies new cases in July or a cumulative count.",
-                "proof": []
-              },
-              {
-                "id": "Q0024",
-                "page": 19,
-                "status": "follow-up",
-                "category": "",
-                "question": "Retain the lack of centralized internal-migration registration and probable undercount of mobility and demographic diversity as a general migration data barrier.",
-                "note": "Physical page 19 confirms that Uzbekistan lacks a centralized system for registering internal movements and that administrative statistics likely understate both the volume and demographic diversity of internal mobility. This data barrier still needs a finding.",
-                "proof": [
-                  {
-                    "page": 19,
-                    "quote": "В Узбекистане отсутствует централизованная система регистрации внутренних перемещений людей внутри страны."
-                  },
-                  {
-                    "page": 19,
-                    "quote": "вероятно, занижает фактический объем и демографическое разнообразие внутренней мобильности"
                   }
                 ]
               },
@@ -908821,6 +909168,106 @@
                   "textOrigin": "visual transcription"
                 }
               ]
+            },
+            {
+              "id": "580a206be6370c4f8390",
+              "statement": "Uzbekistan’s health adaptation plan gives 2024 life expectancy at birth as 77.3 years for women and 72.9 years for men.",
+              "type": "Context",
+              "domain": "Health",
+              "domains": [
+                "Health",
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 25,
+              "quote": "продолжительность жизни при рождении (2024)",
+              "english": "life expectancy at birth (2024)",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 25,
+                  "originalExcerpt": "продолжительность жизни при рождении (2024)",
+                  "englishExcerpt": "life expectancy at birth (2024)",
+                  "start": 404,
+                  "end": 447
+                },
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 25,
+                  "originalExcerpt": "Женщины - 77,3 лет",
+                  "englishExcerpt": "Women – 77.3 years",
+                  "start": 0,
+                  "end": 18,
+                  "visualDigest": "ded240088ea81461f8f51201ad1bd3c5a6be3e5fcab4cf75276c23d930d4d656",
+                  "textOrigin": "visual transcription"
+                },
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 25,
+                  "originalExcerpt": "мужчины - 72,9 года",
+                  "englishExcerpt": "men – 72.9 years",
+                  "start": 0,
+                  "end": 19,
+                  "visualDigest": "ded240088ea81461f8f51201ad1bd3c5a6be3e5fcab4cf75276c23d930d4d656",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "b3dd92d0abd981340786",
+              "statement": "Uzbekistan’s health adaptation plan reports that summer temperatures regularly reach 40°C (104°F) or higher.",
+              "type": "Concern",
+              "domain": "Climate",
+              "domains": [
+                "Climate",
+                "Health"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "в летние месяцы (температура регулярно достигает 40⁰C (104⁰F) и даже выше)",
+              "english": "in summer months when the temperature regularly reaches 40°C (104°F) and even higher",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 7,
+                  "originalExcerpt": "в летние месяцы (температура регулярно достигает 40⁰C (104⁰F) и даже выше)",
+                  "englishExcerpt": "in summer months when the temperature regularly reaches 40°C (104°F) and even higher",
+                  "start": 0,
+                  "end": 74,
+                  "visualDigest": "2e0125d88452ae99776905b3e0c6df9b3c6ebedd1201428af8bf5531b05f1751",
+                  "textOrigin": "visual transcription"
+                }
+              ]
+            },
+            {
+              "id": "1c8aa3783e429e3a2598",
+              "statement": "Uzbekistan’s health adaptation plan projects that climate-related disease cases could rise by 20 percent by 2030 if measures to adapt the health system are not taken.",
+              "type": "Projection",
+              "domain": "Health",
+              "domains": [
+                "Health",
+                "Climate"
+              ],
+              "stage": null,
+              "page": 7,
+              "quote": "По прогнозам, к 2030 году число случаев заболеваний, вызванных климатическими изменениями, может увеличиться на 20 процентов, если не будут приняты меры по адаптации системы здравоохранения",
+              "english": "Projections indicate that by 2030 cases of diseases caused by climate change could increase by 20 percent if measures to adapt the health system are not adopted",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-189f61eba13bfa7a",
+                  "page": 7,
+                  "originalExcerpt": "По прогнозам, к 2030 году \nчисло случаев заболеваний, вызванных климатическими изменениями, может \nувеличиться на 20  процентов, если не будут приняты меры по адаптации системы \nздравоохранения",
+                  "englishExcerpt": "Projections indicate that by 2030 cases of diseases caused by climate change could increase by 20 percent if measures to adapt the health system are not adopted",
+                  "start": 898,
+                  "end": 1091
+                }
+              ]
             }
           ],
           "analysis": {
@@ -908829,16 +909276,13 @@
             "reasoningEffort": "xhigh",
             "reviewedPages": 96,
             "reviewIssuesPages": [
-              7,
               20,
-              25,
               30,
-              39,
               53,
               55
             ],
             "remainingPages": [],
-            "accepted": 906,
+            "accepted": 909,
             "highlights": 5,
             "batchReceipts": [
               "30bf4b3cf56cbbfbc02c2bdbbccfaf8c91249fdd98ca0209ee4d406dc2535936",
@@ -908850,6 +909294,7 @@
             "offsets": "Unicode code points in extracted physical-page text, end exclusive",
             "resolvedReviewPages": [
               6,
+              7,
               8,
               11,
               12,
@@ -908863,6 +909308,7 @@
               21,
               22,
               23,
+              25,
               26,
               27,
               28,
@@ -908872,6 +909318,7 @@
               36,
               37,
               38,
+              39,
               40,
               41,
               42,
@@ -908991,34 +909438,6 @@
             "reviewResolutionMethod": "regional-review-resolution-v1",
             "reviewNotes": [
               {
-                "id": "Q0002",
-                "page": 7,
-                "status": "follow-up",
-                "category": "",
-                "question": "Add the conditional projection that climate-related disease cases could increase by 20 percent by 2030 if the health system takes no adaptation measures. Add the source’s identification of women, children, older people and people with pre-existing health conditions as especially affected.",
-                "note": "The vulnerable groups are already covered. The remaining unpublished finding is page 7’s conditional projection that climate-related disease cases could rise by 20% by 2030 if the health system takes no adaptation measures.",
-                "proof": [
-                  {
-                    "page": 7,
-                    "quote": "По прогнозам, к 2030 году число случаев заболеваний, вызванных климатическими изменениями, может увеличиться на 20 процентов, если не будут приняты меры по адаптации системы здравоохранения"
-                  }
-                ]
-              },
-              {
-                "id": "Q0003",
-                "page": 7,
-                "status": "follow-up",
-                "category": "",
-                "question": "Capture the summary’s annual precipitation ranges of 80–200 mm on the plains and up to 600–800 mm in the mountains with those geographic qualifiers. Render recurring summer heat as 40°C (104°F) or higher. Cross-check the summary’s reference to southern districts against page 17, which locates the Ustyurt Plateau record in northern Uzbekistan.",
-                "note": "Page 7 says summer temperatures regularly reach 40°C (104°F) or higher. That finding is still missing. The precipitation ranges and the northern Ustyurt record are already captured. Page 7 mentions southern districts and names Ustyurt. The physical page 17 transcription places the record in northern Uzbekistan, leaving a separate southern reading unverified.",
-                "proof": [
-                  {
-                    "page": 7,
-                    "quote": "Минимальные температуры даже в южных районах страны"
-                  }
-                ]
-              },
-              {
                 "id": "Q0018",
                 "page": 20,
                 "status": "follow-up",
@@ -909055,28 +909474,6 @@
                   {
                     "page": 24,
                     "quote": "Рисунок 4. Общая численность населения в период 1960-2024 годы"
-                  }
-                ]
-              },
-              {
-                "id": "Q0023",
-                "page": 25,
-                "status": "follow-up",
-                "category": "",
-                "question": "Restore 2024 life expectancy at birth of 77.3 years for women and 72.9 years for men. Restore the mahalla count that begins here and continues on page 26.",
-                "note": "Page 25 gives 2024 life expectancy at birth as 77.3 years for women and 72.9 years for men. Both figures still need a finding. The printed count ‘10–12000’ is already captured, and the physical page 26 transcription confirms it refers to mahallas. The intended lower endpoint remains unclear.",
-                "proof": [
-                  {
-                    "page": 25,
-                    "quote": "продолжительность жизни при рождении (2024): Женщины - 77,3 лет"
-                  },
-                  {
-                    "page": 25,
-                    "quote": "мужчины - 72,9 года"
-                  },
-                  {
-                    "page": 25,
-                    "quote": "В Узбекистане насчитывается около 10–12000"
                   }
                 ]
               },
@@ -909161,28 +909558,6 @@
                   {
                     "page": 35,
                     "quote": "Лейшманиоз и малярия передаются разными видами комаров."
-                  }
-                ]
-              },
-              {
-                "id": "Q0037",
-                "page": 39,
-                "status": "follow-up",
-                "category": "",
-                "question": "Describe interest in faster telemedicine deployment at national and regional levels without assigning it to unspecified authorities. Acknowledge the reported national digital investment and the 2025 Uzhydromet-linked surveillance module when recording gaps in wider health and climate data integration and local analysis. Restore the WHO/UNDP pilot that begins here and continues on page 40.",
-                "note": "The accepted finding covers the 2012–2015 implementation in Tashkent and Syrdarya and the effect of limited dissemination on preventive planning. Physical page 58 is missing from the packet. Its reported 2011–2015 dates still need to be checked to determine whether they refer to the broader Uzbekistan project.",
-                "proof": [
-                  {
-                    "page": 39,
-                    "quote": "Соответствующий и успешный пилотный проект ВОЗ/ПРООН,"
-                  },
-                  {
-                    "page": 40,
-                    "quote": "реализованный в 2012-2015 годах в Ташкентской и Сырдарьинской областях"
-                  },
-                  {
-                    "page": 40,
-                    "quote": "завершился без масштабного распространения его результатов в других регионах страны, что является препятствием для планирования профилактических мероприятий."
                   }
                 ]
               },
@@ -929975,6 +930350,99 @@
                   "end": 683
                 }
               ]
+            },
+            {
+              "id": "d3532fb5c77d77a2c5ff",
+              "statement": "Uzbekistan’s water adaptation plan cites 238 818 recorded COVID cases and a 0.69 percent case fatality rate in figures dated July 2025. The passage gives no time span for the case count.",
+              "type": "Context",
+              "domain": "Health",
+              "domains": [
+                "Health"
+              ],
+              "stage": null,
+              "page": 21,
+              "quote": "В июле 2025 года зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+              "english": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 21,
+                  "originalExcerpt": "В июле 2025 года \nзарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента",
+                  "englishExcerpt": "In July 2025, 238 818 cases were recorded and the COVID case fatality rate was 0.69 percent",
+                  "start": 2081,
+                  "end": 2177
+                }
+              ]
+            },
+            {
+              "id": "4800de71837e65001bfc",
+              "statement": "Uzbekistan’s water adaptation plan says the country lacks a centralised register of internal movement. It reports incomplete residence registration among internal migrants, especially those moving from rural areas to cities, and says administrative statistics likely underestimate the volume and demographic diversity of internal mobility.",
+              "type": "Barrier",
+              "domain": "Society and inclusion",
+              "domains": [
+                "Society and inclusion"
+              ],
+              "stage": null,
+              "page": 21,
+              "quote": "В Узбекистане отсутствует централизованная система регистрации внутренних перемещений людей внутри страны.",
+              "english": "Uzbekistan lacks a centralised system for registering movement within the country.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 21,
+                  "originalExcerpt": "В Узбекистане отсутствует \nцентрализованная система регистрации внутренних перемещений людей внутри страны.",
+                  "englishExcerpt": "Uzbekistan lacks a centralised system for registering movement within the country.",
+                  "start": 927,
+                  "end": 1034
+                },
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 21,
+                  "originalExcerpt": "многие внутренние мигранты, особенно те, кто переезжает из \nсельской местности в города, не регистрируются по новому месту жительства",
+                  "englishExcerpt": "Many internal migrants, especially those who move from rural areas to cities, do not register at their new place of residence",
+                  "start": 1152,
+                  "end": 1285
+                },
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 21,
+                  "originalExcerpt": "статистика в нутренней миграции, полученная из \nадминистративных записей, вероятно, занижает фактический объем и демографическое \nразнообразие внутренней мобильности",
+                  "englishExcerpt": "Internal migration statistics obtained from administrative records probably underestimate the actual volume and demographic diversity of internal mobility",
+                  "start": 1339,
+                  "end": 1504
+                }
+              ]
+            },
+            {
+              "id": "48f3a2cb58b07f615902",
+              "statement": "Uzbekistan’s water adaptation plan gives a mean monthly maximum temperature of about 18.5°C and a mean July maximum of 34.9°C.",
+              "type": "Context",
+              "domain": "Climate",
+              "domains": [
+                "Climate"
+              ],
+              "stage": null,
+              "page": 31,
+              "quote": "Узбекистан регулярно испытывает высокие максимальные температуры, со средним месячным максимумом около 18,5 ⁰C, но со средним июльским максимумом 34,9 ⁰C.",
+              "english": "Uzbekistan regularly experiences high maximum temperatures, with a mean monthly maximum of about 18.5°C and a mean July maximum of 34.9°C.",
+              "sourceKind": "anchored-claim",
+              "method": "regional-corpus-v1",
+              "evidence": [
+                {
+                  "documentId": "doc-dae766325f7e0bd4",
+                  "page": 31,
+                  "originalExcerpt": "Узбекистан регулярно испытывает высокие максимальные температуры, со средним месячным максимумом около 18,5 ⁰C, но со средним июльским максимумом 34,9 ⁰C.",
+                  "englishExcerpt": "Uzbekistan regularly experiences high maximum temperatures, with a mean monthly maximum of about 18.5°C and a mean July maximum of 34.9°C.",
+                  "start": 0,
+                  "end": 154,
+                  "visualDigest": "89924570e59633fbe33d0081c48ac3187a3ab33b3e872fc33c2f4c5bcf3d706a",
+                  "textOrigin": "visual transcription"
+                }
+              ]
             }
           ],
           "analysis": {
@@ -929984,16 +930452,13 @@
             "reviewedPages": 69,
             "reviewIssuesPages": [
               3,
-              13,
               16,
               20,
-              21,
-              31,
               32,
               37
             ],
             "remainingPages": [],
-            "accepted": 697,
+            "accepted": 700,
             "highlights": 8,
             "batchReceipts": [
               "b8590c5c73d4b781555a1e84d2326f3777fae482100efc66d0a24fa07a2a4c20",
@@ -930008,9 +930473,11 @@
               10,
               11,
               12,
+              13,
               14,
               15,
               19,
+              21,
               22,
               24,
               25,
@@ -930019,6 +930486,7 @@
               28,
               29,
               30,
+              31,
               33,
               34,
               36,
@@ -930125,15 +930593,6 @@
                 ]
               },
               {
-                "id": "Q0010",
-                "page": 13,
-                "status": "follow-up",
-                "category": "",
-                "question": "Restore the quantitative Aral Sea impacts attributed to intensive and inefficient regional water use. Surface area fell from 67,000 km² in 1960 to 4,000 km² and salinity rose 13–14 times. Also capture adoption of the 2025–2026 Karakalpakstan development programme to improve living conditions and quality of life under Presidential Resolution No. ПП-248 of 14 August 2025.",
-                "note": "The Aral Sea impacts are already recorded. The transcription reports adoption of Karakalpakstan’s 2025–2026 programme to improve residents’ living conditions and quality of life, citing Presidential Resolution No. ПП-248 of 14 August 2025 in footnote 15. The programme finding is still missing, and the original of physical PDF page 13 (printed page 10) is absent from the packet, leaving the exact wording and footnote unverified.",
-                "proof": []
-              },
-              {
                 "id": "Q0013",
                 "page": 16,
                 "status": "follow-up",
@@ -930210,46 +930669,6 @@
                 ]
               },
               {
-                "id": "Q0018",
-                "page": 21,
-                "status": "follow-up",
-                "category": "",
-                "question": "Capture the Tashkent area as an additional projected 2050 climate migration hotspot while retaining the Fergana-area wording in the better-supported projection. Describe the data barrier as the absence of a centralized register of internal movements, alongside incomplete residence registration and likely undercounting of mobility and its demographic diversity.",
-                "note": "Both 2050 hotspot projections are already recorded. Physical page 21 supports a missing finding on the absence of a centralized internal-movement register, incomplete residence registration among internal migrants, especially those moving from rural areas to cities, and likely understatement of both the volume and demographic diversity of internal mobility. Referenced physical pages 15, 19, and 23 are absent from the packet.",
-                "proof": [
-                  {
-                    "page": 21,
-                    "quote": "В Узбекистане отсутствует централизованная система регистрации внутренних перемещений людей внутри страны."
-                  },
-                  {
-                    "page": 21,
-                    "quote": "многие внутренние мигранты, особенно те, кто переезжает из сельской местности в города, не регистрируются по новому месту жительства"
-                  },
-                  {
-                    "page": 21,
-                    "quote": "вероятно, занижает фактический объем и демографическое разнообразие внутренней мобильности"
-                  }
-                ]
-              },
-              {
-                "id": "Q0019",
-                "page": 21,
-                "status": "follow-up",
-                "category": "",
-                "question": "Restore the official-statistics account of a substantial 1990s GDP decline, reported real growth of 5–7 percent a year from 2000 and weaker nominal growth in 2015–2019. For COVID-19, retain July 2025 as the reporting reference and the 0.69 percent case fatality rate. The period covered by the case count is unstated.",
-                "note": "The GDP account is already recorded. The missing finding is the reported 238,818 registered COVID-19 cases and 0.69 percent case fatality rate, with July 2025 as the reporting reference. The sentence leaves the count’s coverage period unspecified. Referenced physical pages 19 and 23 are absent from the packet.",
-                "proof": [
-                  {
-                    "page": 21,
-                    "quote": "В июле 2025 года"
-                  },
-                  {
-                    "page": 21,
-                    "quote": "зарегистрировано 238 818 случаев, летальность от COVID составила 0,69 процента"
-                  }
-                ]
-              },
-              {
                 "id": "Q0021",
                 "page": 23,
                 "status": "source-limit",
@@ -930264,20 +930683,6 @@
                   {
                     "page": 23,
                     "quote": "Рисунок 9. ВВП Узбекистана (в постоянных ценах 2015 г., млрд долл. США) в 2024 году"
-                  }
-                ]
-              },
-              {
-                "id": "Q0036",
-                "page": 31,
-                "status": "follow-up",
-                "category": "",
-                "question": "Use Climate for the standalone 18.5°C and 34.9°C climatology figures. The specific heat-related health effect appears on page 32 and requires its own evidence.",
-                "note": "The standalone Climate finding is still missing. Physical page 31 reports a mean monthly maximum of about 18.5 °C and a mean July maximum of 34.9 °C for Uzbekistan. The passage gives no averaging period. The separate health effect is already recorded. The packet supplies only text for referenced physical pages 29 and 33.",
-                "proof": [
-                  {
-                    "page": 31,
-                    "quote": "максимумом около 18,5 0C, но со средним июльским максимумом 34,9 0C."
                   }
                 ]
               },
@@ -930334,11 +930739,11 @@
     "physicalPages": 2778,
     "reviewedPages": 2778,
     "editionsFullyExamined": 43,
-    "editionsReviewComplete": 23,
-    "flaggedPages": 61,
-    "reviewedFindings": 29829,
+    "editionsReviewComplete": 26,
+    "flaggedPages": 43,
+    "reviewedFindings": 29848,
     "adjudicatedPages": 1866,
-    "resolvedReviewPages": 1741,
-    "sourceLimitedPages": 64
+    "resolvedReviewPages": 1755,
+    "sourceLimitedPages": 68
   }
 }
